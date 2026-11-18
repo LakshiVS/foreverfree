@@ -1,0 +1,103 @@
+{
+  "spec": {
+    "name": "gate_f8h",
+    "n_ch2": 2,
+    "n_fluoro": 8,
+    "density_per_nm2": 3.5,
+    "target_lx": 130.0,
+    "target_ly": 50.0,
+    "n_water": 3000,
+    "vacuum_above": 60.0,
+    "seed": 1
+  },
+  "n_chains": 230,
+  "chain_spacing_A": 5.74381789001818,
+  "actual_density_per_nm2": 3.500000000000001,
+  "n_water": 3000,
+  "n_atoms": 17050,
+  "box": [
+    0.0,
+    132.10781147041814,
+    0.0,
+    49.74292207467276,
+    0.0,
+    121.04643011499756
+  ],
+  "initial_monolayer_top_z": 15.700641656719037,
+  "lammps": {
+    "atom_types": {
+      "CT2": 1,
+      "HC": 2,
+      "CB": 3,
+      "HB": 4,
+      "FT": 5,
+      "CF3": 6,
+      "CF2": 7,
+      "F": 8,
+      "OW": 9,
+      "HW": 10
+    },
+    "bond_types": {
+      "CB-CT2": 1,
+      "CT2-CT2": 2,
+      "CF2-CT2": 3,
+      "CF2-CF2": 4,
+      "CF2-CF3": 5,
+      "CB-HB": 6,
+      "CT2-HC": 7,
+      "CF2-F": 8,
+      "CF3-FT": 9,
+      "HW-OW": 10
+    },
+    "angle_types": {
+      "CT2-CB-HB": 1,
+      "HB-CB-HB": 2,
+      "CB-CT2-CT2": 3,
+      "CB-CT2-HC": 4,
+      "CT2-CT2-HC": 5,
+      "HC-CT2-HC": 6,
+      "CF2-CT2-CT2": 7,
+      "CF2-CT2-HC": 8,
+      "CF2-CF2-CT2": 9,
+      "CT2-CF2-F": 10,
+      "CF2-CF2-F": 11,
+      "F-CF2-F": 12,
+      "CF2-CF2-CF2": 13,
+      "CF2-CF2-CF3": 14,
+      "CF3-CF2-F": 15,
+      "CF2-CF3-FT": 16,
+      "FT-CF3-FT": 17,
+      "HW-OW-HW": 18
+    },
+    "shake_bond_types": [
+      7,
+      10
+    ],
+    "shake_angle_types": [
+      18
+    ],
+    "n_angles": 18180,
+    "n_dihedrals": 20700
+  },
+  "protocol": {
+    "name": "production",
+    "timestep": 2.0,
+    "n_equil": 250000,
+    "n_prod": 500000,
+    "dump_every": 1000,
+    "settle_every": 2500,
+    "render_every": 25000,
+    "thermo_every": 500,
+    "min_steps": 5000,
+    "kspace_style": "pppm",
+    "kspace_accuracy": "1.0e-4",
+    "seed": 12345,
+    "frozen_types": "3 4",
+    "ow_type": 9,
+    "water_types": "9 10",
+    "top_types": "5",
+    "shake_bonds": "7 10",
+    "shake_angles": "18"
+  },
+  "input_hash": "b2d348ff3f945031"
+}

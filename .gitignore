@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+runs/*/dump*.lammpstrj
+runs/*/restart*
+.env
+runs/smoke_*/
+runs/*/stdout*.txt
+runs/*/*.lammpstrj
+runs/*/final.data
+.DS_Store

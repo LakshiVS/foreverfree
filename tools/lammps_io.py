@@ -1,0 +1,66 @@
+"""Write LAMMPS input scripts from templates (A10: Python builds every input)."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from string import Template
+
+ROOT = Path(__file__).resolve().parents[1]
+TEMPLATES = ROOT / "sims" / "templates"
+
+# Protocol from requirements section 5 (0.5 ns equilibration + 1 ns production, 2 fs, SHAKE).
+PROTOCOLS = {
+    "production": dict(timestep=2.0, n_equil=250_000, n_prod=500_000, dump_every=1000,
+                       settle_every=2500, render_every=25_000, thermo_every=500,
+                       min_steps=5000, kspace_style="pppm", kspace_accuracy="1.0e-4"),
+    # A9 pre-check: same input, 1,000 MD steps in total. Costs minutes, not GPU-hours.
+    "smoke": dict(timestep=2.0, n_equil=500, n_prod=500, dump_every=100,
+                  settle_every=100, render_every=250, thermo_every=50,
+                  min_steps=500, kspace_style="pppm", kspace_accuracy="1.0e-4"),
+    # Local laptop smoke test. The Homebrew LAMMPS build segfaults when PPPM is
+    # initialised a second time (FFTW3-threads bug), so use Ewald, same physics.
+    "smoke_local": dict(timestep=2.0, n_equil=500, n_prod=500, dump_every=100,
+                        settle_every=100, render_every=250, thermo_every=50,
+                        min_steps=300, kspace_style="ewald", kspace_accuracy="1.0e-4"),
+}
+
+
+def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
+                template: str = "allatom_water.in") -> Path:
+    meta = json.loads((run_dir / "system.json").read_text())
+    t = meta["lammps"]["atom_types"]
+    ids = lambda names: " ".join(str(t[n]) for n in names if n in t)
+    fields = dict(PROTOCOLS[protocol])
+    fields.update(
+        seed=seed,
+        frozen_types=ids(["CB", "HB"]),
+        ow_type=t["OW"],
+        water_types=ids(["OW", "HW"]),
+        top_types=ids(["HT", "FT"]),
+        shake_bonds=" ".join(map(str, meta["lammps"]["shake_bond_types"])),
+        shake_angles=" ".join(map(str, meta["lammps"]["shake_angle_types"])),
+    )
+    text = Template((TEMPLATES / template).read_text()).substitute(fields)
+    out = run_dir / "in.lammps"
+    out.write_text(text)
+    digest = hashlib.sha256(text.encode() + (run_dir / "system.data").read_bytes()).hexdigest()[:16]
+    (run_dir / "input_hash.txt").write_text(digest + "\n")
+    meta["protocol"] = {"name": protocol, **fields}
+    meta["input_hash"] = digest
+    (run_dir / "system.json").write_text(json.dumps(meta, indent=2))
+    return out
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("run_dir", type=Path)
+    p.add_argument("--protocol", choices=PROTOCOLS, default="production")
+    p.add_argument("--seed", type=int, default=12345)
+    a = p.parse_args(argv)
+    print(write_input(a.run_dir, a.protocol, a.seed))
+
+
+if __name__ == "__main__":
+    main()
