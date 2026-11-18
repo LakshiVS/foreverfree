@@ -1,12 +1,15 @@
 #!/bin/bash
 # Screening droplet (mW on frozen coating) on CPU cores.
 # The GPU package's sw/gpu gives wrong energies inside pair hybrid (water ran at
-# 380 K, PE 3x too weak), so the screening tier runs on CPU MPI ranks instead.
+# 380 K, PE 3x too weak), so the screening tier uses CPU pair styles.
+# The only CARC LAMMPS build with MANYBODY (sw) is lammps-gpu, which needs libcuda,
+# so this still runs on a GPU node, just without -sf gpu.
 #   sbatch sims/slurm/mw_cpu.slurm runs/mw_ch3_cpu
 #SBATCH --job-name=ff-mw-cpu
 #SBATCH --account=anakano_429
-#SBATCH --partition=main
-#SBATCH --ntasks=16
+#SBATCH --partition=gpu
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks=8
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
