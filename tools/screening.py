@@ -81,8 +81,12 @@ def write_data_atomic(types, pos, box, path: Path) -> dict:
     return tid
 
 
-def pair_block(tid: dict) -> str:
-    """LAMMPS pair_coeff lines: mW-mW via sw, coating-mW via LJ, coating-coating off."""
+def pair_block(tid: dict, eps_scale: float = 1.0) -> str:
+    """LAMMPS pair_coeff lines: mW-mW via sw, coating-mW via LJ, coating-coating off.
+
+    eps_scale multiplies every coating-mW LJ well depth. It is the single
+    calibration knob of this tier (V4), fitted by sims/calibrate.py.
+    """
     n = len(tid)
     w = tid["MW"]
     sw_map = " ".join("mW" if t == "MW" else "NULL" for t in tid)
@@ -95,9 +99,9 @@ def pair_block(tid: dict) -> str:
         if eps <= 0:
             lines.append(f"pair_coeff      {i} {w} none")
             continue
-        e = math.sqrt(eps * WATER_SITE_EPS)
+        e = eps_scale * math.sqrt(eps * WATER_SITE_EPS)
         s = math.sqrt(sig * WATER_SITE_SIGMA)  # geometric, as in OPLS-AA
-        lines.append(f"pair_coeff      {i} {w} lj/cut {e:.5f} {s:.4f}   # {t}-mW (placeholder, calibrate V4)")
+        lines.append(f"pair_coeff      {i} {w} lj/cut {e:.5f} {s:.4f}   # {t}-mW (x{eps_scale:g})")
     return "\n".join(lines)
 
 
@@ -110,6 +114,8 @@ def main(argv=None):
     p.add_argument("--n-water", type=int, default=2000)
     p.add_argument("--protocol", default="mw_production")
     p.add_argument("--seed", type=int, default=12345)
+    p.add_argument("--eps-scale", type=float, default=1.0,
+                   help="multiply coating-mW LJ well depths (V4 calibration knob)")
     a = p.parse_args(argv)
     spec = dataclasses.replace(GATE[a.like], n_water=a.n_water)
     a.run_dir.mkdir(parents=True, exist_ok=True)
@@ -118,7 +124,8 @@ def main(argv=None):
     (a.run_dir / "mW.sw").write_text("# mW water, Molinero & Moore, J Phys Chem B 113, 4008 (2009)\n"
                                      "# e1 e2 e3 epsilon sigma a lambda gamma costheta0 A B p q tol\n"
                                      + MW_SW + "\n")
-    meta["lammps"] = {"atom_types": tid, "pair_block": pair_block(tid)}
+    meta["eps_scale"] = a.eps_scale
+    meta["lammps"] = {"atom_types": tid, "pair_block": pair_block(tid, a.eps_scale)}
     (a.run_dir / "system.json").write_text(json.dumps(meta, indent=2, default=float))
     write_input_mw(a.run_dir, a.protocol, a.seed)
     print(json.dumps({k: meta[k] for k in ("n_atoms", "n_coating_kept", "n_coating_dropped", "n_water")}))
