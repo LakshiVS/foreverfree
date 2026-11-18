@@ -1,0 +1,69 @@
+# ForeverFree all-atom droplet run (SPC/E water on an OPLS-AA monolayer)
+# Generated from sims/templates/allatom_water.in by tools/lammps_io.py; do not edit by hand.
+# Run on GPU with:  lmp -sf gpu -pk gpu 1 -in in.lammps   (or -sf kk -k on g 1 -pk kokkos)
+
+units           real
+atom_style      full
+boundary        p p f
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix geometric
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+special_bonds   lj/coul 0.0 0.0 0.5
+kspace_style    ${kspace_style} ${kspace_accuracy}
+kspace_modify   slab 3.0
+
+read_data       system.data
+
+group           frozen   type ${frozen_types}
+group           mobile   subtract all frozen
+group           oxygen   type ${ow_type}
+group           water    type ${water_types}
+group           coating  subtract all water
+group           surftop  type ${top_types}
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes exclude group frozen frozen
+
+velocity        frozen set 0.0 0.0 0.0
+fix             freeze frozen setforce 0.0 0.0 0.0
+fix             lid mobile wall/reflect zhi EDGE
+
+compute         tmob mobile temp
+compute         twat water temp
+thermo_style    custom step time c_tmob c_twat pe ke etotal
+thermo_modify   temp tmob norm no flush yes
+thermo          ${thermo_every}
+
+# ---- 1. energy minimisation --------------------------------------------------
+min_style       cg
+minimize        1.0e-4 1.0e-6 ${min_steps} 100000
+reset_timestep  0
+
+# ---- 2. NVT equilibration (Nose-Hoover, 300 K) --------------------------------
+fix             rigid mobile shake 1.0e-4 20 0 b ${shake_bonds} a ${shake_angles}
+velocity        mobile create 300.0 ${seed} dist gaussian mom yes rot no
+fix             nvt mobile nvt temp 300.0 300.0 200.0
+fix_modify      nvt temp tmob
+timestep        ${timestep}
+
+dump            settle all custom ${settle_every} dump_settle.lammpstrj id type x y z
+dump_modify     settle sort id
+run             ${n_equil}
+undump          settle
+
+# ---- 3. production ----------------------------------------------------------
+reset_timestep  0
+fix             tlog all ave/time ${thermo_every} 1 ${thermo_every} c_tmob c_twat file temperature.dat
+dump            wat oxygen custom ${dump_every} dump_water.lammpstrj id x y z
+dump_modify     wat sort id
+dump            top surftop custom ${dump_every} dump_surface.lammpstrj id x y z
+dump_modify     top sort id
+dump            render all custom ${render_every} dump_render.lammpstrj id type x y z
+dump_modify     render sort id
+run             ${n_prod}
+
+write_data      final.data nocoeff
+print           "FOREVERFREE_RUN_COMPLETE"

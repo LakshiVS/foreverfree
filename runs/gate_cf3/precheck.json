@@ -1,0 +1,29 @@
+{
+  "atom_count": {
+    "ok": true,
+    "value": 20856
+  },
+  "net_charge": {
+    "ok": true,
+    "value": 0.0
+  },
+  "inside_box": {
+    "ok": true,
+    "value": 0
+  },
+  "no_overlaps": {
+    "ok": true,
+    "value": 0,
+    "limit_A": 1.2,
+    "examples": []
+  },
+  "box_size": {
+    "ok": true,
+    "value": [
+      130.265412,
+      52.06761,
+      122.327695
+    ]
+  },
+  "passed": true
+}

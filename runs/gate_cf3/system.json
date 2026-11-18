@@ -1,0 +1,92 @@
+{
+  "spec": {
+    "name": "gate_cf3",
+    "n_ch2": 10,
+    "n_fluoro": 1,
+    "density_per_nm2": 4.6,
+    "target_lx": 130.0,
+    "target_ly": 50.0,
+    "n_water": 3000,
+    "vacuum_above": 60.0,
+    "seed": 1
+  },
+  "n_chains": 312,
+  "chain_spacing_A": 5.010208141079596,
+  "actual_density_per_nm2": 4.6000000000000005,
+  "n_water": 3000,
+  "n_atoms": 20856,
+  "box": [
+    0.0,
+    130.26541166806948,
+    0.0,
+    52.067610341070456,
+    0.0,
+    122.32769535123903
+  ],
+  "initial_monolayer_top_z": 16.973439356256073,
+  "lammps": {
+    "atom_types": {
+      "CT2": 1,
+      "HC": 2,
+      "CB": 3,
+      "HB": 4,
+      "FT": 5,
+      "CF3": 6,
+      "OW": 7,
+      "HW": 8
+    },
+    "bond_types": {
+      "CB-CT2": 1,
+      "CT2-CT2": 2,
+      "CF3-CT2": 3,
+      "CB-HB": 4,
+      "CT2-HC": 5,
+      "CF3-FT": 6,
+      "HW-OW": 7
+    },
+    "angle_types": {
+      "CT2-CB-HB": 1,
+      "HB-CB-HB": 2,
+      "CB-CT2-CT2": 3,
+      "CB-CT2-HC": 4,
+      "CT2-CT2-HC": 5,
+      "HC-CT2-HC": 6,
+      "CT2-CT2-CT2": 7,
+      "CF3-CT2-CT2": 8,
+      "CF3-CT2-HC": 9,
+      "CT2-CF3-FT": 10,
+      "FT-CF3-FT": 11,
+      "HW-OW-HW": 12
+    },
+    "shake_bond_types": [
+      5,
+      7
+    ],
+    "shake_angle_types": [
+      12
+    ],
+    "n_angles": 25464,
+    "n_dihedrals": 30888
+  },
+  "protocol": {
+    "name": "production",
+    "timestep": 2.0,
+    "n_equil": 250000,
+    "n_prod": 500000,
+    "dump_every": 1000,
+    "settle_every": 2500,
+    "render_every": 25000,
+    "thermo_every": 500,
+    "min_steps": 5000,
+    "kspace_style": "pppm",
+    "kspace_accuracy": "1.0e-4",
+    "seed": 12345,
+    "frozen_types": "3 4",
+    "ow_type": 7,
+    "water_types": "7 8",
+    "top_types": "5",
+    "shake_bonds": "5 7",
+    "shake_angles": "12"
+  },
+  "input_hash": "75a65f255f18211e"
+}
