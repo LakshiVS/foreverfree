@@ -7,7 +7,8 @@
 #SBATCH --account=anakano_429
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:a40:1                # a40 has the most free-ish nodes; a100 also fine
-#SBATCH --cpus-per-task=8
+#SBATCH --ntasks=8
+#SBATCH --cpus-per-task=1
 #SBATCH --mem=16G
 #SBATCH --time=03:00:00
 #SBATCH --array=0-2
@@ -23,8 +24,9 @@ cd "runs/$RUN"
 
 nvidia-smi --query-gpu=name,memory.total --format=csv > gpu.txt
 start=$(date +%s)
-# GPU package: pair + PPPM on the GPU, bonded terms and SHAKE on the CPU threads
-srun lmp_gpu -sf gpu -pk gpu 1 neigh no -in in.lammps -log log.lammps > stdout.txt 2>&1
+# GPU package: pair, PPPM and neighbour lists on the GPU; 8 MPI ranks share it
+# and handle bonded terms + SHAKE (1 rank was CPU-bound: 2.1 ns/day on a P100)
+srun lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.lammps > stdout.txt 2>&1
 end=$(date +%s)
 
 python3 - <<EOF
