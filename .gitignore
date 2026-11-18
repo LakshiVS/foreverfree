@@ -14,3 +14,4 @@ runs/diag_*/
 runs/*/log.smoke
 runs/*/stdout.smoke
 runs/*/temperature.dat
+runs/mw_*/

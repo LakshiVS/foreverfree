@@ -53,6 +53,33 @@ def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
     return out
 
 
+# Screening tier (mW on a frozen coating): same 0.5 ns + 1 ns protocol at 5 fs.
+MW_PROTOCOLS = {
+    "mw_production": dict(timestep=5.0, n_equil=100_000, n_prod=200_000, dump_every=400,
+                          settle_every=1000, render_every=10_000, thermo_every=1000, min_steps=2000),
+    "mw_smoke": dict(timestep=5.0, n_equil=500, n_prod=500, dump_every=100,
+                     settle_every=100, render_every=250, thermo_every=100, min_steps=200),
+}
+
+
+def write_input_mw(run_dir: Path, protocol: str = "mw_production", seed: int = 12345) -> Path:
+    from tools.screening import LJ_CUTOFF
+    meta = json.loads((run_dir / "system.json").read_text())
+    t = meta["lammps"]["atom_types"]
+    fields = dict(MW_PROTOCOLS[protocol])
+    fields.update(seed=seed, lj_cutoff=LJ_CUTOFF, pair_block=meta["lammps"]["pair_block"],
+                  mw_type=t["MW"], top_types=" ".join(str(t[n]) for n in ("HT", "FT") if n in t))
+    text = Template((TEMPLATES / "mw_water.in").read_text()).substitute(fields)
+    out = run_dir / "in.lammps"
+    out.write_text(text)
+    digest = hashlib.sha256(text.encode() + (run_dir / "system.data").read_bytes()).hexdigest()[:16]
+    (run_dir / "input_hash.txt").write_text(digest + "\n")
+    meta["protocol"] = {"name": protocol, **{k: v for k, v in fields.items() if k != "pair_block"}}
+    meta["input_hash"] = digest
+    (run_dir / "system.json").write_text(json.dumps(meta, indent=2))
+    return out
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run_dir", type=Path)
