@@ -8,7 +8,8 @@
 #SBATCH --account=anakano_429
 #SBATCH --partition=debug
 #SBATCH --gres=gpu:a40:1
-#SBATCH --cpus-per-task=8
+#SBATCH --ntasks=8
+#SBATCH --cpus-per-task=1
 #SBATCH --mem=16G
 #SBATCH --time=00:20:00
 #SBATCH --output=logs/slurm/%x_%j.out
@@ -20,5 +21,5 @@ module load gcc/13.3.0 lammps-gpu/20240829
 cd "$RUN_DIR"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 lmp_gpu -h | sed -n '/Installed packages/,/^List of individual/p'
-srun lmp_gpu -sf gpu -pk gpu 1 neigh no -in in.lammps -log log.smoke > stdout.smoke 2>&1
+srun lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.smoke > stdout.smoke 2>&1
 grep -E "Loop time|Performance|FOREVERFREE_RUN_COMPLETE" log.smoke
