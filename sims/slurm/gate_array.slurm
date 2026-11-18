@@ -7,10 +7,10 @@
 #SBATCH --account=anakano_429
 #SBATCH --partition=gpu
 #SBATCH --gres=gpu:a40:1                # a40 has the most free-ish nodes; a100 also fine
-#SBATCH --ntasks=8
-#SBATCH --cpus-per-task=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
-#SBATCH --time=03:00:00
+#SBATCH --time=06:00:00
 #SBATCH --array=0-2
 #SBATCH --output=logs/slurm/%x_%A_%a.out
 
@@ -24,8 +24,10 @@ cd "runs/$RUN"
 
 nvidia-smi --query-gpu=name,memory.total --format=csv > gpu.txt
 start=$(date +%s)
-# GPU package: pair, PPPM and neighbour lists on the GPU; 8 MPI ranks share it
-# and handle bonded terms + SHAKE (1 rank was CPU-bound: 2.1 ns/day on a P100)
+# GPU package: pair, PPPM and neighbour lists on the GPU, 1 MPI rank.
+# Benchmarked on a P100 (20,856 atoms): 1 rank + CPU neighbour lists 2.1-2.8 ns/day;
+# 1 rank + GPU neighbour lists 12.5 ns/day; 8 ranks sharing the GPU blew up in
+# minimisation (CUDA error 700), so stay at 1 rank.
 srun lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.lammps > stdout.txt 2>&1
 end=$(date +%s)
 

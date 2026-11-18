@@ -9,3 +9,8 @@ runs/*/stdout*.txt
 runs/*/*.lammpstrj
 runs/*/final.data
 .DS_Store
+runs/bench_*/
+runs/diag_*/
+runs/*/log.smoke
+runs/*/stdout.smoke
+runs/*/temperature.dat
