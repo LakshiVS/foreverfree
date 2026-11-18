@@ -8,8 +8,8 @@
 #SBATCH --account=anakano_429
 #SBATCH --partition=debug
 #SBATCH --gres=gpu:a40:1
-#SBATCH --ntasks=8
-#SBATCH --cpus-per-task=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
 #SBATCH --mem=16G
 #SBATCH --time=00:20:00
 #SBATCH --output=logs/slurm/%x_%j.out
