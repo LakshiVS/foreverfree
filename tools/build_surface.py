@@ -39,7 +39,8 @@ class SurfaceSpec:
     target_ly: float = 50.0    # A, along the cylinder axis
     n_water: int = 3000
     vacuum_above: float = 60.0  # A above the initial water block
-    seed: int = 1
+    seed: int = 1               # water orientations
+    droplet_x_shift: float = 0.0  # A; replicas move the initial droplet along x
 
 
 @dataclass
@@ -173,7 +174,7 @@ def build(spec: SurfaceSpec) -> tuple[System, dict]:
     per_layer = spec.n_water / nyw
     nxw = max(1, round(math.sqrt(per_layer)))
     nzw = math.ceil(per_layer / nxw)
-    x0 = lx / 2.0 - (nxw - 1) * a / 2.0
+    x0 = lx / 2.0 - (nxw - 1) * a / 2.0 + spec.droplet_x_shift
     z0 = z_top + 3.0 + 1.0
     sites_w = [(x0 + i * a, (j + 0.5) * ay, z0 + k * a)
                for k in range(nzw) for j in range(nyw) for i in range(nxw)][: spec.n_water]
