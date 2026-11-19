@@ -4,6 +4,8 @@ Nov 4, 2026 · @Lakshi VS
 
 ForeverFree is a CSCI 596 final project: a team of LLM agents that plans, runs and checks parallel GPU molecular-dynamics simulations of water and oil droplets on candidate PFAS-free coatings, then ranks them against PFAS baselines. The GitHub repository is due Dec 11, 2026.
 
+**Note (Nov 18):** where this doc differs from the Research Workflow and Risk Plan, the plan wins. Key changes there: 15–20 coatings with 3–5 replicas, hexadecane as the primary metric, mW conditional on calibration, references CH3 / CF3-capped / F8H2, five agents (adds Prosecutor), Bayesian-optimization baseline, fault-injection benchmark, and the visualization system.
+
 ## 1. Goals and success criteria
 
 The project is done when an agent-run campaign has ranked at least 15 coatings (target 30, set by measured run cost) by water and oil contact angle, every accepted result has passed the Skeptic, and the repo shows it with plots, renders and a video. Priorities: **Must** = needed to pass and present; **Should** = makes it strong; **Could** = stretch.
