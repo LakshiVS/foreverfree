@@ -1,0 +1,11 @@
+surface_model,experimental_analog,liquid,theta_adv_deg,uncertainty_deg,how_obtained,source
+CH3,F0H11SH = CH3(CH2)10SH on Au,water,114.0,1,from W_SL(W)=43 mJ/m2 (Table 1) with gamma_LV=72.4: theta=acos(W/gamma-1),Colorado & Lee 2003
+CH3,CH3(CH2)11SH (C12) on Au,water,115,2,read from Fig. 3,Graupe et al. 1999
+CF3-capped,F1H11SH = CF3(CH2)11SH on Au,water,108.0,1,from W_SL(W)=50 mJ/m2 (Table 1),Colorado & Lee 2003
+CF3-capped,CF3(CH2)11SH (C12) on Au,water,110,2,read from Fig. 3,Graupe et al. 1999
+F8H2,F8H11SH = CF3(CF2)7(CH2)11SH on Au,water,125.9,1,from W_SL(W)=30 mJ/m2 (Table 1),Colorado & Lee 2003
+CH3,F0H11SH,hexadecane,48,2,read from Fig. 3,Colorado & Lee 2003
+CH3,CH3(CH2)11SH (C12),hexadecane,50,2,read from Fig. 3,Graupe et al. 1999
+CF3-capped,F1H11SH,hexadecane,61,2,read from Fig. 3,Colorado & Lee 2003
+CF3-capped,CF3(CH2)11SH (C12),hexadecane,66,2,read from Fig. 3,Graupe et al. 1999
+F8H2,F8H11SH,hexadecane,80,2,read from Fig. 3 (plateau for n >= 6),Colorado & Lee 2003
