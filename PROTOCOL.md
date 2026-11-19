@@ -106,3 +106,6 @@ standard error (5 blocks), angle reported separately for each half of production
   fully explicit (Spearman ≥ 0.8 restored as a required criterion), held-out set H1–H4 and the
   "resolved difference" rule fixed, F8H2 labelled as a comparator only, hexadecane
   liquid–surface validation and the scope rule added.
+- **Fitted value (Nov 18, 2026, 19:10 PST):** `eps_scale = 1.260`, from the full 12-run sweep
+  (Slurm job 14348792) by the frozen section 2 procedure. Not a protocol change: this value is
+  used unchanged for all held-out mW runs (`python -m sims.calibrate heldout-build`).

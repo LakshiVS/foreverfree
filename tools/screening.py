@@ -107,7 +107,6 @@ def pair_block(tid: dict, eps_scale: float = 1.0) -> str:
 
 def main(argv=None):
     from sims.gate import GATE
-    from tools.lammps_io import write_input_mw
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("run_dir", type=Path)
     p.add_argument("--like", choices=sorted(GATE), required=True, help="surface spec to reuse")
@@ -118,18 +117,25 @@ def main(argv=None):
                    help="multiply coating-mW LJ well depths (V4 calibration knob)")
     a = p.parse_args(argv)
     spec = dataclasses.replace(GATE[a.like], n_water=a.n_water)
-    a.run_dir.mkdir(parents=True, exist_ok=True)
-    types, pos, box, meta = build_mw(spec)
-    tid = write_data_atomic(types, pos, box, a.run_dir / "system.data")
-    (a.run_dir / "mW.sw").write_text("# mW water, Molinero & Moore, J Phys Chem B 113, 4008 (2009)\n"
-                                     "# e1 e2 e3 epsilon sigma a lambda gamma costheta0 A B p q tol\n"
-                                     + MW_SW + "\n")
-    meta["eps_scale"] = a.eps_scale
-    meta["lammps"] = {"atom_types": tid, "pair_block": pair_block(tid, a.eps_scale)}
-    (a.run_dir / "system.json").write_text(json.dumps(meta, indent=2, default=float))
-    write_input_mw(a.run_dir, a.protocol, a.seed)
+    meta = write_mw_run(a.run_dir, spec, a.eps_scale, a.protocol, a.seed)
     print(json.dumps({k: meta[k] for k in ("n_atoms", "n_coating_kept", "n_coating_dropped", "n_water")}))
 
+
+def write_mw_run(run_dir: Path, spec, eps_scale: float, protocol: str = "mw_production",
+                 seed: int = 12345) -> dict:
+    """Build one mW droplet on a frozen coating and write its LAMMPS inputs."""
+    from tools.lammps_io import write_input_mw
+    run_dir.mkdir(parents=True, exist_ok=True)
+    types, pos, box, meta = build_mw(spec)
+    tid = write_data_atomic(types, pos, box, run_dir / "system.data")
+    (run_dir / "mW.sw").write_text("# mW water, Molinero & Moore, J Phys Chem B 113, 4008 (2009)\n"
+                                   "# e1 e2 e3 epsilon sigma a lambda gamma costheta0 A B p q tol\n"
+                                   + MW_SW + "\n")
+    meta["eps_scale"] = eps_scale
+    meta["lammps"] = {"atom_types": tid, "pair_block": pair_block(tid, eps_scale)}
+    (run_dir / "system.json").write_text(json.dumps(meta, indent=2, default=float))
+    write_input_mw(run_dir, protocol, seed)
+    return meta
 
 if __name__ == "__main__":
     main()

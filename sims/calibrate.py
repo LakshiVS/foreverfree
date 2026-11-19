@@ -17,6 +17,10 @@ roughly linearly with the well depth, so cos(theta) is close to linear in eps_sc
   python -m sims.calibrate build      # writes runs/v4_*/ and runs/v4_list.txt
   sbatch --array=0-11 sims/slurm/mw_array.slurm runs/v4_list.txt
   python -m sims.calibrate fit        # after the runs: results/v4_calibration.json
+
+Held-out test (PROTOCOL.md section 2), at the fitted eps_scale, 3 seeds per surface:
+  python -m sims.calibrate heldout-build   # runs/v4h_<surface>_s<seed>/, runs/v4h_list.txt
+  sbatch --array=0-17 sims/slurm/mw_array.slurm runs/v4h_list.txt
 """
 from __future__ import annotations
 
@@ -116,14 +120,36 @@ def cmd_fit():
     print(json.dumps(out, indent=2))
 
 
+HELDOUT_SURFACES = ["ch3", "f8h", "cf3", "c8", "ch3lo", "f6h"]  # calibration + H1-H4
+HELDOUT_SEEDS = [1, 2, 3]
+
+
+def cmd_heldout_build():
+    import dataclasses
+    from sims.stage_a import SURFACES, replica_spec
+    from tools.screening import write_mw_run
+    eps = json.loads((ROOT / "results" / "v4_calibration.json").read_text())["eps_scale"]
+    names = []
+    for surf in HELDOUT_SURFACES:
+        for seed in HELDOUT_SEEDS:
+            name = f"v4h_{surf}_s{seed}"
+            spec = dataclasses.replace(replica_spec(SURFACES[surf], name, seed), n_water=2000)
+            write_mw_run(ROOT / "runs" / name, spec, eps, seed=10_000 + seed)
+            names.append(f"runs/{name}")
+    (ROOT / "runs" / "v4h_list.txt").write_text("\n".join(names) + "\n")
+    print(f"eps_scale {eps:.4f}; {len(names)} runs; sbatch --array=0-{len(names) - 1} "
+          "sims/slurm/mw_array.slurm runs/v4h_list.txt")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--n-water", type=int, default=2000)
     sub.add_parser("fit")
+    sub.add_parser("heldout-build")
     a = p.parse_args(argv)
-    cmd_build(a.n_water) if a.cmd == "build" else cmd_fit()
+    {"build": lambda: cmd_build(a.n_water), "fit": cmd_fit, "heldout-build": cmd_heldout_build}[a.cmd]()
 
 
 if __name__ == "__main__":
