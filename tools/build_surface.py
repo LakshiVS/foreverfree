@@ -297,7 +297,7 @@ def write_data(sysm: System, path: Path) -> dict:
         L.append(f"{n} {dt[dkey(*[sysm.types[x] for x in q])]} " + " ".join(str(x + 1) for x in q))
     path.write_text("\n".join(L) + "\n")
 
-    hydrogen = {"HC", "HT", "HW"}  # HB is frozen, so never SHAKEn
+    hydrogen = {"HC", "HT", "HW", "LH"}  # HB is frozen, so never SHAKEn
     return {
         "atom_types": atype,
         "bond_types": {"-".join(k): v for k, v in btypes.items()},
