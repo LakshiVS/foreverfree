@@ -1,0 +1,49 @@
+# ForeverFree bulk check: OPLS-AA n-hexadecane, NPT 300 K / 1 atm (PROTOCOL.md section 4, check 2)
+# Generated from sims/templates/hexadecane_bulk.in by tools/hexadecane.py; do not edit by hand.
+
+units           real
+atom_style      full
+boundary        p p p
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix geometric tail yes
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+special_bonds   lj/coul 0.0 0.0 0.5
+kspace_style    pppm 1.0e-4
+
+read_data       system.data
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+variable        rho equal mass(all)/vol/0.602214
+thermo_style    custom step time temp press density pe
+thermo          1000
+
+min_style       cg
+minimize        1.0e-4 1.0e-6 5000 100000
+reset_timestep  0
+
+fix             rigid all shake 1.0e-4 20 0 b ${shake_bonds}
+velocity        all create 400.0 ${seed} dist gaussian mom yes rot no
+timestep        2.0
+
+# melt the all-trans start lattice, then cool: no memory of the crystal start
+fix             md all npt temp 400.0 400.0 200.0 iso 1.0 1.0 2000.0
+run             50000
+unfix           md
+fix             md all npt temp 400.0 300.0 200.0 iso 1.0 1.0 2000.0
+run             50000
+unfix           md
+
+# equilibrate at 300 K, then measure
+fix             md all npt temp 300.0 300.0 200.0 iso 1.0 1.0 2000.0
+run             250000
+reset_timestep  0
+fix             dlog all ave/time 100 10 1000 v_rho file density.dat
+run             250000
+
+write_data      final.data nocoeff
+print           "FOREVERFREE_RUN_COMPLETE"

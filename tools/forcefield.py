@@ -68,6 +68,11 @@ ATOM_TYPES: dict[str, tuple[float, float, float, float, str, str]] = {
     "CF3": (12.011,  0.360, 3.50, 0.276144 * KJ, "CT", "perfluoro CF3 carbon (opls_961)"),
     "CF2": (12.011,  0.240, 3.50, 0.276144 * KJ, "CT", "perfluoro CF2 carbon (opls_962)"),
     "F":   (18.9984, -0.120, 2.95, 0.221752 * KJ, "F", "perfluoro F (opls_965)"),
+    # liquid hexadecane: same OPLS-AA parameters as the chain atoms, separate types so
+    # the analysis can tell the liquid from the coating
+    "LC3": (12.011, -0.180, 3.50, 0.276144 * KJ, "CT", "hexadecane CH3 carbon (opls_135)"),
+    "LC2": (12.011, -0.120, 3.50, 0.276144 * KJ, "CT", "hexadecane CH2 carbon (opls_136)"),
+    "LH":  (1.008,   0.060, 2.50, 0.125520 * KJ, "HC", "hexadecane H (opls_140)"),
     "OW":  (15.9994, -0.8476, 3.166, 0.6502 * KJ, "OW", "SPC/E oxygen"),
     "HW":  (1.008,   0.4238, 0.0, 0.0, "HW", "SPC/E hydrogen"),
 }
