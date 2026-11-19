@@ -15,3 +15,6 @@ runs/*/log.smoke
 runs/*/stdout.smoke
 runs/*/temperature.dat
 runs/mw_*/
+runs/A_*/
+runs/v4_*/
+runs/*_list.txt
