@@ -109,3 +109,18 @@ standard error (5 blocks), angle reported separately for each half of production
 - **Fitted value (Nov 18, 2026, 19:10 PST):** `eps_scale = 1.260`, from the full 12-run sweep
   (Slurm job 14348792) by the frozen section 2 procedure. Not a protocol change: this value is
   used unchanged for all held-out mW runs (`python -m sims.calibrate heldout-build`).
+- **0.3 DRAFT (Nov 22, 2026) — not yet in force; no run may cite it until it is marked final.**
+  Triggered by the Stage A results (`results/stage_a.json`), following the failure branches of
+  the research plan and section 4 of this protocol:
+  1. *mW dropped* (frozen section 2 test failed: Spearman −0.09, F8H2 vs CH3-3.5/nm² order
+     flipped). Screening uses small all-atom cylindrical droplets with fewer candidates.
+  2. *Thermostats split* (done, `sims/templates/allatom_water.in`): water and mobile coating each
+     get their own Nosé–Hoover thermostat; under 0.2 the water ran 304–308 K at 300 K overall.
+  3. *L-OPLS for all alkane parameters* (pending the parameter values from Siu, Pluhackova &
+     Böckmann, JCTC 8, 1459, 2012, taken from the paper itself): OPLS-AA hexadecane was 15% too
+     dense (0.886 vs 0.770 g/cm³). Applied to the hexadecane *and* the coating chains, so the
+     liquid–surface model uses one consistent parameter set (section 4). Perfluoroalkyl
+     parameters (Watkins & Jorgensen 2001) are unchanged.
+  4. *Rerun order once final:* hexadecane bulk density first (section 4, check 2); only if it
+     passes, the three reference surfaces × 5 seeds in water, then hexadecane droplets.
+  The 0.2 water references stay in the record as the OPLS-AA result; they are not mixed with 0.3.
