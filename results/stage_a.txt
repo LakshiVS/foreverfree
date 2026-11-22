@@ -1,0 +1,36 @@
+ALL-ATOM WATER (seeds; mean, 95% CI)
+  CH3                n=5   131.0  [129.0, 133.1]  sd 1.7  vals 128.5, 130.7, 133.0, 131.0, 131.9
+  F8H2               n=5   132.9  [130.6, 135.3]  sd 1.9  vals 131.8, 132.4, 134.3, 130.7, 135.4
+  CF3-cap (H1)       n=5   130.1  [128.3, 131.8]  sd 1.4  vals 131.5, 130.0, 127.8, 130.1, 131.0
+  C8 (H2)            n=3   130.1  [128.2, 132.0]  sd 0.8  vals 131.0, 129.7, 129.6
+  CH3 3.5/nm2 (H3)   n=3   129.8  [127.0, 132.7]  sd 1.1  vals 130.6, 130.4, 128.5
+  F6H2 (H4)          n=3   133.7  [128.9, 138.5]  sd 1.9  vals 135.7, 133.6, 131.8
+PAIRS (a - b, Welch 95% CI)
+  ch3-f8h        -1.9  [-4.5, +0.7]  p=0.127  
+  ch3-cf3        +0.9  [-1.3, +3.2]  p=0.363  
+  ch3-c8         +0.9  [-1.2, +3.0]  p=0.336  
+  ch3-ch3lo      +1.2  [-1.3, +3.6]  p=0.283  
+  ch3-f6h        -2.7  [-6.5, +1.1]  p=0.119  
+  f8h-cf3        +2.9  [+0.4, +5.4]  p=0.029  RESOLVED
+  f8h-c8         +2.8  [+0.5, +5.2]  p=0.027  RESOLVED
+  f8h-ch3lo      +3.1  [+0.5, +5.7]  p=0.028  RESOLVED
+  f8h-f6h        -0.8  [-4.5, +3.0]  p=0.617  
+  cf3-c8         -0.0  [-1.9, +1.9]  p=0.963  
+  cf3-ch3lo      +0.2  [-2.1, +2.6]  p=0.812  
+  cf3-f6h        -3.6  [-7.5, +0.2]  p=0.058  
+  c8-ch3lo       +0.3  [-2.1, +2.6]  p=0.756  
+  c8-f6h         -3.6  [-7.7, +0.5]  p=0.068  
+  ch3lo-f6h      -3.9  [-7.8, +0.1]  p=0.053  
+mW at fitted eps_scale
+  CH3                n=3   128.1  sd 0.3
+  F8H2               n=3   131.8  sd 1.3
+  CF3-cap (H1)       n=3   128.4  sd 1.1
+  C8 (H2)            n=3   128.4  sd 0.8
+  CH3 3.5/nm2 (H3)   n=3   134.7  sd 0.8
+  F6H2 (H4)          n=3   131.8  sd 1.4
+mW TEST {"surfaces_used": ["ch3", "f8h", "cf3", "c8", "ch3lo", "f6h"], "spearman": -0.08571428571428573, "spearman_pass": false, "mae_heldout_deg": 2.523693765440804, "mae_pass": true, "ordering_pass": false, "f8h_ch3_resolved": false, "mw_validated": false}
+  order f8h-cf3: AA +2.9 mW +3.3 ok
+  order f8h-c8: AA +2.8 mW +3.4 ok
+  order f8h-ch3lo: AA +3.1 mW -2.9 FLIPPED
+HEXADECANE {"density_g_cm3": 0.886296668, "err_g_cm3": 0.0006404817872695477, "experiment_g_cm3": 0.77, "relative_error": 0.1510346337662336, "pass_within_3pct": false}
+RUN CHECKS (T within 5 K, halves within 5 deg):  {'gate_ch3': {'angle_deg': 128.4907119700269, 'angle_err_deg': 1.170734659508392, 'angle_first_half': 128.51895690919594, 'angle_second_half': 128.52873802914135, 'mean_T': 307.7981638361639}, 'A_ch3_s2': {'angle_deg': 130.72288818639035, 'angle_err_deg': 1.1392469174770095, 'angle_first_half': 130.35005827826876, 'angle_second_half': 131.0879444185829, 'mean_T': 306.83860939060935}, 'A_ch3_s3': {'angle_deg': 132.985850922003, 'angle_err_deg': 1.3170118772821975, 'angle_first_half': 134.2067276996312, 'angle_second_half': 131.72813169075846, 'mean_T': 307.2576163836163}, 'A_ch3_s4': {'angle_deg': 131.0322962361757, 'angle_err_deg': 1.4293966186537708, 'angle_first_half': 133.0199048843176, 'angle_second_half': 129.21881604825205, 'mean_T': 307.5517092907093}, 'A_ch3_s5': {'angle_deg': 131.8638520124737, 'angle_err_deg': 1.1454343728328313, 'angle_first_half': 129.13792620937284, 'angle_second_half': 134.85244820475796, 'mean_T': 307.19101298701304}, 'A_f8h_s5': {'angle_deg': 135.42891982828743, 'angle_err_deg': 2.137124824612468, 'angle_first_half': 132.93357012402092, 'angle_second_half': 137.9962147572928, 'mean_T': 303.87769530469535}, 'gate_cf3': {'angle_deg': 131.47009311913672, 'angle_err_deg': 2.8856051069176845, 'angle_first_half': 132.62690647210536, 'angle_second_half': 130.36967569809866, 'mean_T': 307.42328071928074}, 'A_cf3_s2': {'angle_deg': 129.97397656443238, 'angle_err_deg': 0.934610337528131, 'angle_first_half': 131.43451969464326, 'angle_second_half': 128.6113930446124, 'mean_T': 306.58088411588415}, 'A_cf3_s3': {'angle_deg': 127.7716491822127, 'angle_err_deg': 1.510721714600364, 'angle_first_half': 126.4128212178874, 'angle_second_half': 129.29200273641325, 'mean_T': 307.2885304695305}, 'A_cf3_s4': {'angle_deg': 130.1412821011601, 'angle_err_deg': 1.7822354653033152, 'angle_first_half': 128.81205543618944, 'angle_second_half': 131.64369905615084, 'mean_T': 307.61682117882117}, 'A_cf3_s5': {'angle_deg': 131.00478313912654, 'angle_err_deg': 1.3682356532839237, 'angle_first_half': 132.230433908, 'angle_second_half': 129.82957846604745, 'mean_T': 306.94529570429575}, 'A_c8_s2': {'angle_deg': 129.7288171872883, 'angle_err_deg': 1.3975528163025084, 'angle_first_half': 127.28167071652646, 'angle_second_half': 132.3183317447277, 'mean_T': 304.7305764235764}, 'A_c8_s3': {'angle_deg': 129.60051412039346, 'angle_err_deg': 1.2827309583412847, 'angle_first_half': 129.09279651048416, 'angle_second_half': 130.0731556411154, 'mean_T': 306.2993666333667}, 'A_ch3lo_s1': {'angle_deg': 130.63555448308804, 'angle_err_deg': 1.5547330779167234, 'angle_first_half': 129.42032394586906, 'angle_second_half': 131.8631310392208, 'mean_T': 306.701031968032}, 'A_ch3lo_s2': {'angle_deg': 130.35656181237277, 'angle_err_deg': 1.2106898943546798, 'angle_first_half': 128.20087155302477, 'angle_second_half': 132.6384289164935, 'mean_T': 305.4185814185814}, 'A_f6h_s2': {'angle_deg': 133.5871330135393, 'angle_err_deg': 2.9243089637913586, 'angle_first_half': 136.6715619399196, 'angle_second_half': 131.02294334476218, 'mean_T': 303.577967032967}}
