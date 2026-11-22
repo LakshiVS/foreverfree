@@ -1,6 +1,6 @@
 # Simulated vs experimental contact angles (Stage A, step 6)
 
-Status: **water done (simulation = 1 seed per surface, to be replaced by the 5-seed Stage A means); hexadecane experimental values in, simulation pending.** Raw values: [`data/literature_angles.csv`](../data/literature_angles.csv).
+Status: **water done with 5-seed Stage A means (Nov 22, `results/stage_a.json`); hexadecane experimental values in, simulation pending (OPLS-AA hexadecane failed the bulk density check).** Raw values: [`data/literature_angles.csv`](../data/literature_angles.csv).
 
 ## Sources
 
@@ -11,16 +11,16 @@ Both are from the same laboratory (T. R. Lee, Houston). An independent CH3 value
 
 ## Water
 
-| Our surface | Experimental analogue | Experiment θa | Simulation θ (all-atom, 1 seed) | Sim − exp |
+| Our surface | Experimental analogue | Experiment θa | Simulation θ (all-atom, 5 seeds, mean [95% CI]) | Sim − exp |
 | --- | --- | --- | --- | --- |
-| CH3 (C12, 4.6 nm⁻²) | C11–C12 alkanethiol | 114–115° | 128.5 ± 1.2° | **+14°** |
-| CF3-capped (4.6 nm⁻²) | CF3(CH2)11SH | 108–110° | 131.5 ± 2.9° | **+22°** |
-| F8H2 (3.5 nm⁻²) | F(CF2)8(CH2)11SH | 126° | 131.8 ± 1.1° | **+6°** |
+| CH3 (C12, 4.6 nm⁻²) | C11–C12 alkanethiol | 114–115° | 131.0 [129.0, 133.1]° | **+17°** |
+| CF3-capped (4.6 nm⁻²) | CF3(CH2)11SH | 108–110° | 130.1 [128.3, 131.8]° | **+21°** |
+| F8H2 (3.5 nm⁻²) | F(CF2)8(CH2)11SH | 126° | 132.9 [130.6, 135.3]° | **+7°** |
 
 | Difference | Experiment | Simulation |
 | --- | --- | --- |
-| F8H2 − CH3 | **+12°** | +3.3 ± 1.6° |
-| CF3-capped − CH3 | **−5 to −6°** (CF3 cap wets *more*) | +3.0 ± 3.1° (unresolved) |
+| F8H2 − CH3 | **+12°** | +1.9 [−0.7, +4.5]° (not resolved, p = 0.13) |
+| CF3-capped − CH3 | **−5 to −6°** (CF3 cap wets *more*) | −0.9 [−3.2, +1.3]° (not resolved) |
 
 ## Hexadecane
 
@@ -45,14 +45,17 @@ This supports the research plan's choice of hexadecane as the primary metric.
 - **Experimental values marked "read from figure" carry about ±2° reading error.** The water
   values from Colorado & Lee Table 1 are exact up to rounding of the tabulated work of adhesion.
 
-## What this tells us (preliminary, 1 seed)
+## What this tells us (5 seeds per reference surface)
 
 1. **The direction is right for the telomer:** F8H2 is above CH3 in both.
-2. **The size is not:** the simulation compresses the water difference from about 12° to about 3°,
-   mainly because the CH3 surface comes out about 14° too hydrophobic.
-3. **The CF3-cap dipole effect is not reproduced.** Experiment shows a CF3 cap wets *more* than
-   CH3 (a surface-dipole effect); the simulation gives no resolved difference, with the
-   opposite sign. Stage A replicas will show whether this is noise or systematic.
+2. **The size is not:** the simulation compresses the water difference from about 12° to about
+   2°, which the 5 seeds cannot resolve; the CH3 surface comes out about 17° too hydrophobic.
+3. **The CF3-cap effect:** experiment shows a CF3 cap wets *more* than CH3; the simulation now has
+   the same sign but only −0.9°, not resolved.
+4. **Related findings (Nov 22):** OPLS-AA hexadecane is 15% too dense at 300 K (0.886 vs 0.770
+   g/cm³), the known over-ordering of long alkanes in OPLS-AA, which likely also affects the
+   coating chains; and the all-atom water runs about 6 K hot (304–308 K) while the whole mobile
+   group holds 300 K, a single-thermostat artefact.
 
 These are force-field questions (research plan Q4–Q6) to raise at Gate A, not reasons to change
 the frozen protocol after the fact. Candidate checks: the CH3/CH2 – water Lennard-Jones
