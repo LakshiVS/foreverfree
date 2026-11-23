@@ -1,0 +1,82 @@
+{
+  "protocol": "0.2",
+  "all_atom": {
+    "ch3": {
+      "n": 1,
+      "mean": 89.29973102201349,
+      "sd": NaN,
+      "se": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ],
+      "values": [
+        89.29973102201349
+      ]
+    },
+    "f8h": {
+      "n": 1,
+      "mean": 92.26288855240898,
+      "sd": NaN,
+      "se": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ],
+      "values": [
+        92.26288855240898
+      ]
+    },
+    "cf3": {
+      "n": 1,
+      "mean": 92.35459194977403,
+      "sd": NaN,
+      "se": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ],
+      "values": [
+        92.35459194977403
+      ]
+    }
+  },
+  "runs": {
+    "H_ch3_s1": {
+      "angle_deg": 89.29973102201349,
+      "angle_err_deg": 6.216000918528588,
+      "angle_first_half": 100.4137553975372,
+      "angle_second_half": 80.68333556212434,
+      "mean_T": 299.9319410589411
+    },
+    "H_f8h_s1": {
+      "angle_deg": 92.26288855240898,
+      "angle_err_deg": 10.060507402184344,
+      "angle_first_half": 109.96685557559847,
+      "angle_second_half": 74.16601361250012,
+      "mean_T": 300.12044555444555
+    },
+    "H_cf3_s1": {
+      "angle_deg": 92.35459194977403,
+      "angle_err_deg": 3.5264127539005035,
+      "angle_first_half": 96.129282016533,
+      "angle_second_half": 88.27476144632445,
+      "mean_T": 300.0838181818182
+    }
+  },
+  "mw": {},
+  "all_atom_pairs": {},
+  "mw_test": {
+    "surfaces_used": [],
+    "mw_validated": null,
+    "note": "held-out set incomplete; not evaluated"
+  },
+  "hexadecane_bulk": {
+    "density_g_cm3": 0.886296668,
+    "err_g_cm3": 0.0006404817872695477,
+    "experiment_g_cm3": 0.77,
+    "relative_error": 0.1510346337662336,
+    "pass_within_3pct": false
+  },
+  "prefix": "H"
+}

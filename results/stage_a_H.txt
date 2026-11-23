@@ -1,0 +1,9 @@
+ALL-ATOM WATER (seeds; mean, 95% CI)
+  CH3                n=1    89.3  [nan, nan]  sd nan  vals 89.3
+  F8H2               n=1    92.3  [nan, nan]  sd nan  vals 92.3
+  CF3-cap (H1)       n=1    92.4  [nan, nan]  sd nan  vals 92.4
+PAIRS (a - b, Welch 95% CI)
+mW at fitted eps_scale
+mW TEST {"surfaces_used": [], "mw_validated": null, "note": "held-out set incomplete; not evaluated"}
+HEXADECANE {"density_g_cm3": 0.886296668, "err_g_cm3": 0.0006404817872695477, "experiment_g_cm3": 0.77, "relative_error": 0.1510346337662336, "pass_within_3pct": false}
+RUN CHECKS (T within 5 K, halves within 5 deg):  {'H_ch3_s1': {'angle_deg': 89.29973102201349, 'angle_err_deg': 6.216000918528588, 'angle_first_half': 100.4137553975372, 'angle_second_half': 80.68333556212434, 'mean_T': 299.9319410589411}, 'H_f8h_s1': {'angle_deg': 92.26288855240898, 'angle_err_deg': 10.060507402184344, 'angle_first_half': 109.96685557559847, 'angle_second_half': 74.16601361250012, 'mean_T': 300.12044555444555}, 'H_cf3_s1': {'angle_deg': 92.35459194977403, 'angle_err_deg': 3.5264127539005035, 'angle_first_half': 96.129282016533, 'angle_second_half': 88.27476144632445, 'mean_T': 300.0838181818182}}
