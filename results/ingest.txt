@@ -1,0 +1,43 @@
+gate_ch3         rejected    128.49  temperature
+gate_cf3         rejected    131.47  temperature
+gate_f8h         passed      131.83  
+A_c8_s1          passed       131.0  
+A_c8_s2          rejected    129.73  halves
+A_c8_s3          rejected     129.6  temperature
+A_cf3_s2         rejected    129.97  temperature
+A_cf3_s3         rejected    127.77  temperature
+A_cf3_s4         rejected    130.14  temperature
+A_cf3_s5         rejected     131.0  temperature
+A_ch3lo_s1       rejected    130.64  temperature
+A_ch3lo_s2       rejected    130.36  temperature
+A_ch3lo_s3       passed      128.54  
+A_ch3_s2         rejected    130.72  temperature
+A_ch3_s3         rejected    132.99  temperature
+A_ch3_s4         rejected    131.03  temperature
+A_ch3_s5         rejected    131.86  temperature;halves
+A_f6h_s1         passed      135.68  
+A_f6h_s2         rejected    133.59  halves
+A_f6h_s3         passed      131.84  
+A_f8h_s2         passed      132.42  
+A_f8h_s3         passed      134.33  
+A_f8h_s4         passed      130.74  
+A_f8h_s5         rejected    135.43  halves
+B_cf3_s1         passed      134.46  
+B_cf3_s2         passed      134.48  
+B_cf3_s3         passed      130.01  
+B_cf3_s4         passed      133.12  
+B_cf3_s5         passed      133.61  
+B_ch3_s1         passed      131.84  
+B_ch3_s2         passed      129.44  
+B_ch3_s3         passed      130.88  
+B_ch3_s4         passed      129.17  
+B_ch3_s5         passed      129.32  
+B_f8h_s1         passed      134.95  
+B_f8h_s2         passed      133.66  
+B_f8h_s3         passed      132.47  
+B_f8h_s4         passed      136.18  
+B_f8h_s5         passed      135.74  
+H_cf3_s1         rejected     92.35  halves
+H_ch3_s1         rejected      89.3  halves
+H_f8h_s1         rejected     92.26  halves
+DONE
