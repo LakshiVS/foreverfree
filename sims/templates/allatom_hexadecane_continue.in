@@ -1,0 +1,63 @@
+# ForeverFree: continue a finished hexadecane droplet run (pilot extension, diagnostic).
+# Generated from sims/templates/allatom_hexadecane_continue.in by sims/extend.py; do not edit by hand.
+# Starts from ../final.data (positions and velocities at the end of the original run). That file
+# was written with "nocoeff", so the force-field coefficients come from coeffs.in, which is
+# extracted verbatim from the original ../system.data. No minimisation, no new velocities.
+
+units           real
+atom_style      full
+boundary        p p f
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix geometric
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+special_bonds   lj/coul 0.0 0.0 0.5
+kspace_style    ${kspace_style} ${kspace_accuracy}
+kspace_modify   slab 3.0
+
+read_data       ../final.data
+include         coeffs.in
+
+group           frozen   type ${frozen_types}
+group           mobile   subtract all frozen
+group           probe    type ${probe_types}
+group           liquid   type ${liquid_types}
+group           coating  subtract all liquid
+group           coatmob  subtract mobile liquid
+group           surftop  type ${top_types}
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        frozen set 0.0 0.0 0.0
+fix             freeze frozen setforce 0.0 0.0 0.0
+fix             lid mobile wall/reflect zhi EDGE
+
+compute         tmob mobile temp
+compute         tliq liquid temp
+compute         tcoat coatmob temp
+thermo_style    custom step time c_tmob c_tcoat c_tliq pe ke etotal
+thermo_modify   temp tmob norm no flush yes
+thermo          ${thermo_every}
+
+fix             rigid mobile shake 1.0e-4 20 0 b ${shake_bonds}
+fix             nvtl liquid nvt temp 300.0 300.0 200.0
+fix_modify      nvtl temp tliq
+fix             nvtc coatmob nvt temp 300.0 300.0 200.0
+fix_modify      nvtc temp tcoat
+timestep        ${timestep}
+
+reset_timestep  0
+fix             tlog all ave/time ${thermo_every} 1 ${thermo_every} c_tmob c_tcoat c_tliq file temperature.dat
+dump            liq probe custom ${dump_every} dump_liquid.lammpstrj id x y z
+dump_modify     liq sort id
+dump            top surftop custom ${dump_every} dump_surface.lammpstrj id x y z
+dump_modify     top sort id
+dump            render all custom ${render_every} dump_render.lammpstrj id type x y z
+dump_modify     render sort id
+run             ${n_steps}
+
+write_data      final.data nocoeff
+print           "FOREVERFREE_RUN_COMPLETE"
