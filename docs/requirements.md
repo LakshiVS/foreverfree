@@ -2,7 +2,7 @@
 
 Nov 4, 2026 · @Lakshi VS
 
-ForeverFree is a CSCI 596 final project: a team of LLM agents that plans, runs and checks parallel GPU molecular-dynamics simulations of water and oil droplets on candidate PFAS-free coatings, then ranks them against PFAS baselines. The GitHub repository is due Dec 11, 2026.
+ForeverFree is a CSCI 596 final project: a team of LLM agents that plans, runs and checks parallel GPU molecular-dynamics simulations of water and oil droplets on candidate PFAS-free coatings, then ranks them against PFAS baselines. The GitHub repository was due Dec 11, 2026; **moved to Dec 2, 2026 (Nov 23)** — see the revised schedule in the research plan, section 11.
 
 **Note (Nov 18):** where this doc differs from the Research Workflow and Risk Plan, the plan wins. Key changes there: 15–20 coatings with 3–5 replicas, hexadecane as the primary metric, mW conditional on calibration, references CH3 / CF3-capped / F8H2, five agents (adds Prosecutor), Bayesian-optimization baseline, fault-injection benchmark, and the visualization system.
 
