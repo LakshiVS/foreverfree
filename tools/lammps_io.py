@@ -21,6 +21,10 @@ PROTOCOLS = {
                   min_steps=500, kspace_style="pppm", kspace_accuracy="1.0e-4"),
     # Local laptop smoke test. The Homebrew LAMMPS build segfaults when PPPM is
     # initialised a second time (FFTW3-threads bug), so use Ewald, same physics.
+    # Hexadecane droplets (PROTOCOL 0.3): far more viscous than water, so 1 ns equilibration.
+    "production_hex": dict(timestep=2.0, n_equil=500_000, n_prod=500_000, dump_every=1000,
+                           settle_every=2500, render_every=25_000, thermo_every=500,
+                           min_steps=5000, kspace_style="pppm", kspace_accuracy="1.0e-4"),
     "smoke_local": dict(timestep=2.0, n_equil=500, n_prod=500, dump_every=100,
                         settle_every=100, render_every=250, thermo_every=50,
                         min_steps=300, kspace_style="ewald", kspace_accuracy="1.0e-4"),
@@ -36,12 +40,15 @@ def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
     fields.update(
         seed=seed,
         frozen_types=ids(["CB", "HB"]),
-        ow_type=t["OW"],
-        water_types=ids(["OW", "HW"]),
         top_types=ids(["HT", "FT"]),
         shake_bonds=" ".join(map(str, meta["lammps"]["shake_bond_types"])),
-        shake_angles=" ".join(map(str, meta["lammps"]["shake_angle_types"])),
     )
+    if "OW" in t:
+        fields.update(ow_type=t["OW"], water_types=ids(["OW", "HW"]),
+                      shake_angles=" ".join(map(str, meta["lammps"]["shake_angle_types"])))
+    else:  # hexadecane droplet: the carbons are the density probe
+        template = "allatom_hexadecane.in"
+        fields.update(probe_types=ids(["LC3", "LC2"]), liquid_types=ids(["LC3", "LC2", "LH3", "LH2"]))
     text = Template((TEMPLATES / template).read_text()).substitute(fields)
     out = run_dir / "in.lammps"
     out.write_text(text)

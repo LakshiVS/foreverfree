@@ -132,3 +132,11 @@ standard error (5 blocks), angle reported separately for each half of production
   it changes no force). Values read from Table 2 of the article (USC library access); unit tests
   check the conversion against the paper's Fourier values. Every run records
   `parameter_set` in `system.json`. Hexadecane H atoms split into LH3/LH2 (different ε).
+- **0.3.1 (Nov 22, 2026, before any hexadecane droplet run):** hexadecane droplet settings.
+  160 molecules (8,000 atoms) on every surface, started as a melted-in-place lattice block;
+  box widened to about 160 Å in x because oil spreads far more than water (a 48° drop of this
+  size is about 100 Å wide; the gap to its periodic image stays above 50 Å); 1 ns equilibration
+  + 1 ns production at 2 fs (`production_hex`), because hexadecane is about 3× more viscous than
+  water; same split thermostats; the density probe for the angle fit is the hexadecane carbons
+  (`dump_liquid.lammpstrj`). First a pilot of one seed per reference surface to measure cost and
+  check that no droplet spreads into a film; the full 5 seeds follow only if the pilot passes.

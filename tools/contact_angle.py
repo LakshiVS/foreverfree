@@ -201,6 +201,12 @@ def analyse(frames_x, frames_z, lx, ly, z_surface, n_blocks=5, exclude_A=5.0) ->
     }
 
 
+def liquid_dump(run_dir: Path) -> Path:
+    """dump_liquid.lammpstrj (hexadecane carbons) if present, else dump_water.lammpstrj (O)."""
+    p = run_dir / "dump_liquid.lammpstrj"
+    return p if p.exists() else run_dir / "dump_water.lammpstrj"
+
+
 def surface_height(path: Path) -> float:
     """Mean z of the outermost coating atoms over all frames of the surface dump."""
     zs = [data[:, cols.index("z")].mean() for _, _, data, cols in read_dump(path)]
@@ -214,7 +220,7 @@ def main(argv=None):
     p.add_argument("--exclude", type=float, default=5.0, help="A above the surface to ignore")
     p.add_argument("--plot", action="store_true")
     a = p.parse_args(argv)
-    frames, box, _ = load_xz(a.run_dir / "dump_water.lammpstrj")
+    frames, box, _ = load_xz(liquid_dump(a.run_dir))
     lx, ly = box[0, 1] - box[0, 0], box[1, 1] - box[1, 0]
     z0 = surface_height(a.run_dir / "dump_surface.lammpstrj")
     res = analyse([f[:, 0] for f in frames], [f[:, 1] for f in frames], lx, ly, z0, a.blocks, a.exclude)

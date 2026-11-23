@@ -6,7 +6,9 @@ Implements PROTOCOL.md v0.2 exactly:
   * mW test on held-out H1-H4: Spearman >= 0.8 over the 6 surfaces, mean |error|
     <= 3 deg over H1-H4, and ordering preserved for every resolved all-atom pair.
 
-  python -m sims.stage_a_analysis            # writes results/stage_a.json, prints a summary
+  python -m sims.stage_a_analysis            # protocol 0.2 water: gate_* + A_*, results/stage_a.json
+  python -m sims.stage_a_analysis --prefix B # protocol 0.3 water references: results/stage_a_B.json
+  python -m sims.stage_a_analysis --prefix H # protocol 0.3 hexadecane droplets: results/stage_a_H.json
 """
 from __future__ import annotations
 
@@ -26,14 +28,14 @@ LABEL = {"ch3": "CH3", "f8h": "F8H2", "cf3": "CF3-cap (H1)", "c8": "C8 (H2)",
 
 
 def measure_run(d: Path) -> dict | None:
-    from tools.contact_angle import analyse, load_xz, surface_height
+    from tools.contact_angle import analyse, liquid_dump, load_xz, surface_height
     if not (d / "log.lammps").exists() or "FOREVERFREE_RUN_COMPLETE" not in (d / "log.lammps").read_text():
         return None
     cache = d / "contact_angle.json"
     if cache.exists():
         res = json.loads(cache.read_text())
     else:
-        frames, box, _ = load_xz(d / "dump_water.lammpstrj")
+        frames, box, _ = load_xz(liquid_dump(d))
         lx, ly = box[0, 1] - box[0, 0], box[1, 1] - box[1, 0]
         z0 = surface_height(d / "dump_surface.lammpstrj")
         res = analyse([f[:, 0] for f in frames], [f[:, 1] for f in frames], lx, ly, z0)
@@ -45,7 +47,12 @@ def measure_run(d: Path) -> dict | None:
     return res
 
 
+PREFIX = None
+
+
 def all_atom_runs(surf: str) -> list[Path]:
+    if PREFIX:
+        return sorted((ROOT / "runs").glob(f"{PREFIX}_{surf}_s*"))
     runs = sorted((ROOT / "runs").glob(f"A_{surf}_s*"))
     gate = ROOT / "runs" / f"gate_{surf}"
     return ([gate] if gate.exists() else []) + runs
@@ -71,7 +78,12 @@ def welch(a: list[float], b: list[float]) -> dict:
             "p": float(p), "resolved": bool(diff - half > 0 or diff + half < 0)}
 
 
-def main():
+def main(argv=None):
+    import argparse
+    global PREFIX
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--prefix", help="run-name prefix (B, H, ...); default: gate_* + A_*")
+    PREFIX = ap.parse_args(argv).prefix
     out = {"protocol": "0.2", "all_atom": {}, "runs": {}, "mw": {}}
     aa = {}
     for s in SURFACES:
@@ -96,7 +108,7 @@ def main():
     mw = {}
     for s in SURFACES:
         vals = []
-        for d in sorted((ROOT / "runs").glob(f"v4h_{s}_s*")):
+        for d in ([] if PREFIX else sorted((ROOT / "runs").glob(f"v4h_{s}_s*"))):
             r = measure_run(d)
             if r is None:
                 continue
@@ -137,7 +149,9 @@ def main():
         out["hexadecane_bulk"] = density_result(dens)
 
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "stage_a.json").write_text(json.dumps(out, indent=2))
+    out["prefix"] = PREFIX
+    name = f"stage_a_{PREFIX}.json" if PREFIX else "stage_a.json"
+    (ROOT / "results" / name).write_text(json.dumps(out, indent=2))
 
     print("ALL-ATOM WATER (seeds; mean, 95% CI)")
     for s, v in out["all_atom"].items():
