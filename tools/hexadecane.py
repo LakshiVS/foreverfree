@@ -56,13 +56,18 @@ def molecule_template():
     return types, pos, bonds
 
 
-def add_block(sysm: System, origin, nx, ny, nz, ax, ay, az, mol0, rng):
-    """Lattice of all-trans molecules along x, each spun randomly about its own axis."""
+def add_block(sysm: System, origin, nx, ny, nz, ax, ay, az, mol0, rng, n_max=None):
+    """Lattice of all-trans molecules along x, each spun randomly about its own axis.
+
+    Filled bottom layer first; stops after n_max molecules (same droplet size on every surface).
+    """
     types, pos, bonds = molecule_template()
     mol = mol0
-    for i in range(nx):
+    for k in range(nz):
         for j in range(ny):
-            for k in range(nz):
+            for i in range(nx):
+                if n_max is not None and mol - mol0 >= n_max:
+                    return mol
                 phi = rng.uniform(0, 2 * np.pi)
                 R = np.array([[1, 0, 0], [0, math.cos(phi), -math.sin(phi)], [0, math.sin(phi), math.cos(phi)]])
                 c = np.asarray(origin) + np.array([(i + 0.5) * ax, (j + 0.5) * ay, (k + 0.5) * az])

@@ -13,6 +13,8 @@ along x (uniform within +/- a quarter of the box), and the initial velocities.
 
 Protocol 0.3 (L-OPLS, split thermostats) references, 5 fresh seeds each:
   python -m sims.stage_a build --prefix B --only ch3 cf3 f8h --seeds 1 2 3 4 5
+Hexadecane droplets (PROTOCOL 0.3, 160 molecules, 160 A box, 1 ns + 1 ns):
+  python -m sims.stage_a build --prefix H --liquid hexadecane --only ch3 cf3 f8h --seeds 1 2 3 4 5
 """
 from __future__ import annotations
 
@@ -49,7 +51,8 @@ def replica_spec(base: SurfaceSpec, name: str, seed: int) -> SurfaceSpec:
     return dataclasses.replace(base, name=name, seed=seed, droplet_x_shift=shift)
 
 
-def cmd_build(only: list[str] | None, prefix: str = "A", seeds: list[int] | None = None):
+def cmd_build(only: list[str] | None, prefix: str = "A", seeds: list[int] | None = None,
+              liquid: str = "water"):
     names = []
     from tools import forcefield as ff
     for surf, default_seeds in SEEDS.items():
@@ -60,12 +63,15 @@ def cmd_build(only: list[str] | None, prefix: str = "A", seeds: list[int] | None
             d = ROOT / "runs" / name
             d.mkdir(parents=True, exist_ok=True)
             spec = replica_spec(SURFACES[surf], name, seed)
+            if liquid == "hexadecane":  # wider box: oil spreads far more than water
+                spec = dataclasses.replace(spec, liquid="hexadecane", target_lx=160.0)
             sysm, meta = build(spec)
             meta["lammps"] = write_data(sysm, d / "system.data")
             meta["surface"] = surf
             meta["parameter_set"] = ff.PARAMETER_SET
             (d / "system.json").write_text(json.dumps(meta, indent=2))
-            write_input(d, protocol="production", seed=10_000 + seed)
+            write_input(d, protocol="production_hex" if liquid == "hexadecane" else "production",
+                        seed=10_000 + seed)
             pc = run_checks(d)
             (d / "precheck.json").write_text(json.dumps(pc, indent=2))
             print(f"{name}: {meta['n_atoms']} atoms, shift {spec.droplet_x_shift:+.1f} A, "
@@ -85,8 +91,9 @@ def main(argv=None):
     b.add_argument("--only", nargs="*", choices=sorted(SURFACES))
     b.add_argument("--prefix", default="A", help="run-name prefix (B = protocol 0.3 references)")
     b.add_argument("--seeds", nargs="*", type=int)
+    b.add_argument("--liquid", choices=["water", "hexadecane"], default="water")
     a = p.parse_args(argv)
-    cmd_build(a.only, a.prefix, a.seeds)
+    cmd_build(a.only, a.prefix, a.seeds, a.liquid)
 
 
 if __name__ == "__main__":

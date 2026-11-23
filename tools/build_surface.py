@@ -41,6 +41,8 @@ class SurfaceSpec:
     vacuum_above: float = 60.0  # A above the initial water block
     seed: int = 1               # water orientations
     droplet_x_shift: float = 0.0  # A; replicas move the initial droplet along x
+    liquid: str = "water"         # "water" (SPC/E) or "hexadecane" (L-OPLS)
+    n_hexadecane: int = 160       # molecules, if liquid == "hexadecane"
 
 
 @dataclass
@@ -167,39 +169,52 @@ def build(spec: SurfaceSpec) -> tuple[System, dict]:
     n_chain_atoms = len(sysm.types)
     z_top = max(p[2] for p in sysm.pos)
 
-    # water block: lattice spanning y, roughly square cross-section in x-z
-    a = WATER_NUMBER_DENSITY ** (-1.0 / 3.0)
-    nyw = max(1, round(ly / a))
-    ay = ly / nyw
-    per_layer = spec.n_water / nyw
-    nxw = max(1, round(math.sqrt(per_layer)))
-    nzw = math.ceil(per_layer / nxw)
-    x0 = lx / 2.0 - (nxw - 1) * a / 2.0 + spec.droplet_x_shift
-    z0 = z_top + 3.0 + 1.0
-    sites_w = [(x0 + i * a, (j + 0.5) * ay, z0 + k * a)
-               for k in range(nzw) for j in range(nyw) for i in range(nxw)][: spec.n_water]
+    if spec.liquid == "hexadecane":
+        # block of all-trans molecules along x, spanning y; it melts during equilibration
+        from tools.hexadecane import add_block
+        ax, nx = 22.0, 2
+        ny = max(1, round(ly / 4.8))
+        ay, az = ly / ny, 4.8
+        nz = math.ceil(spec.n_hexadecane / (nx * ny))
+        origin = (lx / 2.0 - nx * ax / 2.0 + spec.droplet_x_shift, 0.0, z_top + 3.0)
+        mol_end = add_block(sysm, origin, nx, ny, nz, ax, ay, az, len(sites) + 1, rng,
+                            n_max=spec.n_hexadecane)
+        n_liquid = mol_end - (len(sites) + 1)
+    else:
+        # water block: lattice spanning y, roughly square cross-section in x-z
+        a = WATER_NUMBER_DENSITY ** (-1.0 / 3.0)
+        nyw = max(1, round(ly / a))
+        ay = ly / nyw
+        per_layer = spec.n_water / nyw
+        nxw = max(1, round(math.sqrt(per_layer)))
+        nzw = math.ceil(per_layer / nxw)
+        x0 = lx / 2.0 - (nxw - 1) * a / 2.0 + spec.droplet_x_shift
+        z0 = z_top + 3.0 + 1.0
+        sites_w = [(x0 + i * a, (j + 0.5) * ay, z0 + k * a)
+                   for k in range(nzw) for j in range(nyw) for i in range(nxw)][: spec.n_water]
 
-    # random orientations, rejecting any that put an H within 1.7 A of another
-    # molecule's atom (minimum image in the periodic y direction)
-    placed = np.empty((0, 3))
-    mol = len(sites) + 1
-    for (x, y, z) in sites_w:
-        o = np.array([x, y, z])
-        near = placed[np.abs(placed[:, 2] - z) < 4.0] if len(placed) else placed
-        for orient in _water_orientations(rng, 100):
-            hs = orient[1:] + o
-            if len(near):
-                d = near[None, :, :] - hs[:, None, :]
-                d[..., 1] -= ly * np.round(d[..., 1] / ly)
-                if np.min(np.linalg.norm(d, axis=-1)) < 1.7:
-                    continue
-            break
-        io = sysm.add("OW", o, mol)
-        h1 = sysm.add("HW", hs[0], mol)
-        h2 = sysm.add("HW", hs[1], mol)
-        sysm.bonds += [(io, h1), (io, h2)]
-        placed = np.vstack([placed, o, hs])
-        mol += 1
+        # random orientations, rejecting any that put an H within 1.7 A of another
+        # molecule's atom (minimum image in the periodic y direction)
+        placed = np.empty((0, 3))
+        mol = len(sites) + 1
+        for (x, y, z) in sites_w:
+            o = np.array([x, y, z])
+            near = placed[np.abs(placed[:, 2] - z) < 4.0] if len(placed) else placed
+            for orient in _water_orientations(rng, 100):
+                hs = orient[1:] + o
+                if len(near):
+                    d = near[None, :, :] - hs[:, None, :]
+                    d[..., 1] -= ly * np.round(d[..., 1] / ly)
+                    if np.min(np.linalg.norm(d, axis=-1)) < 1.7:
+                        continue
+                break
+            io = sysm.add("OW", o, mol)
+            h1 = sysm.add("HW", hs[0], mol)
+            h2 = sysm.add("HW", hs[1], mol)
+            sysm.bonds += [(io, h1), (io, h2)]
+            placed = np.vstack([placed, o, hs])
+            mol += 1
+        n_liquid = len(sites_w)
 
     z_water_top = max(p[2] for p in sysm.pos[n_chain_atoms:])
     sysm.box = (0.0, lx, 0.0, ly, z_anchor - 2.0, z_water_top + spec.vacuum_above)
@@ -210,7 +225,9 @@ def build(spec: SurfaceSpec) -> tuple[System, dict]:
         "n_chains": len(sites),
         "chain_spacing_A": spacing,
         "actual_density_per_nm2": len(sites) / (lx * ly / 100.0),
-        "n_water": len(sites_w),
+        "liquid": spec.liquid,
+        "n_liquid_molecules": n_liquid,
+        "n_water": n_liquid if spec.liquid == "water" else 0,
         "n_atoms": len(sysm.types),
         "box": sysm.box,
         "initial_monolayer_top_z": z_top,
