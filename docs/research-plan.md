@@ -291,6 +291,32 @@ Three changes are worth adopting now, one depends on the mW calibration, and one
 
 ## 11. Schedule and decision gates
 
+### Revised schedule (Nov 23, 2026): everything due Wed Dec 2
+
+The final repo, results and talk are all due Dec 2 (previously Dec 11). Following the scope rule,
+the campaign shrinks to about 10 candidates in 2 agent rounds; seed counts, checks and validation are
+unchanged. This replaces the dates below where they differ.
+
+| Date | Work | Gate |
+| --- | --- | --- |
+| Mon Nov 23 | Pilot extensions finish; oil settling time; PROTOCOL 0.3.3 (oil run length); start `data/candidates.csv`, `tools/slurm.py` | |
+| Tue Nov 24 | Submit 15 hexadecane references (3 surfaces x 5 seeds) + size check (CH3, F8H2 x 3 seeds) through the pipeline; start agent code | B |
+| Wed Nov 25 | Orchestrator + Scientist, Engineer, Prosecutor, Judge, Reporter; schemas, round logs, budget stop; water density profiles | |
+| Thu Nov 26 | Hexadecane references in; F8H2 vs CH3 CIs for both liquids; literature table at protocol 0.3; agent dry run | A |
+| Fri Nov 27 | Agent round 1: 5 candidates, water + hexadecane, 3 seeds (30 runs), objection raised and judged | C |
+| Sat Nov 28 | Round 1 checked; round 2: 5 more candidates (30 runs); random baseline on equal budget | |
+| Sun Nov 29 | Round 2 checked; figures start | |
+| Mon Nov 30 | Statistics (Welch, Holm), ranking and rejection charts, renders, GIF, density-profile figure | |
+| Tue Dec 1 | README, dataset CSV, CI green, talk slides | |
+| Wed Dec 2 | Final check, push, repo access for Prof. Nakano, talk | |
+
+Cut: candidates 15-20 -> ~10, third round, separate confirmation tier (screening is already all-atom,
+3 seeds), Bayesian-optimisation baseline (only if time; no new runs), demo video, scaling benchmark,
+PTFE/PDMS/wax (limitations). Decision points: oil settling > 3 ns -> round 2 drops to 3-4 candidates;
+agents not working by Nov 27 morning -> round 1 from a fixed list through the same pipeline, agent
+round shown on 2-3 candidates. Compute: ~80 more runs, roughly 300-500 GPU-hours (< 2% of the
+account's remaining SUs), up to 36 GPUs at once.
+
 If Gate A slips past Nov 24, cut candidates, never replicas. The class talk assumes the Dec 2 slot; Thanksgiving (Nov 26) falls in Stage C, so start the agent code early in Stage B.
 
 &#91;embedded content: schedule · Nov 18 to Dec 11, 2026\]
