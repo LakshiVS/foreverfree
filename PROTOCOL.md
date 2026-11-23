@@ -150,3 +150,11 @@ standard error (5 blocks), angle reported separately for each half of production
   thresholds, the checks, the angle code and the tests are locked by SHA-256
   (`config/locked.sha256.json`, verified in CI); changing them needs a human, a changelog
   entry here, and `python -m tools.lock update`.
+- **Hexadecane pilot extension (Nov 23, 2026). Not a protocol change; diagnostic only.**
+  The three 0.3.1 pilots (`runs/H_*_s1`) passed temperature and integrity but failed the halves
+  check (angle still falling: CH3 100→81°, CF3-cap 96→88°, F8H2 110→74°). Each is continued for
+  2 ns from its final state (`python -m sims.extend`; same force field, thermostats and timestep,
+  no minimisation or new velocities; verified locally to restart at the identical energy). The
+  angle is then measured in 0.25 ns blocks over the whole 4 ns (`results/hex_settling.json`) to
+  choose the equilibration length of the 5-seed hexadecane runs, which will be fixed in a 0.3.3
+  entry before any of them is built. Extension runs are never reported as results.
