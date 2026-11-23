@@ -281,7 +281,7 @@ def write_data(sysm: System, path: Path) -> dict:
         L.append(f"{i} {K:.4f} {t0:.4f}  # {'-'.join(k)}")
     L += ["", "Dihedral Coeffs # opls", ""]
     for k, i in dt.items():
-        v = ff.lookup(ff.DIHEDRALS, ff.dihedral_key(*map(cls, k)), "dihedral")
+        v = ff.dihedral_params(k)
         L.append(f"{i} {v[0]:.4f} {v[1]:.4f} {v[2]:.4f} {v[3]:.4f}  # {'-'.join(k)}")
     L += ["", "Atoms # full", ""]
     for i, (t, p, m) in enumerate(zip(sysm.types, sysm.pos, sysm.mol), start=1):
@@ -297,13 +297,14 @@ def write_data(sysm: System, path: Path) -> dict:
         L.append(f"{n} {dt[dkey(*[sysm.types[x] for x in q])]} " + " ".join(str(x + 1) for x in q))
     path.write_text("\n".join(L) + "\n")
 
-    hydrogen = {"HC", "HT", "HW", "LH"}  # HB is frozen, so never SHAKEn
+    hydrogen = {"HC", "HT", "HW", "LH2", "LH3"}  # HB is frozen, so never SHAKEn
     return {
         "atom_types": atype,
         "bond_types": {"-".join(k): v for k, v in btypes.items()},
         "angle_types": {"-".join(k): v for k, v in at.items()},
         "shake_bond_types": sorted(v for k, v in btypes.items() if hydrogen & set(k) and "HB" not in k),
         "shake_angle_types": sorted(v for k, v in at.items() if k == ("HW", "OW", "HW")),
+        "parameter_set": ff.PARAMETER_SET,
         "n_angles": len(angles),
         "n_dihedrals": len(dihedrals),
     }

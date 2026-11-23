@@ -124,3 +124,11 @@ standard error (5 blocks), angle reported separately for each half of production
   4. *Rerun order once final:* hexadecane bulk density first (section 4, check 2); only if it
      passes, the three reference surfaces × 5 seeds in water, then hexadecane droplets.
   The 0.2 water references stay in the record as the OPLS-AA result; they are not mixed with 0.3.
+- **0.3 FINAL (Nov 22, 2026, before any 0.3 run):** items 1–4 of the draft are in force.
+  L-OPLS implemented in `tools/forcefield.py` (default parameter set; `use("opls")` reproduces
+  0.2): hydrocarbon charges C(H3) −0.222, C(H2) −0.148, H +0.074; methylene-H ε 0.110 kJ/mol;
+  CT–CT–CT–CT Ryckaert–Bellemans 0.518787, −0.230192, 0.896807, −1.49134 kJ/mol, applied only
+  when all four atoms are hydrocarbon carbons (the constant term V0 = −0.305938 kJ/mol is dropped;
+  it changes no force). Values read from Table 2 of the article (USC library access); unit tests
+  check the conversion against the paper's Fourier values. Every run records
+  `parameter_set` in `system.json`. Hexadecane H atoms split into LH3/LH2 (different ε).

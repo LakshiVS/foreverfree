@@ -6,7 +6,7 @@ from tools.hexadecane import molecule_template
 
 def test_hexadecane_composition_and_charge():
     types, pos, bonds = molecule_template()
-    assert types.count("LC3") == 2 and types.count("LC2") == 14 and types.count("LH") == 34
+    assert types.count("LC3") == 2 and types.count("LC2") == 14 and types.count("LH3") == 6 and types.count("LH2") == 28
     assert len(bonds) == 49
     assert abs(sum(ff.ATOM_TYPES[t][1] for t in types)) < 1e-9
 

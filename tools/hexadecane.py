@@ -3,9 +3,9 @@
 Step 1 of PROTOCOL.md section 4 is a bulk check: hexadecane alone in a periodic
 box, melted at 400 K, cooled and run in NPT at 300 K, 1 atm. Its density must be
 within 3% of experiment (0.770 g/cm3 at 298 K) before any droplet result counts.
-Standard OPLS-AA is known to over-structure long alkanes; if this check fails,
-the fix is the L-OPLS reparameterisation (Siu, Pluhackova & Boeckmann, JCTC 2012),
-and the coating chains then need the same treatment.
+Standard OPLS-AA over-structures long alkanes: under PROTOCOL 0.2 it gave
+0.886 g/cm3 (+15%). PROTOCOL 0.3 uses L-OPLS (Siu, Pluhackova & Boeckmann, JCTC
+2012) for hexadecane and the coating chains alike (tools/forcefield.py).
 
   python -m tools.hexadecane bulk runs/hex_bulk            # build + input
   sbatch sims/slurm/aa_single.slurm runs/hex_bulk            # on CARC
@@ -50,7 +50,7 @@ def molecule_template():
         for h in subs:
             bonds.append((k, len(pos)))
             pos.append(h)
-            types.append("LH")
+            types.append("LH3" if k in (0, N_CARBON - 1) else "LH2")
     pos = np.array(pos)
     pos -= pos.mean(axis=0)
     return types, pos, bonds
