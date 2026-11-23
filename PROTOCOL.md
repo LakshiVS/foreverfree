@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Version 0.2 — frozen Nov 18, 2026, before any held-out mW result was examined.**
+**Current version: 0.3.2 (Nov 23, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -140,3 +140,13 @@ standard error (5 blocks), angle reported separately for each half of production
   water; same split thermostats; the density probe for the angle fit is the hexadecane carbons
   (`dump_liquid.lammpstrj`). First a pilot of one seed per reference surface to measure cost and
   check that no droplet spreads into a film; the full 5 seeds follow only if the pilot passes.
+- **0.3.2 (Nov 23, 2026): automatic run checks (Stage B).** Every finished run passes or fails
+  on plain code (`tools/checks.py`, thresholds in `config/thresholds.json`), with the angle
+  re-measured from the raw trajectory: completed without errors; liquid and coating mean
+  temperatures each 300 ± 5 K; mean potential energy changes by ≤ 2% between production halves;
+  angle in (0°, 180°) with circle-fit rms ≤ 2 Å; production halves within 5°; ≤ 2% of the liquid
+  more than 10 Å outside the fitted droplet (last 20% of frames); outermost coating atoms drift
+  ≤ 2 Å in mean height. Results go to `data/runs.csv` (`tools/registry.py`). PROTOCOL.md, the
+  thresholds, the checks, the angle code and the tests are locked by SHA-256
+  (`config/locked.sha256.json`, verified in CI); changing them needs a human, a changelog
+  entry here, and `python -m tools.lock update`.

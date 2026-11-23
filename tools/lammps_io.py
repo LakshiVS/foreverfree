@@ -56,6 +56,8 @@ def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
     (run_dir / "input_hash.txt").write_text(digest + "\n")
     meta["protocol"] = {"name": protocol, **fields}
     meta["input_hash"] = digest
+    from tools.provenance import stamp
+    meta["provenance"] = stamp()
     (run_dir / "system.json").write_text(json.dumps(meta, indent=2))
     return out
 
