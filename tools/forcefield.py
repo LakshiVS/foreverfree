@@ -13,6 +13,15 @@ below, so the conversion itself is unit-tested rather than hand-copied.
                    noted as a limitation; it matters little for which atoms face
                    the water.)
   water            SPC/E, Berendsen, Grigera, Straatsma, J Phys Chem 91, 6269 (1987)
+  L-OPLS           Siu, Pluhackova & Boeckmann, J Chem Theory Comput 8, 1459 (2012),
+                   Table 2 (read from the article): hydrocarbon charges C(H3) -0.222,
+                   C(H2) -0.148, H +0.074; methylene-H epsilon 0.110 kJ/mol; new
+                   CT-CT-CT-CT torsion. Everything else is kept from OPLS-AA.
+
+Parameter sets: "lopls" (PROTOCOL 0.3, default) or "opls" (reproduces 0.2 runs);
+switch with use("opls"). L-OPLS is applied to hydrocarbon atoms only (coating
+chains and hexadecane); perfluoroalkyl atoms and any dihedral that contains a
+fluorinated carbon keep their OPLS-AA parameters.
 
 Combining rule: geometric for sigma and epsilon. 1-4 scaling: 0.5 / 0.5.
 """
@@ -31,7 +40,7 @@ def angle_from_gmx(theta0_deg: float, k_kj_rad2: float) -> tuple[float, float]:
     return k_kj_rad2 * KJ / 2.0, theta0_deg
 
 
-def opls_from_rb(c0, c1, c2, c3, c4=0.0, c5=0.0) -> tuple[float, float, float, float]:
+def opls_from_rb(c0, c1, c2, c3, c4=0.0, c5=0.0, allow_constant=False) -> tuple[float, float, float, float]:
     """Ryckaert-Bellemans C0..C5 (kJ/mol, psi = phi - 180) -> OPLS Fourier V1..V4 (kcal/mol).
 
     Inverse of the GROMACS manual relations
@@ -44,8 +53,8 @@ def opls_from_rb(c0, c1, c2, c3, c4=0.0, c5=0.0) -> tuple[float, float, float, f
     v3 = -c3 / 2.0
     v2 = -c2 + 4.0 * v4
     v1 = 3.0 * v3 - 2.0 * c1
-    # consistency check against C0
-    if abs(c0 - (v2 + (v1 + v3) / 2.0)) > 1e-3:
+    # consistency check against C0 (a constant offset V0 changes no force; L-OPLS has one)
+    if not allow_constant and abs(c0 - (v2 + (v1 + v3) / 2.0)) > 1e-3:
         raise ValueError("RB coefficients are not a pure OPLS Fourier series")
     return v1 * KJ, v2 * KJ, v3 * KJ, v4 * KJ
 
@@ -72,7 +81,8 @@ ATOM_TYPES: dict[str, tuple[float, float, float, float, str, str]] = {
     # the analysis can tell the liquid from the coating
     "LC3": (12.011, -0.180, 3.50, 0.276144 * KJ, "CT", "hexadecane CH3 carbon (opls_135)"),
     "LC2": (12.011, -0.120, 3.50, 0.276144 * KJ, "CT", "hexadecane CH2 carbon (opls_136)"),
-    "LH":  (1.008,   0.060, 2.50, 0.125520 * KJ, "HC", "hexadecane H (opls_140)"),
+    "LH3": (1.008,   0.060, 2.50, 0.125520 * KJ, "HC", "hexadecane H on CH3 (opls_140)"),
+    "LH2": (1.008,   0.060, 2.50, 0.125520 * KJ, "HC", "hexadecane H on CH2 (opls_140)"),
     "OW":  (15.9994, -0.8476, 3.166, 0.6502 * KJ, "OW", "SPC/E oxygen"),
     "HW":  (1.008,   0.4238, 0.0, 0.0, "HW", "SPC/E hydrogen"),
 }
@@ -105,6 +115,45 @@ DIHEDRALS = {  # (a, b, c, d) canonical order -> OPLS V1..V4 (kcal/mol)
 }
 
 SPCE_GEOMETRY = {"r_OH": 1.0, "theta_HOH": 109.47}
+
+# --- L-OPLS (Siu et al. 2012, Table 2) ----------------------------------------
+HYDROCARBON_C = {"CT3", "CT2", "CB", "LC3", "LC2"}
+_LOPLS_NONBONDED = {  # type -> (charge, epsilon_kcal); sigma unchanged
+    "CT3": (-0.222, 0.276144 * KJ), "CB": (-0.222, 0.276144 * KJ), "LC3": (-0.222, 0.276144 * KJ),
+    "CT2": (-0.148, 0.276144 * KJ), "LC2": (-0.148, 0.276144 * KJ),
+    "HC": (0.074, 0.110000 * KJ), "LH2": (0.074, 0.110000 * KJ),       # H on CH2
+    "HT": (0.074, 0.125520 * KJ), "HB": (0.074, 0.125520 * KJ), "LH3": (0.074, 0.125520 * KJ),  # H on CH3
+}
+# RB C0..C3 in kJ/mol; the paper's Fourier form is V0 -0.305938, V1 2.697394, V2 -0.896807, V3 0.74567
+LOPLS_CCCC = opls_from_rb(0.518787, -0.230192, 0.896807, -1.49134, allow_constant=True)
+
+_OPLS_TYPES = dict(ATOM_TYPES)
+PARAMETER_SET = "opls"
+
+
+def use(name: str) -> None:
+    """Switch the active parameter set in place ("lopls" or "opls")."""
+    global PARAMETER_SET
+    ATOM_TYPES.clear()
+    ATOM_TYPES.update(_OPLS_TYPES)
+    if name == "lopls":
+        for t, (q, eps) in _LOPLS_NONBONDED.items():
+            m, _, sig, _, cls, desc = ATOM_TYPES[t]
+            ATOM_TYPES[t] = (m, q, sig, eps, cls, desc.replace("opls_", "L-OPLS from opls_"))
+    elif name != "opls":
+        raise ValueError(name)
+    PARAMETER_SET = name
+
+
+def dihedral_params(types: tuple[str, str, str, str]):
+    """OPLS V1..V4 for a dihedral given its four atom TYPE names."""
+    if PARAMETER_SET == "lopls" and all(t in HYDROCARBON_C for t in types):
+        return LOPLS_CCCC
+    cls = tuple(ATOM_TYPES[t][4] for t in types)
+    return lookup(DIHEDRALS, dihedral_key(*cls), "dihedral")
+
+
+use("lopls")  # PROTOCOL 0.3 default
 
 
 def bond_key(a: str, b: str):

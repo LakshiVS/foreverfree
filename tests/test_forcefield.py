@@ -28,3 +28,29 @@ def test_groups_are_neutral():
     assert q["CF3"] + 3 * q["F"] == pytest.approx(0)
     assert q["CF2"] + 2 * q["F"] == pytest.approx(0)
     assert q["OW"] + 2 * q["HW"] == pytest.approx(0)
+
+
+def test_lopls_matches_paper_table2():
+    from tools import forcefield as ff
+    # Fourier V1..V3 published next to the RB values (kJ/mol), converted to kcal/mol
+    v1, v2, v3, v4 = ff.LOPLS_CCCC
+    assert abs(v1 - 2.697394 * ff.KJ) < 1e-6
+    assert abs(v2 - -0.896807 * ff.KJ) < 1e-6
+    assert abs(v3 - 0.74567 * ff.KJ) < 1e-6
+    assert v4 == 0.0
+
+
+def test_lopls_groups_neutral_and_switchable():
+    from tools import forcefield as ff
+    ff.use("lopls")
+    q = lambda t: ff.ATOM_TYPES[t][1]
+    assert abs(q("CT3") + 3 * q("HT")) < 1e-9 and abs(q("CT2") + 2 * q("HC")) < 1e-9
+    assert abs(q("LC3") + 3 * q("LH3")) < 1e-9 and abs(q("LC2") + 2 * q("LH2")) < 1e-9
+    assert abs(ff.ATOM_TYPES["HC"][3] - 0.110 * ff.KJ) < 1e-9
+    # fluorinated dihedrals keep OPLS-AA; pure hydrocarbon ones get L-OPLS
+    assert ff.dihedral_params(("CT2", "CT2", "CT2", "CT3")) == ff.LOPLS_CCCC
+    assert ff.dihedral_params(("CT2", "CT2", "CF2", "CF2")) == ff.DIHEDRALS[("CT", "CT", "CT", "CT")]
+    ff.use("opls")
+    assert ff.ATOM_TYPES["CT2"][1] == -0.120
+    assert ff.dihedral_params(("CT2", "CT2", "CT2", "CT3")) == ff.DIHEDRALS[("CT", "CT", "CT", "CT")]
+    ff.use("lopls")
