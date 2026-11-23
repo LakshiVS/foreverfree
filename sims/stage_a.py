@@ -9,7 +9,10 @@ A seed changes three things: initial water orientations, where the droplet start
 along x (uniform within +/- a quarter of the box), and the initial velocities.
 
   python -m sims.stage_a build               # runs/A_<surface>_s<seed>/, runs/stageA_list.txt
-  sbatch --array=0-N sims/slurm/aa_array.slurm runs/stageA_list.txt
+  sbatch --array=0-N sims/slurm/aa_array.slurm runs/A_list.txt
+
+Protocol 0.3 (L-OPLS, split thermostats) references, 5 fresh seeds each:
+  python -m sims.stage_a build --prefix B --only ch3 cf3 f8h --seeds 1 2 3 4 5
 """
 from __future__ import annotations
 
@@ -46,19 +49,21 @@ def replica_spec(base: SurfaceSpec, name: str, seed: int) -> SurfaceSpec:
     return dataclasses.replace(base, name=name, seed=seed, droplet_x_shift=shift)
 
 
-def cmd_build(only: list[str] | None):
+def cmd_build(only: list[str] | None, prefix: str = "A", seeds: list[int] | None = None):
     names = []
-    for surf, seeds in SEEDS.items():
+    from tools import forcefield as ff
+    for surf, default_seeds in SEEDS.items():
         if only and surf not in only:
             continue
-        for seed in seeds:
-            name = f"A_{surf}_s{seed}"
+        for seed in (seeds or default_seeds):
+            name = f"{prefix}_{surf}_s{seed}"
             d = ROOT / "runs" / name
             d.mkdir(parents=True, exist_ok=True)
             spec = replica_spec(SURFACES[surf], name, seed)
             sysm, meta = build(spec)
             meta["lammps"] = write_data(sysm, d / "system.data")
             meta["surface"] = surf
+            meta["parameter_set"] = ff.PARAMETER_SET
             (d / "system.json").write_text(json.dumps(meta, indent=2))
             write_input(d, protocol="production", seed=10_000 + seed)
             pc = run_checks(d)
@@ -68,8 +73,9 @@ def cmd_build(only: list[str] | None):
             if not pc["passed"]:
                 raise SystemExit(f"precheck failed for {name}")
             names.append(f"runs/{name}")
-    (ROOT / "runs" / "stageA_list.txt").write_text("\n".join(names) + "\n")
-    print(f"{len(names)} runs; sbatch --array=0-{len(names) - 1} sims/slurm/aa_array.slurm runs/stageA_list.txt")
+    lst = f"runs/{prefix}_list.txt"
+    (ROOT / lst).write_text("\n".join(names) + "\n")
+    print(f"{len(names)} runs; sbatch --array=0-{len(names) - 1} sims/slurm/aa_array.slurm {lst}")
 
 
 def main(argv=None):
@@ -77,8 +83,10 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--only", nargs="*", choices=sorted(SURFACES))
+    b.add_argument("--prefix", default="A", help="run-name prefix (B = protocol 0.3 references)")
+    b.add_argument("--seeds", nargs="*", type=int)
     a = p.parse_args(argv)
-    cmd_build(a.only)
+    cmd_build(a.only, a.prefix, a.seeds)
 
 
 if __name__ == "__main__":
