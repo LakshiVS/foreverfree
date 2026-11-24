@@ -1,0 +1,359 @@
+[
+  {
+    "run": "H_ch3_s1",
+    "blocks": [
+      {
+        "t_start_ns": 0.0,
+        "t_end_ns": 0.25,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 131.7559674317231
+      },
+      {
+        "t_start_ns": 0.25,
+        "t_end_ns": 0.5,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 137.91514685548748
+      },
+      {
+        "t_start_ns": 0.5,
+        "t_end_ns": 0.75,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 139.97474995506343
+      },
+      {
+        "t_start_ns": 0.75,
+        "t_end_ns": 1.0,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 131.65797176045365
+      },
+      {
+        "t_start_ns": 1.0,
+        "t_end_ns": 1.25,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 109.13382018312203
+      },
+      {
+        "t_start_ns": 1.25,
+        "t_end_ns": 1.5,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 93.21948441591978
+      },
+      {
+        "t_start_ns": 1.5,
+        "t_end_ns": 1.75,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 78.26645075077315
+      },
+      {
+        "t_start_ns": 1.75,
+        "t_end_ns": 2.0,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 82.9581555151402
+      },
+      {
+        "t_start_ns": 2.0,
+        "t_end_ns": 2.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 80.43357280968844
+      },
+      {
+        "t_start_ns": 2.25,
+        "t_end_ns": 2.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 78.90194476706885
+      },
+      {
+        "t_start_ns": 2.5,
+        "t_end_ns": 2.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 67.00571846571853
+      },
+      {
+        "t_start_ns": 2.75,
+        "t_end_ns": 3.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 66.41463751766513
+      },
+      {
+        "t_start_ns": 3.0,
+        "t_end_ns": 3.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 68.67191733962088
+      },
+      {
+        "t_start_ns": 3.25,
+        "t_end_ns": 3.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 67.94536888995914
+      },
+      {
+        "t_start_ns": 3.5,
+        "t_end_ns": 3.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 68.71289292762391
+      },
+      {
+        "t_start_ns": 3.75,
+        "t_end_ns": 4.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 61.656837991804245
+      }
+    ],
+    "final_1ns_mean_deg": 66.74675428725205,
+    "settled_from_ns": null
+  },
+  {
+    "run": "H_cf3_s1",
+    "blocks": [
+      {
+        "t_start_ns": 0.0,
+        "t_end_ns": 0.25,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 137.34207910475186
+      },
+      {
+        "t_start_ns": 0.25,
+        "t_end_ns": 0.5,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 143.06386482256303
+      },
+      {
+        "t_start_ns": 0.5,
+        "t_end_ns": 0.75,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 137.1080711353128
+      },
+      {
+        "t_start_ns": 0.75,
+        "t_end_ns": 1.0,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 122.02480232399738
+      },
+      {
+        "t_start_ns": 1.0,
+        "t_end_ns": 1.25,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 95.97509292759031
+      },
+      {
+        "t_start_ns": 1.25,
+        "t_end_ns": 1.5,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 96.02088031145959
+      },
+      {
+        "t_start_ns": 1.5,
+        "t_end_ns": 1.75,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 95.7429409495989
+      },
+      {
+        "t_start_ns": 1.75,
+        "t_end_ns": 2.0,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 80.7049583712302
+      },
+      {
+        "t_start_ns": 2.0,
+        "t_end_ns": 2.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 72.7638128470168
+      },
+      {
+        "t_start_ns": 2.25,
+        "t_end_ns": 2.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 71.25028309227729
+      },
+      {
+        "t_start_ns": 2.5,
+        "t_end_ns": 2.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 64.11808836091667
+      },
+      {
+        "t_start_ns": 2.75,
+        "t_end_ns": 3.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 66.22557137468334
+      },
+      {
+        "t_start_ns": 3.0,
+        "t_end_ns": 3.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 63.44386476991111
+      },
+      {
+        "t_start_ns": 3.25,
+        "t_end_ns": 3.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 72.74536431699718
+      },
+      {
+        "t_start_ns": 3.5,
+        "t_end_ns": 3.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 64.1249697984433
+      },
+      {
+        "t_start_ns": 3.75,
+        "t_end_ns": 4.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 59.82279995081321
+      }
+    ],
+    "final_1ns_mean_deg": 65.03424970904119,
+    "settled_from_ns": null
+  },
+  {
+    "run": "H_f8h_s1",
+    "blocks": [
+      {
+        "t_start_ns": 0.0,
+        "t_end_ns": 0.25,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 146.4982672377195
+      },
+      {
+        "t_start_ns": 0.25,
+        "t_end_ns": 0.5,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 153.4767235949565
+      },
+      {
+        "t_start_ns": 0.5,
+        "t_end_ns": 0.75,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 145.8769457807319
+      },
+      {
+        "t_start_ns": 0.75,
+        "t_end_ns": 1.0,
+        "segment": "settle",
+        "n_frames": 51,
+        "angle_deg": 133.2070711330574
+      },
+      {
+        "t_start_ns": 1.0,
+        "t_end_ns": 1.25,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 118.75146561474192
+      },
+      {
+        "t_start_ns": 1.25,
+        "t_end_ns": 1.5,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 100.8211542935263
+      },
+      {
+        "t_start_ns": 1.5,
+        "t_end_ns": 1.75,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 83.92506390022604
+      },
+      {
+        "t_start_ns": 1.75,
+        "t_end_ns": 2.0,
+        "segment": "liquid",
+        "n_frames": 126,
+        "angle_deg": 65.4116688184131
+      },
+      {
+        "t_start_ns": 2.0,
+        "t_end_ns": 2.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 59.264383003506886
+      },
+      {
+        "t_start_ns": 2.25,
+        "t_end_ns": 2.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 66.91601165502993
+      },
+      {
+        "t_start_ns": 2.5,
+        "t_end_ns": 2.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 68.55435112251874
+      },
+      {
+        "t_start_ns": 2.75,
+        "t_end_ns": 3.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 57.140804245507695
+      },
+      {
+        "t_start_ns": 3.0,
+        "t_end_ns": 3.25,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 56.528445904379154
+      },
+      {
+        "t_start_ns": 3.25,
+        "t_end_ns": 3.5,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 53.49905243422003
+      },
+      {
+        "t_start_ns": 3.5,
+        "t_end_ns": 3.75,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 53.325545913687485
+      },
+      {
+        "t_start_ns": 3.75,
+        "t_end_ns": 4.0,
+        "segment": "ext",
+        "n_frames": 126,
+        "angle_deg": 52.83897792082334
+      }
+    ],
+    "final_1ns_mean_deg": 54.048005543277505,
+    "settled_from_ns": 3.0
+  }
+]
