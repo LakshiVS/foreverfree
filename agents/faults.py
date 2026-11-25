@@ -167,6 +167,32 @@ def build(seed: int = 596) -> None:
         print(f"{r['item_id']} {r['kind']:8s} {r['label']:20s} checks {r['checks_verdict']}")
 
 
+GENERIC = {"checks", "value", "statistics", "system"}
+
+
+def _right_reason(field: str, res: dict) -> bool:
+    """Did the stated reason name the planted problem? Matches the specific part of the field
+    (e.g. 'temperature' in checks.temperature.value, 'atom_counts' in system.atom_counts)."""
+    if not field:
+        return False
+    text = res["reason"] + json.dumps(res.get("objections", []))
+    return all(p in text for p in field.split(".") if p not in GENERIC)
+
+
+def rescore() -> dict:
+    """Recompute the metrics from the saved answers (no API calls)."""
+    out = json.loads((ROOT / "results" / "fault_study.json").read_text())
+    key = {r["item_id"]: r for r in csv.DictReader(open(KEY))}
+    for v in out["setups"].values():
+        for rep in v["repeats"]:
+            rep["right_reason"] = [k for k in rep["caught"] if _right_reason(key[k]["evidence_field"], rep["detail"][k])]
+        v["right_reason_rate"] = float(np.mean([len(r["right_reason"]) / max(1, len(r["caught"])) for r in v["repeats"]]))
+    out["right_reason_definition"] = ("the reason or objections name every non-generic part of the planted evidence field; "
+                                      "revised after the first scoring, which wrongly required the generic word 'value'")
+    (ROOT / "results" / "fault_study.json").write_text(json.dumps(out, indent=2, default=float))
+    return out
+
+
 def score(repeats: int = 3) -> dict:
     from agents.llm import LLM
     from agents.review import review
@@ -182,12 +208,7 @@ def score(repeats: int = 3) -> dict:
             res = review(packets, mode, llm)
             caught = [k for k in faulty if res[k]["final"] != "accept"]
             false_rej = [k for k in clean if res[k]["final"] != "accept"]
-            right_reason = []
-            for k in caught:      # did the deciding evidence name the planted field?
-                f = key[k]["evidence_field"]
-                text = res[k]["reason"] + json.dumps(res[k].get("objections", []))
-                if f and f.split(".")[0] in text and f.split(".")[-1] in text:
-                    right_reason.append(k)
+            right_reason = [k for k in caught if _right_reason(key[k]["evidence_field"], res[k])]
             reps.append({"caught": caught, "false_rejections": false_rej, "right_reason": right_reason,
                          "detail": res, "usage": llm.usage if llm else None})
         out["setups"][mode] = {
@@ -207,11 +228,12 @@ def main(argv=None):
     sub.add_parser("build")
     s = sub.add_parser("score")
     s.add_argument("--repeats", type=int, default=3)
+    sub.add_parser("rescore")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         build()
     else:
-        out = score(a.repeats)
+        out = score(a.repeats) if a.cmd == "score" else rescore()
         for m, v in out["setups"].items():
             print(f"{m:10s} caught {v['detection_rate']:.0%} of faults, wrongly rejected "
                   f"{v['false_rejection_rate']:.0%} of controls, right reason {v['right_reason_rate']:.0%}")
