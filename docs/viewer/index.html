@@ -1,0 +1,552 @@
+<meta charset="utf-8">
+<title>ForeverFree Droplet Viewer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* Layout: full-bleed 3D stage; instrument panel on the left (bottom sheet on phones); timeline along the bottom. Single dark look, like a darkened imaging room. */
+:root {
+  --stage: #070b12;
+  --panel: rgba(13, 19, 30, 0.86);
+  --panel-solid: #0d131e;
+  --line: rgba(148, 170, 205, 0.16);
+  --ink: #e7edf6;
+  --muted: #8d9bb2;
+  --accent: #7cc4ff;      /* water */
+  --oil: #f0b35a;         /* hexadecane */
+  --fluor: #a6e36b;       /* fluorine */
+  --mark: #ffd88a;        /* contact-angle overlay */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-ui: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { background: var(--stage); color: var(--ink); font-family: var(--font-ui); overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.vignette { position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,0.55) 100%); }
+
+.head { position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px)); display: flex; gap: 16px; align-items: flex-start; pointer-events: none; }
+.head h1 { margin: 0; font: 600 clamp(20px, 2.4vw, 28px)/1.1 var(--font-display); letter-spacing: 0.01em; text-wrap: balance; }
+.head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
+.labels { position: fixed; inset: 0; pointer-events: none; }
+.syslabel { position: absolute; transform: translate(-50%, 0); text-align: center; white-space: nowrap;
+  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
+.syslabel b { display: block; font: 500 12px var(--font-data); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.anglelabel { position: absolute; transform: translate(-50%, -120%); font: 500 14px var(--font-data);
+  color: var(--mark); background: rgba(7,11,18,0.72); border: 1px solid rgba(255,216,138,0.35);
+  padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+
+.panel { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(118px + env(safe-area-inset-top, 0px));
+  width: 268px; max-height: calc(100% - 210px); overflow-y: auto; background: var(--panel); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.group > span { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.seg button, .btn { font: 500 13px var(--font-ui); color: var(--ink); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 8px; cursor: pointer; text-align: left; }
+.seg button[aria-pressed="true"] { background: rgba(124,196,255,0.16); border-color: rgba(124,196,255,0.55); }
+.seg button.oil[aria-pressed="true"] { background: rgba(240,179,90,0.16); border-color: rgba(240,179,90,0.55); }
+.seg button small { display: block; color: var(--muted); font-size: 11px; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+label.row input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.note { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.note strong { color: var(--ink); font-weight: 500; }
+
+.timeline { position: fixed; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center;
+  background: var(--panel); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.timeline .play { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: rgba(124,196,255,0.16);
+  color: var(--ink); font-size: 15px; cursor: pointer; }
+.track { position: relative; }
+.track .phase { position: absolute; top: -16px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.readout { font: 500 13px var(--font-data); font-variant-numeric: tabular-nums; text-align: right; min-width: 15ch; }
+.readout small { display: block; color: var(--muted); font-size: 11px; }
+
+.loading { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; font: 500 14px var(--font-data); color: var(--muted); }
+.toggle-panel { display: none; }
+
+@media (max-width: 720px) {
+  .head p { display: none; }
+  .panel { top: auto; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); width: auto;
+    right: max(16px, env(safe-area-inset-right, 0px)); max-height: 46%; }
+  .panel.closed > :not(.toggle-panel) { display: none; }
+  .toggle-panel { display: block; }
+  .readout { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .timeline .play { transition: none; } }
+</style>
+
+<div id="stage"></div>
+<div class="vignette"></div>
+<div class="labels" id="labels"></div>
+
+<header class="head">
+  <div>
+    <h1>Droplets on coated surfaces</h1>
+    <p>Real atom positions from the LAMMPS runs: a liquid block settles onto a hydrocarbon (CH3) or fluorinated (F8H2) monolayer and finds its contact angle. Drag to rotate, scroll or pinch to zoom.</p>
+  </div>
+</header>
+
+<aside class="panel" id="panel" aria-label="Viewer controls">
+  <button class="btn toggle-panel" id="togglePanel" type="button" aria-expanded="true">Hide controls</button>
+  <div class="group">
+    <span>Liquid</span>
+    <div class="seg" id="liquidSeg">
+      <button type="button" data-liquid="water" aria-pressed="true">Water<small>SPC/E, 3,000 molecules</small></button>
+      <button type="button" data-liquid="oil" class="oil" aria-pressed="false">Hexadecane<small>L-OPLS, 160 molecules</small></button>
+    </div>
+  </div>
+  <div class="group">
+    <span>Surface</span>
+    <div class="seg" id="surfaceSeg">
+      <button type="button" data-surf="both" aria-pressed="true">Side by side<small>CH3 and F8H2</small></button>
+      <button type="button" data-surf="ch3" aria-pressed="false">CH3 only<small>C12 alkyl, 4.6/nm²</small></button>
+      <button type="button" data-surf="f8h" aria-pressed="false">F8H2 only<small>fluorotelomer, 3.5/nm²</small></button>
+    </div>
+  </div>
+  <div class="group">
+    <span>Display</span>
+    <label class="row" for="optSurface">Liquid as smooth surface <input type="checkbox" id="optSurface"></label>
+    <label class="row" for="optAngle">Contact-angle fit <input type="checkbox" id="optAngle" checked></label>
+    <label class="row" for="optImages">Periodic images (along the ridge) <input type="checkbox" id="optImages" checked></label>
+    <label class="row" for="optH">Show hydrogens <input type="checkbox" id="optH" checked></label>
+    <label class="row" for="optFx">Ambient occlusion and glow <input type="checkbox" id="optFx" checked></label>
+    <label class="row" for="optSpin">Slow turntable <input type="checkbox" id="optSpin"></label>
+  </div>
+  <div class="group">
+    <span>Cutaway</span>
+    <input type="range" id="cut" min="0" max="100" value="100" aria-label="Cutaway depth">
+  </div>
+  <div class="group">
+    <span>Camera</span>
+    <div class="seg">
+      <button type="button" class="btn" id="camSide">Side (angle view)</button>
+      <button type="button" class="btn" id="camPersp">Three-quarter</button>
+    </div>
+  </div>
+  <div class="group">
+    <span>Atoms</span>
+    <div class="legend" id="legend"></div>
+  </div>
+  <p class="note" id="note"></p>
+</aside>
+
+<div class="timeline">
+  <button class="play" id="play" type="button" aria-label="Play">▶</button>
+  <div class="track">
+    <div class="phase" id="phase">settling</div>
+    <input type="range" id="time" min="0" max="1000" value="0" aria-label="Simulation time">
+  </div>
+  <div class="readout" id="readout">0 ps<small>&nbsp;</small></div>
+</div>
+<div class="loading" id="loading">Loading trajectories…</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { SAOPass } from "three/addons/postprocessing/SAOPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { MarchingCubes } from "three/addons/objects/MarchingCubes.js";
+
+// ---- data catalogue (what each exported run is) -----------------------------------------
+const RUNS = {
+  water_ch3: { label: "Water on CH3", run: "θ 131.8° this run", exp: "experiment 114–115°", fit: true,
+               mean: "This run measured 131.8°; the 5-seed mean is 130.1° (95% CI 128.7–131.6°)" },
+  water_f8h: { label: "Water on F8H2", run: "θ 135.0° this run", exp: "experiment about 126°", fit: true,
+               mean: "This run measured 135.0°; the 5-seed mean is 134.6° (95% CI 132.7–136.5°)" },
+  oil_ch3:   { label: "Hexadecane on CH3", run: "still spreading", exp: "experiment 48–50°", fit: false,
+               mean: "Pilot run, first 2 ns: the droplet is still spreading, so no angle is shown. After 4 ns it reached about 67°" },
+  oil_f8h:   { label: "Hexadecane on F8H2", run: "still spreading", exp: "experiment about 80°", fit: false,
+               mean: "Pilot run, first 2 ns: still spreading, no angle shown. After 4 ns it reached about 54°, below CH3, the reverse of experiment; the oil model is being checked" },
+};
+// kinds: 0 water O, 1 water H, 2 coating C, 3 coating H, 4 F, 5 oil C, 6 oil H
+const KINDS = [
+  { name: "Water O", color: 0x2f8fe8, r: 1.30, rough: 0.18, liquid: true },
+  { name: "Water H", color: 0xd8e8ff, r: 0.66, rough: 0.25, liquid: true, h: true },
+  { name: "Coating C", color: 0x3b4250, r: 1.05, rough: 0.55 },
+  { name: "Coating H", color: 0xc9d0dc, r: 0.62, rough: 0.5, h: true },
+  { name: "Fluorine", color: 0x9fe05f, r: 1.08, rough: 0.35 },
+  { name: "Oil C", color: 0xf0a640, r: 1.05, rough: 0.3, liquid: true },
+  { name: "Oil H", color: 0xfff1d6, r: 0.62, rough: 0.35, liquid: true, h: true },
+];
+const STATE = { liquid: "water", surf: "both", playing: false, t: 0, tmax: 0, surface: false, angle: true,
+                images: true, showH: true, fx: true, spin: false, cut: 1.0 };
+
+// ---- renderer, scene, effects ------------------------------------------------------------
+const stage = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.92;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x070b12);
+scene.fog = new THREE.Fog(0x070b12, 380, 900);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, 1, 1, 4000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+
+scene.add(new THREE.HemisphereLight(0xbfd8ff, 0x1a1208, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
+key.position.set(120, 220, 160);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -260, right: 260, top: 160, bottom: -160, near: 10, far: 700 });
+key.shadow.bias = -0.0004;
+key.shadow.autoUpdate = false;   // re-rendered only when atoms move (see markShadow)
+const markShadow = () => { key.shadow.needsUpdate = true; };
+scene.add(key);
+const rim = new THREE.DirectionalLight(0x7cc4ff, 0.9);
+rim.position.set(-200, 80, -220);
+scene.add(rim);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const sao = new SAOPass(scene, camera);
+Object.assign(sao.params, { saoIntensity: 0.012, saoScale: 40, saoKernelRadius: 24, saoBlurRadius: 6, saoMinResolution: 0 });
+composer.addPass(sao);
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.16, 0.5, 0.9);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4); // cuts along the ridge (sim y)
+
+// ---- one simulated system -----------------------------------------------------------------
+const sphere = new THREE.IcosahedronGeometry(1, 1);   // 80 faces, smooth normals: round at this scale
+const tmpM = new THREE.Matrix4();
+
+class System {
+  constructor(name, meta, buf) {
+    this.name = name; this.meta = meta;
+    this.q = new Int16Array(buf);
+    this.n = meta.n_atoms;
+    this.kinds = Uint8Array.from(atob(meta.kinds), c => c.charCodeAt(0));
+    this.times = meta.times_ps;
+    this.group = new THREE.Group();
+    this.byKind = KINDS.map(() => []);
+    this.kinds.forEach((k, i) => this.byKind[k].push(i));
+    this.ly = meta.box[1];
+    this.z0 = meta.angle.z_surface;
+    this.meshes = this.byKind.map((idx, k) => {
+      if (!idx.length) return null;
+      const spec = KINDS[k];
+      const mat = new THREE.MeshPhysicalMaterial({ color: spec.color, roughness: spec.rough, metalness: 0.0,
+        clearcoat: spec.liquid ? 0.6 : 0.15, clearcoatRoughness: 0.2, clippingPlanes: [clip] });
+      const m = new THREE.InstancedMesh(sphere, mat, idx.length * 3);
+      m.castShadow = true; m.receiveShadow = true;
+      m.frustumCulled = false;
+      this.group.add(m);
+      return m;
+    });
+    // liquid surface: density of heavy liquid atoms on a grid, iso-surface by marching cubes
+    this.liquidKind = this.byKind[0].length ? 0 : 5;
+    const water = this.liquidKind === 0;
+    this.isoMat = new THREE.MeshPhysicalMaterial({
+      color: water ? 0x6fbaf5 : 0xf2b257, roughness: 0.08, metalness: 0, transmission: 0.55, thickness: 12,
+      ior: water ? 1.333 : 1.434, attenuationColor: water ? 0x1f6fc0 : 0xb8650f, attenuationDistance: 80,
+      emissive: water ? 0x0b3a6b : 0x4a2606, emissiveIntensity: 0.35, sheen: 0.4, sheenColor: 0xffffff,
+      clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide, clippingPlanes: [clip] });
+    this.res = 84;
+    this.mc = new MarchingCubes(this.res, this.isoMat, false, false, 400000);
+    this.mc.isolation = 1.0;
+    this.isoCopies = [this.mc, new THREE.Mesh(this.mc.geometry, this.isoMat), new THREE.Mesh(this.mc.geometry, this.isoMat)];
+    this.isoCopies.forEach(m => { m.visible = false; m.castShadow = true; this.group.add(m); });
+    this.frame = -1;
+    this.buildAngle();
+  }
+  frameAt(t) {  // last saved frame at or before time t
+    let lo = 0, hi = this.times.length - 1;
+    if (t >= this.times[hi]) return hi;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (this.times[mid] <= t) lo = mid; else hi = mid - 1; }
+    return lo;
+  }
+  pos(f, i, out) {  // simulation (x, y, z) -> three.js (x, up = z above the surface, depth = y)
+    const o = (f * this.n + i) * 3, s = 1 / this.meta.scale, org = this.meta.origin;
+    out.x = this.q[o] * s + org[0];
+    out.z = this.q[o + 1] * s + org[1];
+    out.y = this.q[o + 2] * s + org[2] - this.z0;
+    return out;
+  }
+  update(t, force) {
+    const f = this.frameAt(t);
+    if (f === this.frame && !force) return;
+    this.frame = f;
+    const p = new THREE.Vector3(), copies = STATE.images ? [-1, 0, 1] : [0];
+    this.byKind.forEach((idx, k) => {
+      const m = this.meshes[k];
+      if (!m) return;
+      const spec = KINDS[k];
+      const hidden = (spec.h && !STATE.showH) || (spec.liquid && STATE.surface);
+      m.visible = !hidden;
+      if (hidden) return;
+      let c = 0;
+      for (const dy of copies) for (const i of idx) {
+        this.pos(f, i, p);
+        tmpM.makeScale(spec.r, spec.r, spec.r).setPosition(p.x, p.y, p.z + dy * this.ly);
+        m.setMatrixAt(c++, tmpM);
+      }
+      m.count = c;
+      m.instanceMatrix.needsUpdate = true;
+    });
+    if (STATE.surface) this.updateIso(f);
+    markShadow();
+    this.isoCopies.forEach((m, j) => { m.visible = STATE.surface && (j === 0 || STATE.images); });
+    this.updateAngleVisibility();
+  }
+  updateIso(f) {
+    const lx = this.meta.box[0], ly = this.ly, R = this.res;
+    const zmin = -4, zmax = 76;                       // world height window above the surface
+    const sx = lx / (R - 4), sy = (zmax - zmin) / (R - 4), sz = ly / (R - 4);
+    const field = this.mc.field; field.fill(0);
+    const sig = 1.7, inv2s2 = 1 / (2 * sig * sig), reach = 3 * sig;
+    const rx = Math.ceil(reach / sx), ry = Math.ceil(reach / sy), rz = Math.ceil(reach / sz);
+    const p = new THREE.Vector3();
+    for (const i of this.byKind[this.liquidKind]) {
+      this.pos(f, i, p);
+      if (p.y < zmin || p.y > zmax) continue;
+      const gx = (p.x + lx / 2) / sx + 2, gy = (p.y - zmin) / sy + 2, gz = (p.z + ly / 2) / sz + 2;
+      const ix = Math.round(gx), iy = Math.round(gy), iz = Math.round(gz);
+      for (let a = ix - rx; a <= ix + rx; a++) {
+        if (a < 1 || a > R - 2) continue;
+        const dx = (a - gx) * sx;
+        for (let c = iz - rz; c <= iz + rz; c++) {
+          let cc = c;                                    // periodic along the ridge
+          if (cc < 2) cc += R - 4; else if (cc > R - 3) cc -= R - 4;
+          if (cc < 1 || cc > R - 2) continue;
+          const dz = (c - gz) * sz;
+          for (let b = iy - ry; b <= iy + ry; b++) {
+            if (b < 1 || b > R - 2) continue;
+            const dy = (b - gy) * sy, r2 = dx * dx + dy * dy + dz * dz;
+            if (r2 < reach * reach) field[a + b * R + cc * R * R] += Math.exp(-r2 * inv2s2);
+          }
+        }
+      }
+    }
+    // periodic along the ridge: fill the margin layers from their images so copies join without seams
+    const P = R - 4, layer = R * R;
+    for (const [dst, src] of [[0, P], [1, P + 1], [R - 2, 2], [R - 1, 3]])
+      field.copyWithin(dst * layer, src * layer, src * layer + layer);
+    // a density of 1 is about half of bulk for both liquids at this smoothing width
+    this.mc.update();
+    const half = new THREE.Vector3(lx * R / (R - 4) / 2, (zmax - zmin) * R / (R - 4) / 2, ly * R / (R - 4) / 2);
+    const centre = new THREE.Vector3(0, (zmin + zmax) / 2, 0);
+    this.isoCopies.forEach((m, j) => {
+      m.scale.copy(half);
+      m.position.set(centre.x, centre.y, centre.z + (j === 0 ? 0 : j === 1 ? -ly : ly));
+    });
+  }
+  buildAngle() {  // fitted circle (x-z plane), extruded along the ridge, and the tangent at contact
+    const a = this.meta.angle;
+    this.angleGroup = new THREE.Group();
+    this.group.add(this.angleGroup);
+    if (!a || !isFinite(a.deg)) return;
+    const cx = a.centre_x, cz = a.centre_z - this.z0, r = a.radius;
+    const h = -cz;                                       // circle centre below (+) or above (−) the surface
+    if (Math.abs(h) >= r) return;
+    const half = Math.sqrt(r * r - h * h);
+    const start = Math.atan2(0 - cz, half), end = Math.PI - start;
+    const pts = [];
+    for (let k = 0; k <= 96; k++) {
+      const th = start + (end - start) * k / 96;
+      pts.push(new THREE.Vector3(cx + r * Math.cos(th), cz + r * Math.sin(th), 0));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffd88a, transparent: true, opacity: 0.95, toneMapped: false });
+    const front = this.ly / 2 + 6;
+    const arc = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.75, 10, false), mat);
+    arc.position.z = front;
+    this.angleGroup.add(arc);
+    const base = new THREE.Mesh(new THREE.BoxGeometry(2 * half + 40, 0.6, 0.6), mat);
+    base.position.set(cx, 0, front);
+    this.angleGroup.add(base);
+    // tangent at the right-hand contact point; inside angle is the contact angle
+    const px = cx + half, ang = THREE.MathUtils.degToRad(a.deg);
+    const dir = new THREE.Vector3(-Math.cos(ang), Math.sin(ang), 0);
+    const tan = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 34, 10), mat);
+    tan.position.set(px + dir.x * 17, dir.y * 17, front);
+    tan.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+    this.angleGroup.add(tan);
+    this.anglePoint = new THREE.Vector3(px - 10, 10, front);
+  }
+  updateAngleVisibility() {
+    const prod = this.times[this.frame] >= this.meta.t_equil_ps;
+    this.angleGroup.visible = STATE.angle && prod && RUNS[this.name].fit;
+    this.angleGroup.position.z = STATE.images ? this.ly : 0;   // in front of the periodic images
+  }
+}
+
+// ---- loading -----------------------------------------------------------------------------
+const cache = {};
+async function load(name) {
+  if (cache[name]) return cache[name];
+  const meta = await (await fetch(`data/${name}.json`)).json();
+  let buf;
+  const bin = await fetch(`data/${name}.bin`).catch(() => null);
+  if (bin && bin.ok) buf = await bin.arrayBuffer();
+  else {  // hosts that serve no binary files get the same bytes as base64 text
+    const txt = await (await fetch(`data/${name}.b64.txt`)).text();
+    const raw = atob(txt.trim()), bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    buf = bytes.buffer;
+  }
+  return (cache[name] = new System(name, meta, buf));
+}
+
+let shown = [];
+const labelsEl = document.getElementById("labels");
+async function show() {
+  const names = STATE.surf === "both" ? [`${STATE.liquid}_ch3`, `${STATE.liquid}_f8h`] : [`${STATE.liquid}_${STATE.surf}`];
+  const loading = document.getElementById("loading");
+  loading.hidden = false;
+  loading.textContent = "Loading trajectories…";
+  let systems;
+  try { systems = await Promise.all(names.map(load)); }
+  catch (e) { loading.textContent = "Could not load the trajectory files. Reload the page to try again."; return; }
+  loading.hidden = true;
+  shown.forEach(s => scene.remove(s.group));
+  const gap = 24;
+  const widths = systems.map(s => s.meta.box[0]);
+  let x = -(widths.reduce((a, b) => a + b, 0) + gap * (systems.length - 1)) / 2;
+  systems.forEach((s, j) => { s.group.position.x = x + widths[j] / 2; x += widths[j] + gap; scene.add(s.group); });
+  shown = systems;
+  STATE.tmax = Math.max(...systems.map(s => s.times[s.times.length - 1]));
+  STATE.t = Math.min(STATE.t, STATE.tmax);
+  labelsEl.innerHTML = systems.map(s => `<div class="syslabel" data-n="${s.name}">${RUNS[s.name].label}` +
+    `<b>${RUNS[s.name].run} · ${RUNS[s.name].exp}</b></div>` +
+    (RUNS[s.name].fit ? `<div class="anglelabel" data-a="${s.name}">fit ${s.meta.angle.deg.toFixed(1)}°</div>` : "")).join("");
+  document.getElementById("note").innerHTML = systems.map(s => `<strong>${RUNS[s.name].label}:</strong> ` +
+    `${s.n.toLocaleString()} atoms, ${s.times.length} saved frames, seed run ${s.meta.run}. ${RUNS[s.name].mean}.`).join("<br>") +
+    "<br>Settling frames come from equilibration; the angle is fitted to the production frames only. " +
+    "Positions are shown as saved, never smoothed.";
+  shown.forEach(s => s.update(STATE.t, true));
+  markShadow();
+  frameCamera(cameraMode);
+}
+
+// ---- camera ------------------------------------------------------------------------------
+let cameraMode = "persp";
+function frameCamera(mode) {
+  cameraMode = mode;
+  const span = shown.reduce((a, s) => a + s.meta.box[0], 0) + 24 * (shown.length - 1);
+  const visW = span * (stage.clientWidth > 720 ? 1.08 : 1.0);
+  const d = 1.55 * visW / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.max(camera.aspect, 0.5));
+  controls.target.set(0, 24, 0);
+  if (mode === "side") camera.position.set(0, 26, d * 1.05);
+  else camera.position.set(d * 0.42, d * 0.36, d * 0.72);
+  controls.update();
+}
+document.getElementById("camSide").onclick = () => frameCamera("side");
+document.getElementById("camPersp").onclick = () => frameCamera("persp");
+
+// ---- controls ----------------------------------------------------------------------------
+function pressGroup(id, attr, value) {
+  document.querySelectorAll(`#${id} button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === value)));
+}
+document.querySelectorAll("#liquidSeg button").forEach(b => b.onclick = () => { STATE.liquid = b.dataset.liquid; pressGroup("liquidSeg", "liquid", STATE.liquid); show(); });
+document.querySelectorAll("#surfaceSeg button").forEach(b => b.onclick = () => { STATE.surf = b.dataset.surf; pressGroup("surfaceSeg", "surf", STATE.surf); show(); });
+const bind = (id, key, after) => { const el = document.getElementById(id); el.onchange = () => { STATE[key] = el.checked; after?.(); shown.forEach(s => s.update(STATE.t, true)); }; };
+bind("optSurface", "surface");
+bind("optAngle", "angle");
+bind("optImages", "images");
+bind("optH", "showH");
+bind("optFx", "fx");
+bind("optSpin", "spin", () => { controls.autoRotate = STATE.spin; });
+controls.autoRotateSpeed = 0.6;
+document.getElementById("cut").oninput = e => {
+  STATE.cut = e.target.value / 100;
+  const ly = shown[0]?.ly ?? 50;
+  clip.constant = STATE.cut >= 0.999 ? 1e4 : -ly / 2 + STATE.cut * ly;   // keep atoms with depth below the cut
+};
+const panel = document.getElementById("panel");
+document.getElementById("togglePanel").onclick = e => {
+  const closed = panel.classList.toggle("closed");
+  e.target.textContent = closed ? "Show controls" : "Hide controls";
+  e.target.setAttribute("aria-expanded", String(!closed));
+};
+
+const timeEl = document.getElementById("time"), playEl = document.getElementById("play");
+timeEl.oninput = () => { STATE.t = (timeEl.value / 1000) * STATE.tmax; setPlaying(false); };
+function setPlaying(on) { STATE.playing = on; playEl.textContent = on ? "❚❚" : "▶"; playEl.setAttribute("aria-label", on ? "Pause" : "Play"); }
+playEl.onclick = () => { if (STATE.t >= STATE.tmax) STATE.t = 0; setPlaying(!STATE.playing); };
+
+document.getElementById("legend").innerHTML = KINDS.map(k =>
+  `<span><i style="background:#${k.color.toString(16).padStart(6, "0")}"></i>${k.name}</span>`).join("");
+
+// ---- loop --------------------------------------------------------------------------------
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h);
+  camera.aspect = w / h;
+  if (w > 720) camera.setViewOffset(w, h, -150, 0, w, h); else camera.clearViewOffset();  // keep drops clear of the panel
+  camera.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+resize();
+
+const clock = new THREE.Clock();
+const v = new THREE.Vector3();
+function placeLabels() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  shown.forEach(s => {
+    const el = labelsEl.querySelector(`[data-n="${s.name}"]`);
+    v.set(s.group.position.x, -14, s.ly / 2).project(camera);
+    if (el) { el.style.left = `${(v.x * 0.5 + 0.5) * w}px`; el.style.top = `${(-v.y * 0.5 + 0.5) * h}px`; }
+    const al = labelsEl.querySelector(`[data-a="${s.name}"]`);
+    if (al && s.anglePoint) {
+      v.copy(s.anglePoint).add(s.group.position).add(s.angleGroup.position).project(camera);
+      al.style.left = `${(v.x * 0.5 + 0.5) * w}px`; al.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
+      al.hidden = !s.angleGroup.visible;
+    }
+  });
+}
+const SPEED = 90; // simulated ps per real second during playback
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (STATE.playing) {
+    STATE.t += dt * SPEED;
+    if (STATE.t >= STATE.tmax) { STATE.t = STATE.tmax; setPlaying(false); }
+    timeEl.value = String(Math.round((STATE.t / (STATE.tmax || 1)) * 1000));
+  }
+  shown.forEach(s => s.update(STATE.t));
+  const s0 = shown[0];
+  if (s0) {
+    const prod = STATE.t >= s0.meta.t_equil_ps;
+    document.getElementById("phase").textContent = prod ? "production · angle measured here" : "settling (equilibration)";
+    document.getElementById("readout").innerHTML = `${STATE.t >= 1000 ? (STATE.t / 1000).toFixed(2) + " ns" : Math.round(STATE.t) + " ps"}` +
+      `<small>frame ${s0.frame + 1} of ${s0.times.length}</small>`;
+  }
+  controls.update();
+  if (STATE.fx) composer.render(); else renderer.render(scene, camera);
+  placeLabels();
+  requestAnimationFrame(tick);
+}
+show().then(() => requestAnimationFrame(tick));
+</script>
