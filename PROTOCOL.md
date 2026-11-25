@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.3.2 (Nov 23, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4 (Nov 25, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -10,8 +10,8 @@ with a dated entry in the changelog; agents cannot edit this file.
 | --- | --- |
 | Fluorinated reference for all primary and secondary comparisons | **F8H2** fluorotelomer monolayer, CF3(CF2)7(CH2)2–, 3.5 chains/nm². A fluorinated (PFAS-type) comparator: never a PFAS-free candidate, and not claimed to represent all fluorinated coatings |
 | Other reference surfaces (reported, not the comparison baseline) | CH3(CH2)10– at 4.6 chains/nm² (hydrocarbon reference); CF3(CH2)10– at 4.6 chains/nm² (CF3-capped) |
-| Primary comparison | Hexadecane contact-angle difference, each PFAS-free candidate vs F8H2 |
-| Secondary comparison | Water contact-angle difference vs F8H2 |
+| Primary comparison | **Water** contact-angle difference, each PFAS-free finalist vs F8H2 (from 0.4; was hexadecane, see section 4b) |
+| Secondary comparison | Water difference vs the CH3 reference; hexadecane vs F8H2 only if the oil check (section 4b) recovers the model |
 | Exploratory | Ranking across all candidates |
 | Multiple comparisons | Holm correction across confirmatory tests |
 | Wording when a 95% CI includes zero | "the data do not resolve a difference at this precision", never "equivalent" |
@@ -86,6 +86,29 @@ Before hexadecane results count:
 4. any screening (united-atom) hexadecane model passes the same kind of held-out test as mW
    (section 2), with its own pre-registered set, before it is used for ranking.
 
+## 4b. Oil check (pre-registered in 0.4, before any corrected run)
+
+The 0.3 hexadecane pilots fail section 4, check 3: after 4 ns, hexadecane sits at 54° on F8H2 and
+about 67° on CH3 (experiment: about 80° and 48–50°; `results/hex_settling.json`). The suspected
+cause is the geometric-mean rule for hydrocarbon–fluorocarbon pairs. Song, Rossky & Maroncelli
+(J. Chem. Phys. 119, 9145, 2003) found, from mixture data (virial coefficients, gas solubilities,
+liquid–liquid mixing), that H–F cross interactions must be about 25% weaker than the geometric mean.
+
+1. **One correction, fixed now:** every H–F Lennard-Jones ε is 0.75 × the geometric mean; σ and all
+   other pairs unchanged (`tools/forcefield.py`, `HF_SCALE_SONG2003`). No other value is tried, and
+   the value is never adjusted toward the experimental angles.
+2. **Runs** (`sims/oil_check.py`): CH3 pilot continued 2 ns (no fluorine, so the correction cannot
+   change it); F8H2 pilot continued 3 ns from its 54° state with the correction (approaches from
+   below); a fresh F8H2 droplet, seed 2, 3 ns + 2 ns with the correction (approaches from above).
+3. **Angle:** mean of 0.25 ns blocks over the last 1 ns of each run.
+4. **Recovered** only if both hold: the two F8H2 runs agree within 5°, and their mean exceeds the CH3
+   angle by at least 5°.
+5. **Hard stop:** if the three runs have not finished 36 hours after submission, the verdict is
+   "not recovered". No second correction is attempted.
+6. If recovered: hexadecane runs (corrected, 3 + 2 ns) for CH3, F8H2 and the water finalists, 3 seeds
+   each, as far as time allows, reported as the secondary comparison. If not: hexadecane is reported
+   as a limitation with all pilot and check runs. Water runs never use the correction.
+
 ## 5. Scope rule when time runs short
 
 If Gate A slips, the candidate-screening scope is cut. Replication (seed counts above),
@@ -96,6 +119,35 @@ held-out validation and the hexadecane setup checks are never reduced to keep th
 `tools/contact_angle.py`: 2D density map over production frames, boundary at half bulk density,
 circle fit excluding 5 Å above the surface, cos θ = (z_surface − z_centre)/R, block-averaged
 standard error (5 blocks), angle reported separately for each half of production.
+
+## 7. Screening campaign (0.4)
+
+- **Catalogue** (`data/candidates.csv`): CH3-terminated alkyl monolayers, chain length C6, C8, C10, C12,
+  C14, C16, C18 × packing 2.5, 3.5, 4.6 chains/nm² (21 points; C12 at 4.6 is the CH3 reference, already
+  measured). References F8H2 and CF3-capped are in the file but are never candidates.
+- **Screening:** every catalogue candidate, all-atom water, the 0.3 settings, seeds 1–3, built and run by
+  code (`sims/screen.py`, `tools/slurm.py`). A run that fails a check stays rejected; it may be replaced
+  once by a new seed numbered from 101, never by rerunning the same seed.
+- **Finalists:** the 3 PFAS-free candidates with the highest 3-seed mean water angle (ties: narrower CI).
+  Each gets seeds 4 and 5 (n = 5).
+- **Confirmatory tests:** each finalist − F8H2, Welch 95% CI, Holm-corrected over the 3 finalists. Each
+  finalist − CH3 reference is reported the same way. Everything else (the full ranking, chain-length and
+  packing trends from a seed-level linear model) is exploratory.
+
+## 8. Agent evaluation (0.4)
+
+- **Replay benchmark (agent vs random).** On the completed screening table (seed 1–3 means), a selection
+  strategy picks candidates in 2 rounds of 5 (budget 10 of 20) and sees results only for what it picked.
+  Random: 1,000 replays. Agent (Scientist): 10 independent replays. Metrics: best mean found, regret
+  (best in catalogue − best found), and whether a true top-3 candidate was picked. Equal budgets always.
+- **Live loop.** The full agent team (Scientist, Engineer, Prosecutor, Judge, Reporter) runs one live round
+  on real cluster jobs: up to 5 new alkyl configurations outside the grid (chain length 6–18, packing
+  2.0–5.0 chains/nm²), 3 seeds each. Exploratory; reported separately from the grid.
+- **Fault injection.** A fault set (copies of real passed runs or written claims, each with one known
+  defect, plus unmodified controls) is written to `data/faults.csv` and committed before any system is
+  scored on it. Systems: automatic checks only; checks + Prosecutor; checks + Prosecutor + Judge.
+  Metrics: faults caught, clean items wrongly rejected, and whether the stated reason is correct.
+  Agents are not told which items are faulty.
 
 ## Changelog
 
@@ -158,3 +210,9 @@ standard error (5 blocks), angle reported separately for each half of production
   angle is then measured in 0.25 ns blocks over the whole 4 ns (`results/hex_settling.json`) to
   choose the equilibration length of the 5-seed hexadecane runs, which will be fixed in a 0.3.3
   entry before any of them is built. Extension runs are never reported as results.
+- **0.4 (Nov 25, 2026, before any candidate run and any corrected oil run).** Triggered by the oil
+  pilot result (section 4b). Water becomes the primary comparison (section 1); hexadecane becomes
+  secondary and conditional on the pre-registered oil check (section 4b, one literature correction,
+  hard stop). Screening campaign, finalist rule and confirmatory tests fixed (section 7); agent
+  evaluation by replay benchmark, one live round and a fault-injection study (section 8). Deadline
+  moved to Dec 2, so the campaign is the 21-point alkyl grid rather than 15–20 agent-chosen candidates.

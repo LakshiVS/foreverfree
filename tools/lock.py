@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config" / "locked.sha256.json"
 LOCKED = ["PROTOCOL.md", "config/thresholds.json", "tools/checks.py", "tools/contact_angle.py",
-          "tools/lock.py", "tests/*.py", "tests/known_answers/*"]
+          "tools/lock.py", "tests/*.py", "tests/known_answers/*", "data/candidates.csv"]
 
 
 def locked_files() -> list[Path]:

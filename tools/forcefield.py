@@ -174,3 +174,38 @@ def lookup(table: dict, key: tuple, kind: str):
     if key in table:
         return table[key]
     raise KeyError(f"no OPLS-AA {kind} parameters for {key}")
+
+
+# --- hydrocarbon-fluorocarbon cross term (PROTOCOL 0.4, oil check only) -------
+# Song, Rossky & Maroncelli, J Chem Phys 119, 9145 (2003): with OPLS-AA and the
+# geometric-mean rule, alkane + perfluoroalkane mixtures are systematically too
+# attractive (second virial coefficients, gas solubilities, liquid-liquid mixing);
+# "a reduction in the strength of cross H+F interactions by ~25% relative to the
+# geometric mean is required". Taken from that paper, never fitted to contact angles.
+HF_SCALE_SONG2003 = 0.75
+HYDROGEN_LJ = {"HC", "HT", "HB", "LH2", "LH3"}   # HW has epsilon 0, so it is unaffected
+FLUORINE = {"F", "FT"}
+
+
+def hf_cross_pairs(atom_types: dict[str, int], scale: float) -> list[tuple[int, int, float, float, str]]:
+    """Explicit H-F pair coefficients (i <= j, eps scaled, sigma geometric) for the types present."""
+    out = []
+    for h in sorted(HYDROGEN_LJ & set(atom_types)):
+        for f in sorted(FLUORINE & set(atom_types)):
+            _, _, sh, eh, _, _ = ATOM_TYPES[h]
+            _, _, sf, ef, _, _ = ATOM_TYPES[f]
+            i, j = sorted((atom_types[h], atom_types[f]))
+            out.append((i, j, scale * (eh * ef) ** 0.5, (sh * sf) ** 0.5, f"{h}-{f}"))
+    return out
+
+
+def cross_commands(atom_types: dict[str, int], scale: float | None) -> str:
+    """LAMMPS pair_coeff lines overriding the geometric mean for H-F pairs (or a comment)."""
+    if not scale or scale == 1.0:
+        return "# cross terms: geometric mean for every pair (no override)"
+    pairs = hf_cross_pairs(atom_types, scale)
+    if not pairs:
+        return f"# cross terms: H-F scale {scale} requested, but no H-F pairs in this system"
+    lines = [f"# cross terms: H-F epsilon x {scale} vs geometric mean (Song, Rossky & Maroncelli 2003)"]
+    lines += [f"pair_coeff      {i} {j} {eps:.6f} {sig:.4f}  # {name}" for i, j, eps, sig, name in pairs]
+    return "\n".join(lines)

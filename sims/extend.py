@@ -47,16 +47,24 @@ def coeff_commands(data_file: Path) -> str:
     return "\n".join(out) + "\n"
 
 
-def build(run_dir: Path, ns: float) -> Path:
+def build(run_dir: Path, ns: float, src: Path | None = None, out: Path | None = None,
+          hf_scale: float | None = None) -> Path:
+    """Continue run_dir (or src, a later continuation of it) for ns more nanoseconds.
+
+    run_dir supplies system.data (coefficients) and system.json (settings); the start state
+    is <src or run_dir>/final.data; the new run goes to <out or run_dir/ext>. hf_scale applies
+    the PROTOCOL 0.4 H-F cross-term correction (tools/forcefield.py).
+    """
     log = run_dir / "log.lammps"
     if not log.exists() or "FOREVERFREE_RUN_COMPLETE" not in log.read_text():
         raise SystemExit(f"{run_dir}: original run not complete")
-    if not (run_dir / "final.data").exists():
-        raise SystemExit(f"{run_dir}: no final.data")
+    src = src or run_dir
+    if not (src / "final.data").exists():
+        raise SystemExit(f"{src}: no final.data")
     meta = json.loads((run_dir / "system.json").read_text())
     p = meta["protocol"]
-    ext = run_dir / "ext"
-    ext.mkdir(exist_ok=True)
+    ext = out or run_dir / "ext"
+    ext.mkdir(parents=True, exist_ok=True)
     coeffs = coeff_commands(run_dir / "system.data")
     n_types = {k: sum(l.startswith(c) for l in coeffs.splitlines())
                for k, c in (("pair", "pair_coeff"), ("dihedral", "dihedral_coeff"))}
@@ -67,13 +75,18 @@ def build(run_dir: Path, ns: float) -> Path:
                                 "liquid_types", "top_types", "thermo_every", "shake_bonds",
                                 "timestep", "dump_every", "render_every")}
     fields["n_steps"] = int(round(ns * 1e6 / p["timestep"]))
+    import os
+    from tools.forcefield import cross_commands
+    fields["start_data"] = os.path.relpath((src / "final.data").resolve(), ext.resolve())
+    fields["cross_coeffs"] = cross_commands(meta["lammps"]["atom_types"], hf_scale)
     text = Template((ROOT / "sims" / "templates" / "allatom_hexadecane_continue.in").read_text()).substitute(fields)
     (ext / "in.lammps").write_text(text)
     from tools.provenance import stamp
-    info = {"continues": run_dir.name, "extra_ns": ns, "fields": fields,
+    info = {"continues": run_dir.name, "start_state": str(src / "final.data"), "hf_scale": hf_scale or 1.0,
+            "extra_ns": ns, "fields": fields,
             "start_offset_ns": (p["n_equil"] + p["n_prod"]) * p["timestep"] / 1e6,
             "input_hash": hashlib.sha256(text.encode() + coeffs.encode()
-                                         + (run_dir / "final.data").read_bytes()).hexdigest()[:16],
+                                         + (src / "final.data").read_bytes()).hexdigest()[:16],
             "provenance": stamp()}
     (ext / "extension.json").write_text(json.dumps(info, indent=2))
     return ext
