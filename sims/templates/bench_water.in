@@ -1,0 +1,46 @@
+# ForeverFree parallel benchmark: production settings of an equilibrated water droplet,
+# optionally replicated in x and y (weak scaling). No dumps; timing only.
+# Generated from sims/templates/bench_water.in by sims/scaling.py; do not edit by hand.
+
+units           real
+atom_style      full
+boundary        p p f
+
+pair_style      lj/cut/coul/long 12.0
+pair_modify     mix geometric
+bond_style      harmonic
+angle_style     harmonic
+dihedral_style  opls
+special_bonds   lj/coul 0.0 0.0 0.5
+kspace_style    pppm 1.0e-4
+kspace_modify   slab 3.0
+
+read_data       ${start_data}
+include         ${coeffs}
+replicate       ${rep_x} ${rep_y} 1
+
+group           frozen   type ${frozen_types}
+group           mobile   subtract all frozen
+group           water    type ${water_types}
+group           coatmob  subtract mobile water
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+velocity        frozen set 0.0 0.0 0.0
+fix             freeze frozen setforce 0.0 0.0 0.0
+fix             lid mobile wall/reflect zhi EDGE
+compute         twat water temp
+compute         tcoat coatmob temp
+fix             rigid mobile shake 1.0e-4 20 0 b ${shake_bonds} a ${shake_angles}
+fix             nvtw water nvt temp 300.0 300.0 200.0
+fix_modify      nvtw temp twat
+fix             nvtc coatmob nvt temp 300.0 300.0 200.0
+fix_modify      nvtc temp tcoat
+timestep        2.0
+thermo          500
+
+run             ${n_warm}
+print           "FOREVERFREE_TIMED_RUN_START"
+run             ${n_steps}
+print           "FOREVERFREE_RUN_COMPLETE"
