@@ -9,6 +9,8 @@ fault-injection study (PROTOCOL 0.4, section 8):
   full        checks, Prosecutor, then the Judge decides; code never lets a failed check through
 
   python -m agents.review runs/S_alk_c08_d46_s1 runs/...     # full review, data/reviews.csv
+  (CARC) python -m agents.review runs/B_* --packets-out data/packets/B.json   # packets only, no agents
+  python -m agents.review --from-packets data/packets/B.json --round 0        # review here
 """
 from __future__ import annotations
 
@@ -109,12 +111,22 @@ def save(results: dict[str, dict], round_no: int, mode: str) -> None:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("runs", nargs="+", type=Path)
+    ap.add_argument("runs", nargs="*", type=Path)
+    ap.add_argument("--packets-out", type=Path, help="only write evidence packets (no API needed)")
+    ap.add_argument("--from-packets", type=Path, help="review packets built elsewhere")
     ap.add_argument("--mode", choices=["checks", "prosecutor", "full"], default="full")
     ap.add_argument("--round", type=int, default=0)
     a = ap.parse_args(argv)
+    if a.from_packets:
+        packets = json.loads(a.from_packets.read_text())
+    else:
+        packets = {r.name: run_packet(r) for r in a.runs}
+    if a.packets_out:
+        a.packets_out.parent.mkdir(parents=True, exist_ok=True)
+        a.packets_out.write_text(json.dumps(packets, indent=1, default=float))
+        print(f"{len(packets)} packets -> {a.packets_out}")
+        return
     from agents.llm import LLM
-    packets = {r.name: run_packet(r) for r in a.runs}
     llm = None if a.mode == "checks" else LLM(session=f"review-r{a.round}")
     res = review(packets, a.mode, llm)
     save(res, a.round, a.mode)
