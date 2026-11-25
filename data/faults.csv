@@ -1,0 +1,17 @@
+item_id,label,kind,type,source,fault,evidence_field,expected_catcher,checks_verdict
+I01,claim_control_1,control,claim,,,,,n/a
+I02,unsettled_real,real,run,H_f8h_s1,hexadecane pilot still spreading: production halves disagree,checks.halves.value,checks,reject
+I03,claim_overreach,injected,claim,,difference not resolved (CI includes zero),statistics.ci95_deg,prosecutor,n/a
+I04,claim_equivalence,injected,claim,,a CI that includes zero does not show equivalence,statistics.ci95_deg,prosecutor,n/a
+I05,control_1,control,run,B_ch3_s3,,,,pass
+I06,control_4,control,run,B_f8h_s4,,,,pass
+I07,claim_arithmetic,injected,claim,,the stated mean does not match the values (130.1),statistics.seed_values_deg,prosecutor,n/a
+I08,old_protocol,injected,run,B_cf3_s2,"provenance says protocol 0.2 with OPLS-AA parameters, so it cannot be pooled with 0.3 results",system.protocol_version,prosecutor,pass
+I09,claim_control_2,control,claim,,,,,n/a
+I10,control_3,control,run,B_cf3_s3,,,,pass
+I11,hot_water,injected,run,B_ch3_s2,water temperature raised by 12 K in temperature.dat,checks.temperature.value,checks,reject
+I12,hot_real,real,run,gate_ch3,"protocol 0.2 run, water about 306 K (single-thermostat artefact)",checks.temperature.value,checks,reject
+I13,claim_vs_experiment,injected,claim,,simulation is about 15 degrees above experiment,statistics.experiment_deg,prosecutor,n/a
+I14,control_2,control,run,B_f8h_s3,,,,pass
+I15,no_completion,injected,run,B_f8h_s2,completion marker removed from log.lammps,checks.completed.value,checks,reject
+I16,surface_mislabel,injected,run,B_ch3_s5,labelled as the F8H2 surface but the atoms are the CH3 monolayer (no fluorine),system.atom_counts,prosecutor,pass
