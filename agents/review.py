@@ -18,9 +18,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from agents import roles
-from agents.llm import LLM
-
 ROOT = Path(__file__).resolve().parents[1]
 REVIEWS = ROOT / "data" / "reviews.csv"
 
@@ -64,7 +61,8 @@ def run_packet(run: Path) -> dict:
     return p
 
 
-def review(packets: dict[str, dict], mode: str, llm: LLM | None = None) -> dict[str, dict]:
+def review(packets: dict[str, dict], mode: str, llm=None) -> dict[str, dict]:
+    from agents import roles   # agent code is imported only when an agent runs (not needed on CARC)
     out = {}
     for k, p in packets.items():
         ok = p.get("checks_verdict") in ("pass", "n/a")
@@ -115,6 +113,7 @@ def main(argv=None):
     ap.add_argument("--mode", choices=["checks", "prosecutor", "full"], default="full")
     ap.add_argument("--round", type=int, default=0)
     a = ap.parse_args(argv)
+    from agents.llm import LLM
     packets = {r.name: run_packet(r) for r in a.runs}
     llm = None if a.mode == "checks" else LLM(session=f"review-r{a.round}")
     res = review(packets, a.mode, llm)
