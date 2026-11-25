@@ -120,7 +120,7 @@ def main(argv=None):
     if a.from_packets:
         packets = json.loads(a.from_packets.read_text())
     else:
-        packets = {r.name: run_packet(r) for r in a.runs}
+        packets = {r.name: run_packet(r) for r in a.runs if r.is_dir()}
     if a.packets_out:
         a.packets_out.parent.mkdir(parents=True, exist_ok=True)
         a.packets_out.write_text(json.dumps(packets, indent=1, default=float))
