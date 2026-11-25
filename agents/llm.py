@@ -25,6 +25,20 @@ MODEL = "claude-opus-5-5"
 T = TypeVar("T", bound=BaseModel)
 
 
+KEYCHAIN_SERVICE = "anthropic-api-key"
+
+
+def keychain_key() -> str | None:
+    """The API key from the macOS Keychain item 'anthropic-api-key', if there is one. Never logged."""
+    import subprocess
+    try:
+        r = subprocess.run(["security", "find-generic-password", "-a", os.environ.get("USER", ""),
+                            "-s", KEYCHAIN_SERVICE, "-w"], capture_output=True, text=True, timeout=10)
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() or None if r.returncode == 0 else None
+
+
 class AgentError(RuntimeError):
     """The model refused, or its answer failed validation twice."""
 
@@ -51,7 +65,9 @@ class LLM:
     def client(self):
         if self._client is None:
             import anthropic
-            self._client = anthropic.Anthropic()  # credentials from the environment
+            key = None if os.environ.get("ANTHROPIC_API_KEY") else keychain_key()
+            # environment (or an `ant auth login` profile) first; else the macOS Keychain item
+            self._client = anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic()
         return self._client
 
     def _replayed(self, role: str, digest: str) -> dict | None:
