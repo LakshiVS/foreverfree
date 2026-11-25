@@ -25,6 +25,10 @@ PROTOCOLS = {
     "production_hex": dict(timestep=2.0, n_equil=500_000, n_prod=500_000, dump_every=1000,
                            settle_every=2500, render_every=25_000, thermo_every=500,
                            min_steps=5000, kspace_style="pppm", kspace_accuracy="1.0e-4"),
+    # PROTOCOL 0.4 oil check: fresh hexadecane droplets need >3 ns to settle (results/hex_settling.json).
+    "production_hex_long": dict(timestep=2.0, n_equil=1_500_000, n_prod=1_000_000, dump_every=1000,
+                                settle_every=2500, render_every=25_000, thermo_every=500,
+                                min_steps=5000, kspace_style="pppm", kspace_accuracy="1.0e-4"),
     "smoke_local": dict(timestep=2.0, n_equil=500, n_prod=500, dump_every=100,
                         settle_every=100, render_every=250, thermo_every=50,
                         min_steps=300, kspace_style="ewald", kspace_accuracy="1.0e-4"),
@@ -32,7 +36,7 @@ PROTOCOLS = {
 
 
 def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
-                template: str = "allatom_water.in") -> Path:
+                template: str = "allatom_water.in", hf_scale: float | None = None) -> Path:
     meta = json.loads((run_dir / "system.json").read_text())
     t = meta["lammps"]["atom_types"]
     ids = lambda names: " ".join(str(t[n]) for n in names if n in t)
@@ -49,6 +53,8 @@ def write_input(run_dir: Path, protocol: str = "production", seed: int = 12345,
     else:  # hexadecane droplet: the carbons are the density probe
         template = "allatom_hexadecane.in"
         fields.update(probe_types=ids(["LC3", "LC2"]), liquid_types=ids(["LC3", "LC2", "LH3", "LH2"]))
+        from tools.forcefield import cross_commands
+        fields.update(cross_coeffs=cross_commands(t, hf_scale), hf_scale=hf_scale or 1.0)
     text = Template((TEMPLATES / template).read_text()).substitute(fields)
     out = run_dir / "in.lammps"
     out.write_text(text)

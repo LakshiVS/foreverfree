@@ -1,6 +1,6 @@
 # ForeverFree: continue a finished hexadecane droplet run (pilot extension, diagnostic).
 # Generated from sims/templates/allatom_hexadecane_continue.in by sims/extend.py; do not edit by hand.
-# Starts from ../final.data (positions and velocities at the end of the original run). That file
+# Starts from ${start_data} (positions and velocities at the end of the original run). That file
 # was written with "nocoeff", so the force-field coefficients come from coeffs.in, which is
 # extracted verbatim from the original ../system.data. No minimisation, no new velocities.
 
@@ -17,8 +17,9 @@ special_bonds   lj/coul 0.0 0.0 0.5
 kspace_style    ${kspace_style} ${kspace_accuracy}
 kspace_modify   slab 3.0
 
-read_data       ../final.data
+read_data       ${start_data}
 include         coeffs.in
+${cross_coeffs}
 
 group           frozen   type ${frozen_types}
 group           mobile   subtract all frozen

@@ -1,0 +1,24 @@
+candidate_id,family,chain_length,n_ch2,n_fluoro,terminal_group,grafting_density_per_nm2,is_pfas,role,proposed_by,reason
+ref_f8h,fluorotelomer,11,2,8,CF3,3.5,true,reference,protocol,fluorinated comparator (PROTOCOL 1)
+ref_cf3,cf3_capped_alkyl,12,10,1,CF3,4.6,true,reference,protocol,"terminal fluorination only; reported, never a baseline"
+alk_c06_d25,alkyl,6,4,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c06_d35,alkyl,6,4,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c06_d46,alkyl,6,4,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density
+alk_c08_d25,alkyl,8,6,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c08_d35,alkyl,8,6,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c08_d46,alkyl,8,6,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density
+alk_c10_d25,alkyl,10,8,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c10_d35,alkyl,10,8,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c10_d46,alkyl,10,8,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density
+alk_c12_d25,alkyl,12,10,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c12_d35,alkyl,12,10,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c12_d46,alkyl,12,10,0,CH3,4.6,false,reference,catalogue,hydrocarbon reference (= B_ch3 runs)
+alk_c14_d25,alkyl,14,12,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c14_d35,alkyl,14,12,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c14_d46,alkyl,14,12,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density
+alk_c16_d25,alkyl,16,14,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c16_d35,alkyl,16,14,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c16_d46,alkyl,16,14,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density
+alk_c18_d25,alkyl,18,16,0,CH3,2.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c18_d35,alkyl,18,16,0,CH3,3.5,false,candidate,catalogue,grid: chain length x packing density
+alk_c18_d46,alkyl,18,16,0,CH3,4.6,false,candidate,catalogue,grid: chain length x packing density

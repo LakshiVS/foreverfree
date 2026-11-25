@@ -68,8 +68,8 @@ def _fields_from_run(run: Path) -> dict:
     meta = json.loads((run / "system.json").read_text())
     prov = meta.get("provenance", {})
     return {"candidate_id": meta.get("surface", meta.get("spec", {}).get("name", "")),
-            "liquid": meta.get("liquid", "water"), "tier": "reference",
-            "seed": meta.get("spec", {}).get("seed", ""), "round": 0,
+            "liquid": meta.get("liquid", "water"), "tier": meta.get("tier", "reference"),
+            "seed": meta.get("spec", {}).get("seed", ""), "round": meta.get("round", 0),
             "n_molecules": meta.get("n_liquid_molecules", meta.get("n_water", "")),
             "protocol_version": prov.get("protocol_version", meta.get("protocol", {}).get("name", "")),
             "parameter_set": meta.get("parameter_set", meta.get("lammps", {}).get("parameter_set", "")),

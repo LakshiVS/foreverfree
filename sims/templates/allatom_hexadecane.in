@@ -16,6 +16,7 @@ kspace_style    ${kspace_style} ${kspace_accuracy}
 kspace_modify   slab 3.0
 
 read_data       system.data
+${cross_coeffs}
 
 group           frozen   type ${frozen_types}
 group           mobile   subtract all frozen
