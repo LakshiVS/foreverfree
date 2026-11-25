@@ -5,6 +5,7 @@
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
   "tools/lock.py": "06d2cbd50bab6ec38ad86b071a42ea01455e65a09399a82c015a219da32aa390",
   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_agents.py": "fd6bf256009cf42796af16c39576295da7793f14b3822d89d3c49beed4b0da76",
   "tests/test_checks.py": "da664ebd88d03d38e7a96c100fdaf5cc983749cecb163dbb6b922855affb865e",
   "tests/test_contact_angle.py": "a47988bf49ed272164e2031e21b409dc4fda772a8657b76eb3f0820594f9f20c",
   "tests/test_forcefield.py": "23d362f5ccddae0663c63b0ce6ff158a784973e7944c4abef96171a1d20cd555",
