@@ -25,9 +25,16 @@ CATALOGUE = ROOT / "data" / "candidates.csv"
 ALIASES = {"ch3": "alk_c12_d46", "f8h": "ref_f8h", "cf3": "ref_cf3"}
 
 
+LIVE = ROOT / "data" / "candidates_live.csv"   # agent proposals (live round), not locked
+
+
 def catalogue() -> dict[str, dict]:
-    with open(CATALOGUE, newline="") as fh:
-        return {r["candidate_id"]: r for r in csv.DictReader(fh)}
+    out = {}
+    for path in (CATALOGUE, LIVE):
+        if path.exists():
+            with open(path, newline="") as fh:
+                out.update({r["candidate_id"]: r for r in csv.DictReader(fh)})
+    return out
 
 
 def spec_for(cid: str, seed: int):
@@ -121,7 +128,7 @@ def main(argv=None):
         return
     if a.cmd == "grid":
         built = {p.name.rsplit("_s", 1)[0][2:] for p in (ROOT / "runs").glob("S_*_s*")}
-        a.cids = [c for c, r in catalogue().items() if r["role"] == "candidate" and c not in built]
+        a.cids = [c for c, r in catalogue().items() if r["role"] == "candidate" and r["proposed_by"] == "catalogue" and c not in built]
     names = build_runs(a.cids, a.seeds, a.round, ROOT / a.list if not a.list.is_absolute() else a.list)
     print(f"{len(names)} runs; python -m tools.slurm submit {a.list}")
 
