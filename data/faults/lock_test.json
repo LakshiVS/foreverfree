@@ -1,0 +1,6 @@
+{
+  "fault": "temperature tolerance widened from 5 to 15 K in config/thresholds.json",
+  "edit_applied": true,
+  "untouched_file_passes": true,
+  "caught_by_lock": true
+}
