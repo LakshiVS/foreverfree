@@ -52,6 +52,17 @@ def profile(run: Path) -> dict:
             "coating_C": (h_c / (area_box * dz)).tolist(), "coating_F": (h_f / (area_box * dz)).tolist()}
 
 
+def crossing(z: np.ndarray, w: np.ndarray, level: float = 0.5) -> float | None:
+    """Height where water first rises through `level` x bulk, linearly interpolated between bins."""
+    idx = np.where((z > -2) & (w >= level))[0]
+    if not len(idx):
+        return None
+    i = idx[0]
+    if i == 0 or w[i - 1] >= level:
+        return float(z[i])
+    return float(z[i - 1] + (level - w[i - 1]) / (w[i] - w[i - 1]) * (z[i] - z[i - 1]))
+
+
 def summarise(profiles: list[dict]) -> dict:
     z = 0.5 * (EDGES[1:] + EDGES[:-1])
     out = {"z_A": z.tolist(), "core_half_width_A": CORE_A, "bulk_per_A3": BULK, "surfaces": {}}
@@ -59,16 +70,16 @@ def summarise(profiles: list[dict]) -> dict:
         ps = [p for p in profiles if p["surface"] == s]
         w = np.array([p["water_rel"] for p in ps])
         mean = w.mean(0)
-        # gap: distance from the surface plane to where water first reaches half of bulk
-        above = np.where((z > -2) & (mean >= 0.5))[0]
+        per_seed = [crossing(z, np.array(p["water_rel"])) for p in ps]
         out["surfaces"][s] = {"n_seeds": len(ps), "runs": [p["run"] for p in ps],
                               "water_rel_mean": mean.tolist(), "water_rel_sd": w.std(0, ddof=1).tolist(),
                               "coating_C": np.mean([p["coating_C"] for p in ps], 0).tolist(),
                               "coating_F": np.mean([p["coating_F"] for p in ps], 0).tolist(),
-                              "half_bulk_height_A": float(z[above[0]]) if len(above) else None,
+                              "half_bulk_height_A": crossing(z, mean),
+                              "half_bulk_height_per_seed_A": per_seed,
+                              "half_bulk_height_seed_mean_sd": [float(np.mean(per_seed)), float(np.std(per_seed, ddof=1))],
                               "first_peak_rel": float(mean[(z > 0) & (z < 8)].max()),
-                              "half_bulk_height_per_seed_A": [
-                                  float(z[np.where((z > -2) & (np.array(p["water_rel"]) >= 0.5))[0][0]]) for p in ps]}
+                              "water_rel_per_seed": w.tolist()}
     return out
 
 
@@ -123,8 +134,8 @@ def main(argv=None):
         (ROOT / "results").mkdir(exist_ok=True)
         (ROOT / "results" / "density_profiles.json").write_text(json.dumps(out))
         for s, v in out["surfaces"].items():
-            print(f"{s}: water reaches half bulk at {v['half_bulk_height_A']:+.2f} A "
-                  f"(seeds {', '.join(f'{x:+.2f}' for x in v['half_bulk_height_per_seed_A'])}), first peak {v['first_peak_rel']:.2f}")
+            print(f"{s}: water reaches half bulk at {v['half_bulk_height_A']:+.3f} A "
+                  f"(seeds {', '.join(f'{x:+.3f}' for x in v['half_bulk_height_per_seed_A'])}), first peak {v['first_peak_rel']:.2f}")
     if a.plot:
         plot()
 
