@@ -84,6 +84,8 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
   .readout { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .timeline .play { transition: none; } }
+body.recording .panel, body.recording .timeline, body.recording .head, body.recording .labels,
+body.recording .vignette, body.recording .loading { display: none !important; }
 </style>
 
 <div id="stage"></div>
@@ -194,7 +196,8 @@ const STATE = { liquid: "water", surf: "both", playing: false, t: 0, tmax: 0, su
 
 // ---- renderer, scene, effects ------------------------------------------------------------
 const stage = document.getElementById("stage");
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+const RECORD = location.hash === "#record";   // hero-video mode: scripted camera, frames posted to tools/capture_server.py
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: RECORD });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
@@ -548,5 +551,70 @@ function tick() {
   placeLabels();
   requestAnimationFrame(tick);
 }
-show().then(() => requestAnimationFrame(tick));
+
+// ---- hero-video recording (#record) --------------------------------------------------------
+// Each saved simulation frame is held for several video frames while the camera moves; no atom
+// positions are invented between saves. Frames go to tools/capture_server.py as PNGs.
+async function record() {
+  document.body.classList.add("recording");
+  const W = 1920, H = 1080, HOLD = 6, FONT_UI = '"IBM Plex Sans Condensed", "Arial Narrow", sans-serif';
+  await document.fonts.ready;
+  renderer.setPixelRatio(1); renderer.setSize(W, H, false); composer.setSize(W, H);
+  camera.aspect = W / H; camera.clearViewOffset(); camera.updateProjectionMatrix();
+  controls.enabled = false;
+  STATE.liquid = "water"; STATE.surf = "both"; STATE.images = false; STATE.showH = true; STATE.surface = false;  // no periodic copies: the fit circle sits on the droplet face, no parallax
+  await show();
+  const T = controls.target.clone();
+  frameCamera("persp"); const A = camera.position.clone().sub(T);
+  frameCamera("side");  const B = camera.position.clone().sub(T);
+  const s0 = shown[0], times = s0.times, tEq = s0.meta.t_equil_ps;
+  const ease = x => x * x * (3 - 2 * x);
+  const plan = [];
+  for (let k = 0; k < 45; k++) plan.push({ t: 0, a: 0, surface: false });
+  times.forEach((t, i) => { for (let h = 0; h < HOLD; h++) plan.push({ t, a: ease(Math.min(1, (i * HOLD + h) / (times.length * HOLD * 0.85))), surface: false }); });
+  for (let k = 0; k < 60; k++) plan.push({ t: times[times.length - 1], a: 1, surface: false });
+  for (let k = 0; k < 150; k++) plan.push({ t: times[times.length - 1], a: 1 - 0.75 * ease(k / 149), surface: true });
+  const off = document.createElement("canvas"); off.width = W; off.height = H;
+  const g = off.getContext("2d");
+  const proj = new THREE.Vector3();
+  let surf = null;
+  for (let k = 0; k < plan.length; k++) {
+    const p = plan[k];
+    STATE.t = p.t;
+    const force = surf !== p.surface;
+    STATE.surface = surf = p.surface;
+    shown.forEach(s => s.update(p.t, force));
+    const dir = A.clone().normalize().lerp(B.clone().normalize(), p.a).normalize();
+    camera.position.copy(T).addScaledVector(dir, A.length() + (B.length() - A.length()) * p.a);
+    camera.lookAt(T);
+    composer.render();
+    g.drawImage(renderer.domElement, 0, 0, W, H);
+    const vg = g.createRadialGradient(W / 2, H * 0.46, H * 0.45, W / 2, H * 0.46, H * 0.95);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.55)");
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    const prod = p.t >= tEq;
+    g.fillStyle = "#e7edf6"; g.font = '600 44px "Fraunces", Georgia, serif';
+    g.fillText("Water on a hydrocarbon and a fluorinated coating", 64, 96);
+    g.fillStyle = "#8d9bb2"; g.font = `500 26px ${FONT_UI}`;
+    const tl = p.t >= 1000 ? (p.t / 1000).toFixed(2) + " ns" : Math.round(p.t) + " ps";
+    g.fillText(prod ? `${tl} · production: contact angle measured` : `${tl} · settling from a lattice block`, 64, 138);
+    shown.forEach(s => {
+      proj.set(s.group.position.x, -16, s.ly * (STATE.images ? 1.5 : 0.5)).project(camera);
+      const x = (proj.x * 0.5 + 0.5) * W, y = H - 170;   // fixed label band, x follows each surface
+      g.textAlign = "center"; g.fillStyle = "#e7edf6"; g.font = `600 28px ${FONT_UI}`;
+      g.fillText(s.name.endsWith("ch3") ? "CH3 monolayer (PFAS-free)" : "F8H2 monolayer (fluorinated)", x, y + 40);
+      if (prod) { g.fillStyle = "#ffd88a"; g.font = `500 26px "IBM Plex Mono", monospace`;
+        g.fillText(RUNS[s.name].run.replace(" this run", ""), x, y + 76); }
+      g.textAlign = "left";
+    });
+    g.fillStyle = "#8d9bb2"; g.font = `400 20px ${FONT_UI}`;
+    g.fillText("All-atom MD (LAMMPS, SPC/E water). Real saved frames, each held while the camera moves. ForeverFree, CSCI 596.", 64, H - 36);
+    const blob = await new Promise(r => off.toBlob(r, "image/png"));
+    await fetch(`/frame/${k}`, { method: "POST", body: blob });
+    document.title = `recording ${k + 1}/${plan.length}`;
+  }
+  document.title = "recording done";
+}
+
+if (RECORD) record(); else show().then(() => requestAnimationFrame(tick));
 </script>
