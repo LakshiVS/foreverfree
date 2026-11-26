@@ -18,3 +18,13 @@ replacement (s101) is already queued on any GPU.
 **What would change the reading:** if the V100 replacements finish and pass, the crashes are attributed
 to the P100 nodes and the C6 point is kept. If they crash again, C6 at 2.5/nm² is reported as a set-up
 failure: no angle is given for it, and the grid has 19 of 20 candidates. No further replacement is made.
+
+**Outcome (Nov 26, 2026):** all three V100 replacements crashed the same way: exit code 1 after
+15–39 min (job 14874587, nodes d14-06, d14-08, d14-12), normal thermo to the last line, no LAMMPS
+error. The P100 explanation is rejected. As decided above, C6 at 2.5/nm² is reported as a set-up
+failure with no angle, and the grid has 19 of 20 candidates. The C16 replacement (s101) passed.
+Two other runs also crashed silently in this batch, and neither is replaced: the C8 at 2.5/nm²
+replacement (s101, 30 min; C8 at 2.5 keeps n = 2) and the oil reference run O_f8h_s3 (after 5 h;
+the oil comparison uses F8H2 n = 2). All six silent crashes are on sparse (2.5/nm²) alkyl coatings
+or the F8H2 oil run, which points to the systems rather than to GPU hardware. The cause is not
+diagnosed, so this is reported as a limitation. Log tails: `logs/crash_tails_replacements.txt`.
