@@ -7,7 +7,7 @@
 set -euo pipefail
 export OPENBLAS_NUM_THREADS=1
 NAME=${1:?packet set name}; shift
-RUNS=$(for l in "$@"; do for d in $(cat $l); do [ -f $d/checks.json ] && echo $d; done; done)
+RUNS=$(for l in "$@"; do for d in $(cat $l); do if [ -f $d/checks.json ]; then echo $d; fi; done; done)
 echo "$(echo $RUNS | wc -w) runs with checks"
 mkdir -p data/packets
 .venv/bin/python -m agents.review $RUNS --packets-out data/packets/$NAME.json
