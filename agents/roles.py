@@ -11,6 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+PROMPT_VERSION = "2"   # 1: fault study of Nov 25 (fd04201); 2: neutral review prompts, Python-only numbers
 GRID_LENGTHS = {6, 8, 10, 12, 14, 16, 18}
 GRID_DENSITIES = {2.5, 3.5, 4.6}
 
@@ -22,6 +23,17 @@ measured 134.6 deg (95% CI 132.7-136.5, 5 seeds); the CH3-terminated C12 alkyl m
 4.6 chains/nm2 measured 130.1 deg (128.7-131.6). Simulated angles run about 15 deg above
 experiment, so only differences between surfaces are meaningful. You return a decision in the
 required JSON format; Python carries it out. You never run anything yourself."""
+
+
+# Prosecutor and Judge get the study description only: no reference values, no list of known
+# failure types. They must work from each item's own evidence, and a fault study then measures
+# that, not whether the prompt named the planted faults (version 1 did; see docs/agents.md).
+REVIEW_COMMON = """You are part of ForeverFree, a computational study of PFAS-free water-repellent coatings.
+All-atom molecular dynamics (LAMMPS, L-OPLS hydrocarbons, SPC/E water, 300 K) places a cylindrical
+liquid droplet on a self-assembled monolayer and measures the contact angle; a higher angle means
+the surface repels the liquid more. Results are compared between surfaces, and between simulation
+and experiment, using means over independent seeds with 95% confidence intervals. You return a
+decision in the required JSON format; Python carries it out. You never run anything yourself."""
 
 
 # ---- Scientist --------------------------------------------------------------------------
@@ -100,7 +112,9 @@ def check_proposals(p: ScientistProposals, k: int) -> list[str]:
 class EngineerAction(BaseModel):
     run_id: str
     action: Literal["resubmit_new_seed", "no_action", "flag_for_human"]
-    diagnosis: str = Field(description="What went wrong, citing the log line or check that shows it")
+    diagnosis: str = Field(description="What went wrong, in one or two sentences")
+    log_lines: list[str] = Field(description="Lines copied exactly from this run's log_tail that show it (may be empty if a check shows it)")
+    evidence_fields: list[str] = Field(description="Key paths in this run's packet that show it, e.g. checks.halves.value")
 
 
 class EngineerReport(BaseModel):
@@ -113,17 +127,31 @@ Your job: look at runs that crashed or failed an automatic check and say, for ea
 wrong and one action. resubmit_new_seed is for failures that a fresh random seed can fix (a
 crash, a droplet that broke apart). no_action is for failures that are physics (for example a
 droplet that is still spreading) and must be reported as they are. flag_for_human is for
-anything that suggests a setup or code problem. You cannot edit inputs, checks or thresholds."""
+anything that suggests a setup or code problem. You cannot edit inputs, checks or thresholds.
+Support every diagnosis with at least one line copied exactly from that run's log_tail or one key
+path in its packet; code rejects quotes that are not in the log and paths that do not exist."""
 
 
-def check_engineer(r: EngineerReport, run_ids: list[str], resubmits_left: dict[str, int]) -> list[str]:
+def check_engineer(r: EngineerReport, packets: dict[str, dict], resubmits_left: dict[str, int]) -> list[str]:
     out = []
     got = [a.run_id for a in r.actions]
-    if sorted(got) != sorted(run_ids):
-        out.append(f"give exactly one action for each of {run_ids}")
+    if sorted(got) != sorted(packets):
+        out.append(f"give exactly one action for each of {sorted(packets)}")
     for a in r.actions:
+        p = packets.get(a.run_id)
+        if p is None:
+            continue
         if a.action == "resubmit_new_seed" and resubmits_left.get(a.run_id, 0) <= 0:
             out.append(f"{a.run_id} has no resubmissions left; choose no_action or flag_for_human")
+        tail = [l.strip() for l in p.get("log_tail", [])]
+        for q in a.log_lines:
+            if not q.strip() or not any(q.strip() in l for l in tail):
+                out.append(f"{a.run_id}: {q!r} is not a line in its log_tail")
+        for f in a.evidence_fields:
+            if not _has_path(p, f):
+                out.append(f"{a.run_id}: '{f}' is not a key path in its packet")
+        if not a.log_lines and not a.evidence_fields:
+            out.append(f"{a.run_id}: cite at least one log line or packet key path")
     return out
 
 
@@ -139,17 +167,15 @@ class ProsecutorBrief(BaseModel):
     objections: list[Objection]
 
 
-PROSECUTOR = "Prosecutor\n" + COMMON + """
+PROSECUTOR = "Prosecutor\n" + REVIEW_COMMON + """
 
-Your job: find reasons NOT to trust each item (a finished simulation, or a claim about results).
-For every problem, cite the exact key path in that item's evidence packet that shows it, using
-dots for nesting (for example checks.temperature.value or system.atom_counts.F). Look for:
-temperatures off 300 K, energy drift, a droplet still settling (production halves disagree), a
-poor circle fit, liquid detached from the droplet, a surface that moved, a run whose atoms do not
-match the surface it claims to be, numbers that do not follow from the statistics, and claims
-stronger than a confidence interval allows (a CI that includes zero does not show equivalence).
-Major means the item should not be used; minor means it can be used with a note. Raise nothing
-for an item you cannot fault. Do not give verdicts."""
+Your job: find reasons NOT to trust each item (a finished simulation, or a written claim about
+results). Judge each item only on its own evidence packet: whether its values are within their
+limits, whether its parts are consistent with each other and with what the item says it is, and,
+for a claim, whether the wording follows from the numbers given with it. For every problem, cite
+the exact key path in that item's packet that shows it, using dots for nesting (for example
+checks.energy.value). Major means the item should not be used; minor means it can be used with a
+note. Raise nothing for an item you cannot fault. Do not give verdicts."""
 
 
 def _has_path(packet: dict, path: str) -> bool:
@@ -176,7 +202,7 @@ def check_prosecutor(b: ProsecutorBrief, packets: dict[str, dict]) -> list[str]:
 class Verdict(BaseModel):
     item_id: str
     verdict: Literal["accept", "reject", "rerun"]
-    deciding_evidence: str = Field(description="Key path(s) in the evidence packet that decided it")
+    deciding_evidence: list[str] = Field(description="Key path(s) in this item's evidence packet that decided it")
     reason: str
 
 
@@ -184,13 +210,14 @@ class JudgeRuling(BaseModel):
     verdicts: list[Verdict]
 
 
-JUDGE = "Judge\n" + COMMON + """
+JUDGE = "Judge\n" + REVIEW_COMMON + """
 
 Your job: decide each item: accept (use it as a result), reject (never use it), or rerun (a fresh
 seed is likely to give a usable run). Read the automatic check results first, then weigh each of
 the Prosecutor's objections against the evidence: uphold an objection only if the cited evidence
-really shows the problem. An item that failed any automatic check can never be accepted. Cite the
-key path(s) that decided each verdict."""
+really shows the problem. An item that failed or is missing automatic checks can never be accepted,
+and only a simulation run can be rerun (a claim is accepted or rejected). Cite the key path(s) in
+that item's packet that decided each verdict; code rejects paths that do not exist."""
 
 
 def check_judge(r: JudgeRuling, packets: dict[str, dict]) -> list[str]:
@@ -199,36 +226,39 @@ def check_judge(r: JudgeRuling, packets: dict[str, dict]) -> list[str]:
     if sorted(got) != sorted(packets):
         out.append(f"give exactly one verdict for each item: {sorted(packets)}")
     for v in r.verdicts:
-        p = packets.get(v.item_id, {})
-        if v.verdict == "accept" and p.get("checks_verdict") == "reject":
-            out.append(f"{v.item_id} failed automatic checks {p.get('checks_reasons')}; it cannot be accepted")
+        p = packets.get(v.item_id)
+        if p is None:
+            continue
+        if v.verdict == "accept" and p.get("checks_verdict") not in ("pass", "n/a"):
+            out.append(f"{v.item_id} has automatic checks '{p.get('checks_verdict')}' {p.get('checks_reasons')}; it cannot be accepted")
+        if v.verdict == "rerun" and p.get("kind") == "claim":
+            out.append(f"{v.item_id} is a claim; it cannot be rerun")
+        if not v.deciding_evidence:
+            out.append(f"{v.item_id}: cite at least one key path")
+        for f in v.deciding_evidence:
+            if not _has_path(p, f):
+                out.append(f"{v.item_id}: '{f}' is not a key path in its evidence packet")
     return out
 
 
 # ---- Reporter ---------------------------------------------------------------------------
-class RoundSummary(BaseModel):
-    headline: str = Field(description="One sentence; numbers only from the table you were given")
-    ranking: list[str] = Field(description="Accepted candidate ids, best first")
-    caveats: list[str]
-    rejected_count: int
+# Every number is computed in agents/reporting.py. The Reporter writes prose with placeholders
+# ({n_rejected}, {<candidate>.summary}, ...); code rejects any digit it writes itself.
+class RoundProse(BaseModel):
+    headline: str = Field(description="One sentence; every number as a {placeholder} from the facts")
+    caveats: list[str] = Field(description="Short sentences; every number as a {placeholder}")
 
 
-REPORTER = "Reporter\n" + COMMON + """
+REPORTER = "Reporter\n" + REVIEW_COMMON + """
 
-Your job: summarise a round for the project log. Use only accepted results from the table you
-are given, quote numbers exactly as given with their confidence intervals, rank by mean angle,
-and say plainly when the data do not resolve a difference (95% CI including zero). Always state
-how many runs were rejected."""
-
-
-def check_reporter(s: RoundSummary, accepted: list[str], rejected: int) -> list[str]:
-    out = []
-    bad = [c for c in s.ranking if c not in accepted]
-    if bad:
-        out.append(f"ranking includes ids that are not accepted results: {bad}")
-    if s.rejected_count != rejected:
-        out.append(f"rejected_count must be {rejected}")
-    return out
+Your job: summarise a round for the project log from the FACTS you are given. You never write a
+number yourself: wherever a value is needed, write its placeholder exactly as listed, for example
+{n_rejected} or {live_c13_d42.summary}; Python substitutes the value. Code rejects any digit
+outside a placeholder, and any placeholder that is not listed. The ranking and the comparison
+table are produced by code; your headline should name the best candidate with its .summary
+placeholder and its comparison with the fluorinated reference (.vs_f8h). Say plainly when a
+comparison is "not resolved"; never call an unresolved difference better, worse or equivalent.
+Always state how many runs were not accepted with {n_rejected} (this count includes reruns)."""
 
 
 def packet_text(packets: dict[str, dict]) -> str:

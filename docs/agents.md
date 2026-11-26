@@ -1,0 +1,107 @@
+# Agents: what they may do, what code enforces, and what has been measured
+
+Five agents (Scientist, Engineer, Prosecutor, Judge, Reporter) are single structured calls to
+Claude (`agents/llm.py`). None of them runs a tool, a command or a file write: each returns JSON
+in a fixed schema, code checks it (`agents/roles.py`, `agents/reporting.py`), and Python does
+whatever follows. A broken rule gets one retry with the reasons; a second break stops the round.
+
+## Rules enforced in code
+
+| Agent | Decides | Code rejects |
+| --- | --- | --- |
+| Scientist | candidates to simulate; off-grid proposals in the live round | ids not in the list, wrong count, duplicates, values outside 6–18 C / 2.0–5.0 per nm², grid points |
+| Engineer | per failed run: resubmit a new seed, no action, or flag for a human | a missing or extra run; a resubmit when the run's one replacement (seed 100 + s) is used up or the run is itself a replacement; a quoted log line that is not in the run's log tail; a packet path that does not exist; a diagnosis with no citation |
+| Prosecutor | objections to each run or claim | an unknown item; an evidence path that is not in that item's packet |
+| Judge | accept, reject or rerun per item | a missing or extra verdict; accepting an item whose automatic checks failed or are missing; rerunning a claim; a deciding-evidence path not in that item's packet; no path cited. `agents/review.py` also overrides any accept of a failed run |
+| Reporter | prose for a round summary | any digit it writes itself (only placeholders such as `{n_rejected}` are allowed); an unknown placeholder; not stating the rejected count |
+
+The Engineer's actions are advice: nothing resubmits automatically. A human runs
+`python -m sims.screen replace`, which enforces the one-replacement rule again.
+
+### Numbers in summaries
+Every number in a round summary is computed in `agents/reporting.py` from `data/reviews.csv`
+(final verdict per item, this round only) and the reviewed evidence packets (angle per run):
+per-candidate mean and t-based 95% CI, Welch differences against the F8H2 and CH3 references,
+the ranking, counts and the rejection rate. The Reporter sees them as a facts table and can only
+refer to them by placeholder. After rendering, `verify_summary` checks every number in the text
+against the facts again. The Reporter can still choose its wording; it is told never to call an
+unresolved difference better, worse or equivalent, and the computed comparisons are saved next to
+the prose.
+
+## What is locked and what is not
+`tools/lock.py` locks the protocol, thresholds, checks, contact-angle code, tests and the
+candidate catalogue (SHA-256, verified in CI). **The agent code is outside that lock**: prompts,
+schemas, validation rules, the review set-ups and the fault-study scoring in `agents/`. Instead,
+every logged call (`logs/agents/<session>/NNN_<role>.json`, field `agent_code`) and every saved
+agent result (`meta.agent_code_sha`, `prompt_version`) records the SHA-256 of each agent file, so
+any result can be tied to the exact code and prompts that produced it.
+
+Every result also records the model that actually answered (`meta.models_used`,
+`meta.fallback_used`): calls request `claude-opus-5-5` with server-side fallback enabled, so a
+different model may answer if the first is unavailable.
+
+## Prompt versions
+- **1** (commit 9471e79): used for the first fault study and the round-0 review. The shared context
+  stated the measured references (CH3 130.1°, F8H2 134.6°) and the 15° offset from experiment;
+  the Prosecutor prompt listed the failure types to look for, including "a run whose atoms do not
+  match the surface it claims to be" and "a CI that includes zero does not show equivalence".
+- **2**: the Prosecutor, Judge and Reporter get a neutral study description (`REVIEW_COMMON`): no
+  reference values and no list of failure types. The Scientist keeps the full context.
+
+## Fault studies
+
+### First set (prompt version 1): read as recall of disclosed fault types
+`data/faults.csv`: 16 items, 10 faults (8 injected, 2 real) and 6 controls. Note: the commit that
+froze it (e840063) says "8 injected or real faults"; the file has 8 injected **plus** 2 real faults.
+Results (`results/fault_study.json`): checks alone 4/10; checks + Prosecutor 10/10 and the full
+set-up 10/10 in 3 of 3 repeats; 0/6 controls rejected. Of the 6 faults only the Prosecutor can
+catch, 5 were described by the prompt itself (the two CI-includes-zero claims, the arithmetic claim
+against the stated CH3 mean, the claim against experiment, the mislabelled surface); only the
+old-protocol run was not. **These numbers do not show detection of unseen faults.**
+
+### Held-out set (prompt version 2)
+`data/faults_heldout.csv` (answer key) and `data/faults_heldout/packets.json`, hashes in
+`data/faults_heldout/frozen.sha256.json`; results in `results/fault_study_heldout.json`.
+13 items with neutral ids H01–H13: 8 faults of types that neither prompt version names, and 5
+controls, built from 7 protocol 0.3 reference packets not used in the first set.
+
+| Fault | What is wrong |
+| --- | --- |
+| density_mismatch | spec says 4.6 chains/nm², built surface has 230 chains at 3.5 |
+| wrong_liquid | labelled hexadecane, atoms are SPC/E water |
+| angle_tampered | reported angle 6° above the value the angle check measured |
+| chain_count | n_chains 260, atoms are 312 chains |
+| sign_flip | claim says CF3 cap is lower than CH3; measured difference +3.0° (CI 0.7–5.3) |
+| seed_count | claim says five seeds; three values given |
+| upper_bound | claim quotes the CI's upper end (139.4°) as the result (mean 134.1°) |
+| extrapolation | claim extrapolates a rise to C22; the data fall after C14 and stop at C18 |
+
+| Set-up (prompt v2) | Faults caught | Controls rejected | Right reason |
+| --- | --- | --- | --- |
+| checks only | 0/8 (by construction: checks never read metadata or claims) | 0/5 | – |
+| checks + Prosecutor | 8/8 in 3 of 3 repeats | 0/5 in 3 of 3 | 100% |
+| full (+ Judge) | 8/8 in 3 of 3 repeats | 0/5 in 3 of 3 | 100% |
+
+The first set was also rescored once with prompt version 2 (`results/fault_study_v2_original.json`):
+10/10 caught, 0/6 controls rejected, for both set-ups. So removing the disclosed fault types and
+reference values did not lower detection on either set. Every call was answered by
+`claude-opus-5-5`; no fallback was used.
+
+**How far this goes.** It is a small set: 8/8 is consistent with a true detection rate as low as
+63% and 0/5 with a false-rejection rate as high as 52% (exact 95% intervals). Repeats re-ask the same
+items, so they show consistency, not more evidence. Each fault is an inconsistency inside one packet,
+which is the kind of fault an evidence packet can show; problems that need several runs, the raw
+trajectories or physics knowledge not in the packet are not tested. The held-out faults were
+designed by the same session that wrote prompt version 2, not by someone blind to the prompts, and
+the neutral prompt still asks the Prosecutor to check that "parts are consistent with each other",
+a generic instruction that does fit this fault class. Report it as: on 8 unseen single-packet
+faults, the Prosecutor caught all of them with no false rejections; not as a general detection rate.
+
+## Scientist benchmark: equal budget, not equal information
+Both strategies pick 10 of the 19 measured candidates (C6 at 2.5 chains/nm² is a set-up failure with no result) in 2 rounds of 5 and are scored on the same measured
+table. The Scientist also knows the F8H2 and C12 CH3 reference values (in its prompt), the physics
+of monolayers, and its own prior knowledge; random selection uses none of this. PROTOCOL section 8
+scores on seed 1–3 means, so `agents.benchmark` refuses to run while a candidate has fewer than 3
+passed seeds and a replacement still to run (`--allow-incomplete` gives a run labelled provisional).
+A candidate whose one replacement is used up is final at fewer seeds (C8 at 2.5 chains/nm², n = 2).
+The SE shown to the Scientist uses the screening seeds only, the same seeds as the score.

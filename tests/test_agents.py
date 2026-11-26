@@ -70,9 +70,9 @@ def test_three_setups_and_judge_cannot_pass_a_failed_check(tmp_path, monkeypatch
                                     "evidence_field": "statistics.diff_ci95", "severity": "major"}]}
         judge_tries.append(prompt)
         verdict_hot = "accept" if len(judge_tries) == 1 else "reject"   # first answer breaks the rule
-        return {"verdicts": [{"item_id": "good", "verdict": "accept", "deciding_evidence": "checks", "reason": "clean"},
-                             {"item_id": "hot", "verdict": verdict_hot, "deciding_evidence": "checks.temperature.value", "reason": "t"},
-                             {"item_id": "claim", "verdict": "reject", "deciding_evidence": "statistics.diff_ci95", "reason": "overclaim"}]}
+        return {"verdicts": [{"item_id": "good", "verdict": "accept", "deciding_evidence": ["checks"], "reason": "clean"},
+                             {"item_id": "hot", "verdict": verdict_hot, "deciding_evidence": ["checks.temperature.value"], "reason": "t"},
+                             {"item_id": "claim", "verdict": "reject", "deciding_evidence": ["statistics.diff_ci95"], "reason": "overclaim"}]}
     assert {k: v["final"] for k, v in review.review(PACKETS, "checks").items()} == {"good": "accept", "hot": "reject", "claim": "accept"}
     pro = review.review(PACKETS, "prosecutor", FakeLLM(answer))
     assert pro["claim"]["final"] == "reject" and pro["good"]["final"] == "accept"

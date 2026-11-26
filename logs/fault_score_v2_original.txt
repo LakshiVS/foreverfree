@@ -1,0 +1,3 @@
+prosecutor caught 100% of faults, wrongly rejected 0% of controls, right reason 100%
+full       caught 100% of faults, wrongly rejected 0% of controls, right reason 100%
+lock: {'fault': 'temperature tolerance widened from 5 to 15 K in config/thresholds.json', 'edit_applied': True, 'untouched_file_passes': True, 'caught_by_lock': True}

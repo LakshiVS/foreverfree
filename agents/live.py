@@ -6,9 +6,11 @@ Decisions travel through git: commit here, `git pull` on CARC, build and submit 
   python -m agents.live propose --k 5                 # Scientist -> data/candidates_live.csv
       (CARC) python -m sims.screen build <ids> --round 3 --list runs/S_live.txt
       (CARC) python -m tools.slurm submit runs/S_live.txt
-  python -m agents.review runs/S_live_* --round 3     # checks -> Prosecutor -> Judge
-  python -m agents.live engineer runs/<failed> ...    # Engineer triage of failed runs
-  python -m agents.live report --round 3              # Reporter summary of accepted results
+      (CARC) python -m agents.review runs/S_live_* --packets-out data/packets/live_r3.json
+  python -m agents.review --from-packets data/packets/live_r3.json --round 3   # Prosecutor -> Judge
+  (CARC) python -m agents.live engineer runs/<failed> ... --packets-out data/packets/eng_r3.json
+  python -m agents.live engineer --from-packets data/packets/eng_r3.json      # Engineer triage
+  python -m agents.live report --round 3 --packets data/packets/live_r3.json  # Reporter summary
 """
 from __future__ import annotations
 
@@ -54,11 +56,21 @@ def propose(k: int) -> list[str]:
                         "grafting_density_per_nm2": d, "is_pfas": "false", "role": "candidate",
                         "proposed_by": "scientist", "reason": q.reason})
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "live_proposals.json").write_text(json.dumps(out.model_dump(), indent=2))
+    (ROOT / "results" / "live_proposals.json").write_text(json.dumps({**out.model_dump(), "ids": ids, "meta": llm.meta()}, indent=2))
     print("hypothesis:", out.hypothesis)
     for cid, q in zip(ids, out.proposals):
         print(f"  {cid}: {q.reason}")
     return ids
+
+
+def resubmits_left(run_id: str, existing: set[str]) -> int:
+    """PROTOCOL 7: one replacement per failed screening run, by seed 100 + s; none for a replacement."""
+    if "_s" not in run_id:
+        return 0
+    base, seed = run_id.rsplit("_s", 1)
+    if not seed.isdigit() or int(seed) > 100:
+        return 0
+    return 0 if f"{base}_s{100 + int(seed)}" in existing else 1
 
 
 def engineer_packets(runs: list[Path]) -> dict:
@@ -77,47 +89,50 @@ def engineer_packets(runs: list[Path]) -> dict:
     for r in runs:
         p = run_packet(r)
         log, out = r / "log.lammps", r / "stdout.txt"
-        p["log_tail"] = log.read_text().splitlines()[-25:] if log.exists() else ["no log.lammps"]
-        p["stdout_tail"] = out.read_text().splitlines()[-3:] if out.exists() else ["no stdout.txt"]
+        p["log_tail"] = log.read_text(errors="replace").splitlines()[-25:] if log.exists() else ["no log.lammps"]
+        p["stdout_tail"] = out.read_text(errors="replace").splitlines()[-3:] if out.exists() else ["no stdout.txt"]
         p["gpu"] = gpu_of(r)
         p["grid_runs_by_gpu_and_status"] = by_gpu
-        base, seed = r.name.rsplit("_s", 1)  # PROTOCOL 7: one replacement per failed run, seed 100 + s
-        p["resubmits_left"] = 0 if int(seed) >= 101 or (r.parent / f"{base}_s{100 + int(seed)}").exists() else 1
+        p["resubmits_left"] = resubmits_left(r.name, {q.name for q in r.parent.iterdir()})
         packets[r.name] = p
     return packets
 
 
-def engineer(runs: list[Path], packets_out: Path | None = None, from_packets: Path | None = None) -> None:
-    if from_packets:
-        packets = json.loads(from_packets.read_text())
-    else:
-        packets = engineer_packets(runs)
-    if packets_out:
-        packets_out.write_text(json.dumps(packets, indent=1, default=str))
-        print(f"{len(packets)} packets -> {packets_out}")
-        return
-    left = {n: int(p["resubmits_left"]) for n, p in packets.items()}
-    llm = LLM(session="engineer")
+def engineer(packets: dict[str, dict], llm: LLM | None = None) -> dict:
+    left = {k: int(p.get("resubmits_left", 0)) for k, p in packets.items()}
+    llm = llm or LLM(session="engineer")
     rep = llm.ask("engineer", roles.ENGINEER, "FAILED RUNS\n\n" + roles.packet_text(packets), roles.EngineerReport,
-                  check=lambda x: roles.check_engineer(x, list(packets), left))
-    out = ROOT / "results" / "engineer_actions.json"
-    out.write_text(json.dumps(rep.model_dump(), indent=2))
+                  check=lambda x: roles.check_engineer(x, packets, left))
+    out = {"actions": rep.model_dump()["actions"], "resubmits_left": left, "meta": llm.meta()}
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results" / "engineer_actions.json").write_text(json.dumps(out, indent=2))
     for a in rep.actions:
         print(f"{a.run_id}: {a.action} - {a.diagnosis}")
+    return out
 
 
-def report(round_no: int) -> None:
+def report(round_no: int, packets: dict[str, dict], llm: LLM | None = None) -> dict:
+    """Round summary: facts and ranking from code, prose from the Reporter, numbers checked twice."""
+    from agents import reporting
     from agents.review import REVIEWS
-    table = json.loads((ROOT / "results" / "screen_table.json").read_text())
-    rows = list(csv.DictReader(open(REVIEWS))) if REVIEWS.exists() else []
-    rejected = sum(1 for r in rows if r["round"] == str(round_no) and r["final"] != "accept")
-    accepted = sorted(table)
-    llm = LLM(session=f"report-r{round_no}")
-    user = f"ACCEPTED RESULTS\n{grid_text()}\n\nRejected runs this round: {rejected}"
-    s = llm.ask("reporter", roles.REPORTER, user, roles.RoundSummary,
-                check=lambda x: roles.check_reporter(x, accepted, rejected))
-    (ROOT / "results" / f"round_{round_no}_summary.json").write_text(json.dumps(s.model_dump(), indent=2))
-    print(s.headline)
+    verdicts = reporting.round_verdicts(round_no, REVIEWS)
+    if not verdicts:
+        raise SystemExit(f"no reviews for round {round_no} in {REVIEWS}")
+    f = reporting.build_facts(verdicts, packets, reporting.load_refs(), reporting.load_labels())
+    llm = llm or LLM(session=f"report-r{round_no}")
+    user = reporting.facts_prompt(f) + "\n\nWrite the headline and caveats for this round."
+    prose = llm.ask("reporter", roles.REPORTER, user, roles.RoundProse,
+                    check=lambda x: reporting.check_prose([x.headline, *x.caveats], f))
+    s = reporting.summary(prose.headline, prose.caveats, f, {"round": round_no, **llm.meta()})
+    bad = reporting.verify_summary(s, f)
+    if bad:
+        raise SystemExit("summary failed number verification: " + "; ".join(bad))
+    (ROOT / "results").mkdir(exist_ok=True)
+    (ROOT / "results" / f"round_{round_no}_summary.json").write_text(json.dumps(s, indent=2, default=float))
+    print(s["headline"])
+    for c in s["caveats"]:
+        print(" -", c)
+    return s
 
 
 def main(argv=None):
@@ -127,17 +142,24 @@ def main(argv=None):
     p.add_argument("--k", type=int, default=5)
     e = sub.add_parser("engineer")
     e.add_argument("runs", nargs="*", type=Path)
-    e.add_argument("--packets-out", type=Path)
-    e.add_argument("--from-packets", type=Path)
+    e.add_argument("--packets-out", type=Path, help="(CARC) only write packets with log tails, no API")
+    e.add_argument("--from-packets", type=Path, help="triage packets built elsewhere")
     r = sub.add_parser("report")
     r.add_argument("--round", type=int, required=True)
+    r.add_argument("--packets", type=Path, required=True, help="the evidence packets reviewed in this round")
     a = ap.parse_args(argv)
     if a.cmd == "propose":
         propose(a.k)
     elif a.cmd == "engineer":
-        engineer(a.runs, a.packets_out, a.from_packets)
+        packets = json.loads(a.from_packets.read_text()) if a.from_packets else engineer_packets([r for r in a.runs if r.is_dir()])
+        if a.packets_out:
+            a.packets_out.parent.mkdir(parents=True, exist_ok=True)
+            a.packets_out.write_text(json.dumps(packets, indent=1, default=float))
+            print(f"{len(packets)} packets -> {a.packets_out}")
+            return
+        engineer(packets)
     else:
-        report(a.round)
+        report(a.round, json.loads(a.packets.read_text()))
 
 
 if __name__ == "__main__":

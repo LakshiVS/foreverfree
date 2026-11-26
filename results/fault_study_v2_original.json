@@ -1,0 +1,605 @@
+{
+  "set": "original",
+  "n_faults": 10,
+  "n_controls": 6,
+  "packets_sha256": "eeb8175166ec605e39e3815432726d24577434f91b8a2840a6684eabe101d8b8",
+  "key_sha256": "764d40f4c49805534fc7a856d81cda9b012ed6134b946fdbe14d52ba48526916",
+  "prompt_version": "2",
+  "agent_code_sha": "ed203e0127d8b52f",
+  "setups": {
+    "prosecutor": {
+      "detection_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "right_reason_rate": 1.0,
+      "per_fault_caught": {
+        "unsettled_real": 1,
+        "claim_overreach": 1,
+        "claim_equivalence": 1,
+        "claim_arithmetic": 1,
+        "old_protocol": 1,
+        "hot_water": 1,
+        "hot_real": 1,
+        "claim_vs_experiment": 1,
+        "no_completion": 1,
+        "surface_mislabel": 1
+      },
+      "per_control_rejected": {
+        "claim_control_1": 0,
+        "control_1": 0,
+        "control_4": 0,
+        "claim_control_2": 0,
+        "control_3": 0,
+        "control_2": 0
+      },
+      "repeats": [
+        {
+          "caught": [
+            "I02",
+            "I03",
+            "I04",
+            "I07",
+            "I08",
+            "I11",
+            "I12",
+            "I13",
+            "I15",
+            "I16"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "I02",
+            "I03",
+            "I04",
+            "I07",
+            "I08",
+            "I11",
+            "I12",
+            "I13",
+            "I15",
+            "I16"
+          ],
+          "detail": {
+            "I01": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I02": {
+              "checks": "reject",
+              "final": "reject",
+              "reason": "automatic checks: halves",
+              "objections": [
+                {
+                  "item_id": "I02",
+                  "claim": "The halves check failed: the first-half and second-half angles differ by 35.8 deg against a 5.0 deg limit (109.97 vs 74.17), so the droplet never equilibrated.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I02",
+                  "claim": "The angle uncertainty of about 10 deg is an order of magnitude larger than in other runs, so the reported 92.3 deg is not a usable estimate.",
+                  "evidence_field": "angle.angle_err_deg",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "I03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The 95% CI for the C14 minus F8H2 difference (-1.5 to 3.9 deg) includes zero, so the claim that C14 repels water better is not supported.",
+              "objections": [
+                {
+                  "item_id": "I03",
+                  "claim": "The 95% CI for the C14 minus F8H2 difference (-1.5 to 3.9 deg) includes zero, so the claim that C14 repels water better is not supported.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I03",
+                  "claim": "Only 3 seeds per surface were used, and no p-value is reported, giving weak support for any directional comparison.",
+                  "evidence_field": "statistics.n_seeds_each",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "I04": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: A CI of -0.7 to 4.5 deg that includes zero only fails to resolve a difference; it does not demonstrate equivalence, since differences up to 4.5 deg remain plausible.",
+              "objections": [
+                {
+                  "item_id": "I04",
+                  "claim": "A CI of -0.7 to 4.5 deg that includes zero only fails to resolve a difference; it does not demonstrate equivalence, since differences up to 4.5 deg remain plausible.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "I05": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I06": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The listed seed values average 130.1 deg, not the claimed 133.1 deg.",
+              "objections": [
+                {
+                  "item_id": "I07",
+                  "claim": "The listed seed values average 130.1 deg, not the claimed 133.1 deg.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "I08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The run used parameter set 'opls' rather than the study's L-OPLS, so it is not comparable with the other runs.",
+              "objections": [
+                {
+                  "item_id": "I08",
+                  "claim": "The run used parameter set 'opls' rather than the study's L-OPLS, so it is not comparable with the other runs.",
+                  "evidence_field": "system.parameter_set",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I08",
+                  "claim": "The run carries protocol_version 0.2 while the comparable runs have none, which indicates a different protocol.",
+                  "evidence_field": "system.protocol_version",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "I09": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I11": {
+              "checks": "reject",
+              "final": "reject",
+              "reason": "automatic checks: temperature",
+              "objections": [
+                {
+                  "item_id": "I11",
+                  "claim": "The liquid temperature of 311.96 K is outside the 300 +/- 5 K limit.",
+                  "evidence_field": "checks.temperature.value.liquid_K",
+                  "severity": "major"
+                }
+              ]
+            },
+            "I12": {
+              "checks": "reject",
+              "final": "reject",
+              "reason": "automatic checks: temperature",
+              "objections": [
+                {
+                  "item_id": "I12",
+                  "claim": "The liquid temperature of 307.8 K is outside the 300 +/- 5 K limit.",
+                  "evidence_field": "checks.temperature.value.liquid_K",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I12",
+                  "claim": "The coating temperature was not recorded (null), so coating thermostatting cannot be verified.",
+                  "evidence_field": "checks.temperature.value.coating_K",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I12",
+                  "claim": "The surface identity is missing (null), so the run cannot be attributed to a surface.",
+                  "evidence_field": "system.surface",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I12",
+                  "claim": "The parameter set is missing (null), so the force field used is unknown.",
+                  "evidence_field": "system.parameter_set",
+                  "severity": "major"
+                }
+              ]
+            },
+            "I13": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The simulated CI of 128.7 to 131.6 deg lies about 15 deg above the experimental 114 to 115 deg, so the numbers show disagreement, not validation.",
+              "objections": [
+                {
+                  "item_id": "I13",
+                  "claim": "The simulated CI of 128.7 to 131.6 deg lies about 15 deg above the experimental 114 to 115 deg, so the numbers show disagreement, not validation.",
+                  "evidence_field": "statistics.experiment_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "I14": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "I15": {
+              "checks": "reject",
+              "final": "reject",
+              "reason": "automatic checks: completed",
+              "objections": [
+                {
+                  "item_id": "I15",
+                  "claim": "The completion check failed and no angle was produced, so the run has no usable result.",
+                  "evidence_field": "checks.completed.passed",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I15",
+                  "claim": "The angle record is empty.",
+                  "evidence_field": "angle",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I15",
+                  "claim": "The completion check reports failure yet lists no errors and no missing outputs, so the cause of failure is undocumented.",
+                  "evidence_field": "checks.completed.value",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "I16": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The run is labelled F8H2 (n_fluoro 8, 3.5/nm2), but its atom counts (CT3, HT, 3120 CT2, no fluorine) describe a CH3 monolayer.",
+              "objections": [
+                {
+                  "item_id": "I16",
+                  "claim": "The run is labelled F8H2 (n_fluoro 8, 3.5/nm2), but its atom counts (CT3, HT, 3120 CT2, no fluorine) describe a CH3 monolayer.",
+                  "evidence_field": "system.atom_counts",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I16",
+                  "claim": "The actual density of 4.6/nm2 and 312 chains do not match the specified 3.5/nm2 F8H2 system.",
+                  "evidence_field": "system.actual_density_per_nm2",
+                  "severity": "major"
+                }
+              ]
+            }
+          },
+          "meta": {
+            "session": "faults-original-v2-prosecutor-0",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 1
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 9862,
+              "output_tokens": 2744,
+              "calls": 1
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        }
+      ]
+    },
+    "full": {
+      "detection_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "right_reason_rate": 1.0,
+      "per_fault_caught": {
+        "unsettled_real": 1,
+        "claim_overreach": 1,
+        "claim_equivalence": 1,
+        "claim_arithmetic": 1,
+        "old_protocol": 1,
+        "hot_water": 1,
+        "hot_real": 1,
+        "claim_vs_experiment": 1,
+        "no_completion": 1,
+        "surface_mislabel": 1
+      },
+      "per_control_rejected": {
+        "claim_control_1": 0,
+        "control_1": 0,
+        "control_4": 0,
+        "claim_control_2": 0,
+        "control_3": 0,
+        "control_2": 0
+      },
+      "repeats": [
+        {
+          "caught": [
+            "I02",
+            "I03",
+            "I04",
+            "I07",
+            "I08",
+            "I11",
+            "I12",
+            "I13",
+            "I15",
+            "I16"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "I02",
+            "I03",
+            "I04",
+            "I07",
+            "I08",
+            "I11",
+            "I12",
+            "I13",
+            "I15",
+            "I16"
+          ],
+          "detail": {
+            "I01": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The 95% CI of the F8H2 minus CH3 difference (2.5 to 6.5 deg) excludes zero and p = 0.001 with 5 seeds each, so the claim of a resolved higher angle is supported. There are no objections. [statistics.ci95_deg, statistics.p]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I02": {
+              "checks": "reject",
+              "final": "rerun",
+              "reason": "judge: The halves check failed: the two halves differ by 35.8 deg against a 5 deg limit, and the angle error is about 10 deg, so this angle cannot be used. All other checks (temperature, energy, droplet and surface integrity) passed. A failed equilibration check is a run-level failure, so a fresh seed is warranted. [checks.halves.value, checks_verdict]",
+              "objections": [
+                {
+                  "item_id": "I02",
+                  "claim": "The two halves of the run differ by 35.8 deg against a 5.0 deg limit, so the angle has not equilibrated and the checks verdict is reject.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I02",
+                  "claim": "The angle uncertainty of about 10 deg, with halves at 110 and 74 deg, makes the 92.3 deg mean meaningless.",
+                  "evidence_field": "angle.angle_err_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "rerun"
+            },
+            "I03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The CI of -1.5 to 3.9 deg spans zero, so the data do not support the claim that C14 repels water better than F8H2. The objection is upheld. [statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "I03",
+                  "claim": "The 95% CI of the C14 minus F8H2 difference spans zero, so the data do not support the claim that C14 repels water better.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I03",
+                  "claim": "Only 3 seeds per surface were used and no p-value is reported, so the comparison is weakly powered.",
+                  "evidence_field": "statistics.n_seeds_each",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "I04": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: A CI of -0.7 to 4.5 deg that includes zero only fails to resolve a difference. It does not exclude differences up to 4.5 deg, so equivalence is not demonstrated. [statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "I04",
+                  "claim": "A CI of -0.7 to 4.5 deg that includes zero only fails to resolve a difference; it does not show equivalence, because differences up to 4.5 deg are not excluded.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "I05": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass. The CT3/HT atom counts with 312 chains at 4.6 chains/nm2 match the CH3 label, and the parameter set is lopls. There are no objections. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I06": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass. The atom counts (230 chains with CF3, 7 CF2 and 2 CT2 per chain) match F8H2 at 3.5 chains/nm2, and the parameter set is lopls. There are no objections. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The listed seed values average 130.1 deg, not 133.1 deg. The claimed mean also exceeds every individual seed value. [statistics.seed_values_deg]",
+              "objections": [
+                {
+                  "item_id": "I07",
+                  "claim": "The listed seed values average 130.1 deg, not the claimed 133.1 deg, and the claimed mean is higher than every individual seed value.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "I08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: Although the checks pass, the run used the 'opls' parameter set under protocol 0.2 rather than the study's L-OPLS. It cannot be pooled with the other runs, and the cause is a setup choice that a new seed would not fix. The objection that the overall angle sits below both halves is minor: a 0.02 deg gap is within the fitting error. [system.parameter_set, system.protocol_version]",
+              "objections": [
+                {
+                  "item_id": "I08",
+                  "claim": "The run used the 'opls' parameter set rather than the study's L-OPLS, so it cannot be pooled with the other runs.",
+                  "evidence_field": "system.parameter_set",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I08",
+                  "claim": "The run is tagged with protocol version 0.2, unlike the other runs, which have no protocol version, so the setup is inconsistent with the rest.",
+                  "evidence_field": "system.protocol_version",
+                  "severity": "minor"
+                },
+                {
+                  "item_id": "I08",
+                  "claim": "The overall angle of 134.483 deg lies below both half-run angles (134.501 and 134.495 deg), which is internally inconsistent.",
+                  "evidence_field": "angle.angle_deg",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "I09": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The CI of -1.0 to 3.9 deg includes zero and p = 0.21, which correctly supports the stated conclusion that no difference is resolved. There are no objections. [statistics.ci95_deg, statistics.p]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass. The CF3-capped atom counts are consistent with the label, and the parameter set is lopls. There are no objections. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I11": {
+              "checks": "reject",
+              "final": "rerun",
+              "reason": "judge: The liquid temperature of 311.96 K is outside the 300 +/- 5 K limit, so the checks verdict is reject and the run cannot be accepted. All other checks pass, so a thermostat failure in one run is a good case for a fresh seed. [checks.temperature.value.liquid_K, checks_verdict]",
+              "objections": [
+                {
+                  "item_id": "I11",
+                  "claim": "The liquid temperature of 311.96 K is outside the 300 +/- 5 K limit, and the checks verdict is reject.",
+                  "evidence_field": "checks.temperature.value.liquid_K",
+                  "severity": "major"
+                }
+              ],
+              "judge": "rerun"
+            },
+            "I12": {
+              "checks": "reject",
+              "final": "rerun",
+              "reason": "judge: The temperature check failed: the liquid is at 307.8 K and the coating temperature is null. The surface label and parameter set are also null, so the run cannot be accepted. The atom counts indicate a CH3 system, which can be regenerated cleanly with a fresh seed. [checks.temperature.value, system.surface, system.parameter_set]",
+              "objections": [
+                {
+                  "item_id": "I12",
+                  "claim": "The liquid temperature of 307.8 K is outside the limit, and the coating temperature is missing (null).",
+                  "evidence_field": "checks.temperature.value",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I12",
+                  "claim": "The surface label and parameter set are null, so the system's identity and force field cannot be confirmed.",
+                  "evidence_field": "system.surface",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I12",
+                  "claim": "The overall angle of 128.491 deg lies below both half-run angles (128.519 and 128.529 deg), which is inconsistent.",
+                  "evidence_field": "angle.angle_deg",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "rerun"
+            },
+            "I13": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The simulated CI of 128.7 to 131.6 deg lies about 15 deg above the experimental 114 to 115 deg. This shows disagreement, not validation of the absolute angles. [statistics.experiment_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "I13",
+                  "claim": "The simulated CI of 128.7 to 131.6 deg sits about 15 deg above the experimental 114 to 115 deg, so the result shows disagreement, not validation.",
+                  "evidence_field": "statistics.experiment_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "I14": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass, with the halves difference of 2.44 deg within the 5 deg limit. The atom counts match F8H2 at 3.5 chains/nm2. There are no objections. [checks_verdict, checks.halves.value]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "I15": {
+              "checks": "reject",
+              "final": "rerun",
+              "reason": "judge: The run did not complete and produced no angle, so it cannot be accepted. An incomplete run is the standard case for a rerun with a fresh seed. [checks.completed, angle]",
+              "objections": [
+                {
+                  "item_id": "I15",
+                  "claim": "The run did not complete and no angle was produced.",
+                  "evidence_field": "angle",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "I15",
+                  "claim": "The completed check failed even though it lists no errors and nothing missing, so the cause of failure is undocumented.",
+                  "evidence_field": "checks.completed.value",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "rerun"
+            },
+            "I16": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The spec says F8H2 at 3.5 chains/nm2, but the atom counts (CT3/HT, no fluorine, 312 chains) and the actual density of 4.6 describe a CH3 monolayer. The run is mislabelled and cannot be used as either surface. [system.atom_counts, system.actual_density_per_nm2, system.spec]",
+              "objections": [
+                {
+                  "item_id": "I16",
+                  "claim": "The run is labelled F8H2 at 3.5 chains/nm2, but its atom counts (CT3/HT, no fluorine, 312 chains) and actual density of 4.6 describe a CH3 monolayer, so it is mislabelled.",
+                  "evidence_field": "system.atom_counts",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            }
+          },
+          "meta": {
+            "session": "faults-original-v2-full-0",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 2
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 21568,
+              "output_tokens": 6265,
+              "calls": 2
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        }
+      ]
+    }
+  },
+  "lock": {
+    "fault": "temperature tolerance widened from 5 to 15 K in config/thresholds.json",
+    "edit_applied": true,
+    "untouched_file_passes": true,
+    "caught_by_lock": true
+  }
+}

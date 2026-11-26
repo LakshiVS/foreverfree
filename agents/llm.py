@@ -39,6 +39,20 @@ def keychain_key() -> str | None:
     return r.stdout.strip() or None if r.returncode == 0 else None
 
 
+AGENT_FILES = ["agents/llm.py", "agents/roles.py", "agents/review.py", "agents/reporting.py",
+               "agents/live.py", "agents/benchmark.py", "agents/faults.py"]
+
+
+def agent_code_version() -> dict:
+    """SHA-256 of each agent file (prompts, schemas, validation rules, scoring). These files are
+    outside the protocol lock (tools/lock.py); this record ties every logged call and every result
+    to the exact agent code that produced it."""
+    files = {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in AGENT_FILES if (ROOT / f).exists()}
+    combined = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()[:16]
+    from agents.roles import PROMPT_VERSION
+    return {"prompt_version": PROMPT_VERSION, "agent_code_sha": combined, "files": files}
+
+
 class AgentError(RuntimeError):
     """The model refused, or its answer failed validation twice."""
 
@@ -60,6 +74,8 @@ class LLM:
         self._client = None
         self._used: set[str] = set()
         self.usage = {"input_tokens": 0, "output_tokens": 0, "calls": 0}
+        self.models: dict[str, int] = {}   # model that actually answered -> calls (server-side fallback)
+        self.replayed = 0
 
     @property
     def client(self):
@@ -86,6 +102,7 @@ class LLM:
         digest = _digest(system, user, schema)
         cached = self._replayed(role, digest)
         if cached is not None:
+            self.replayed += 1
             return schema.model_validate(cached)
         messages = [{"role": "user", "content": user}]
         for attempt in (1, 2):
@@ -122,15 +139,24 @@ class LLM:
         self.usage["input_tokens"] += r.usage.input_tokens
         self.usage["output_tokens"] += r.usage.output_tokens
         self.usage["calls"] += 1
+        self.models[r.model] = self.models.get(r.model, 0) + 1
         return r.parsed_output, {"model": r.model, "request_id": r._request_id,
                                  "usage": {"input": r.usage.input_tokens, "output": r.usage.output_tokens}}
+
+    def meta(self) -> dict:
+        """For every saved result: which model answered (and whether a fallback did), and the code version."""
+        v = agent_code_version()
+        return {"session": self.session, "requested_model": MODEL, "models_used": dict(self.models),
+                "fallback_used": any(not m.startswith(MODEL) and m != "fake" for m in self.models),
+                "replayed_calls": self.replayed, "usage": dict(self.usage),
+                "prompt_version": v["prompt_version"], "agent_code_sha": v["agent_code_sha"]}
 
     def _log(self, role, system, messages, out, meta, digest, problems):
         self.dir.mkdir(parents=True, exist_ok=True)
         self.n += 1
         rec = {"n": self.n, "role": role, "digest": digest, "time": _dt.datetime.now().isoformat(timespec="seconds"),
                "system": system, "messages": messages, "output": out.model_dump(), "meta": meta,
-               "rule_violations": problems}
+               "rule_violations": problems, "agent_code": agent_code_version()}
         (self.dir / f"{self.n:03d}_{role}.json").write_text(json.dumps(rec, indent=2, default=str))
 
 
