@@ -25,6 +25,6 @@ error. The P100 explanation is rejected. As decided above, C6 at 2.5/nm² is rep
 failure with no angle, and the grid has 19 of 20 candidates. The C16 replacement (s101) passed.
 Two other runs also crashed silently in this batch, and neither is replaced: the C8 at 2.5/nm²
 replacement (s101, 30 min; C8 at 2.5 keeps n = 2) and the oil reference run O_f8h_s3 (after 5 h;
-the oil comparison uses F8H2 n = 2). All six silent crashes are on sparse (2.5/nm²) alkyl coatings
+the oil comparison uses F8H2 n = 2). All nine silent crashes so far are on sparse (2.5/nm²) alkyl coatings
 or the F8H2 oil run, which points to the systems rather than to GPU hardware. The cause is not
 diagnosed, so this is reported as a limitation. Log tails: `logs/crash_tails_replacements.txt`.
