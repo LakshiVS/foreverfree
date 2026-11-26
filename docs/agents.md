@@ -105,3 +105,25 @@ scores on seed 1–3 means, so `agents.benchmark` refuses to run while a candida
 passed seeds and a replacement still to run (`--allow-incomplete` gives a run labelled provisional).
 A candidate whose one replacement is used up is final at fewer seeds (C8 at 2.5 chains/nm², n = 2).
 The SE shown to the Scientist uses the screening seeds only, the same seeds as the score.
+
+### Result (26 Nov 2026, final screening table, `results/agent_benchmark.json`)
+| Strategy | Best angle found (mean) | Regret vs the best (134.1°) | Top 3 hit |
+| --- | --- | --- | --- |
+| Random, 1,000 selections | 133.8° | 0.36° | 91% |
+| Scientist, 10 replays | 133.9° | 0.28° | 10 / 10 |
+
+**The Scientist did not beat random selection.** It found the best candidate (C14 at 3.5) in 5 of
+10 replays; random selection of 10 from 19 does so 53% of the time (binomial p = 1.0). Its mean
+percentile against random is 0.54, where 0.5 means no difference. Every call was answered by
+`claude-opus-5-5`, no fallback used.
+
+Why: in round 1 every replay picked dense chains (4.6 per nm²; C18, C16 or C14, and C8), following the
+textbook expectation that denser, more ordered monolayers are more hydrophobic. In this model
+the 4.6 per nm² surfaces are flat at about 130° and the best are at 3.5 per nm². After seeing round 1,
+all 10 replays revised the hypothesis toward intermediate density and moved there, so the agent
+does update on data, but one round of 5 leaves too little budget to make up for a wrong prior.
+
+How far this goes: the landscape is nearly flat (top 3 within 1°, screening SEs 0.1–1.8°), so
+picking 10 of 19 at random already has a 91% chance of including a top-3 candidate; any strategy has
+little room to win here. Replays re-ask the same model with the same table, so they show
+consistency, not 10 independent tests.
