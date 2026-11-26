@@ -59,3 +59,27 @@ def test_slurm_never_resubmits_started_runs(tmp_path, monkeypatch):
     (d / "log.lammps").write_text("")
     with pytest.raises(SystemExit):
         slurm.submit(Path("list.txt"), dry_run=True)
+
+
+def test_oil_followup_specs_are_corrected_hexadecane():
+    from sims.oil_followup import SEED_OFFSET, spec
+    for cid, n_f in (("ch3", 0), ("f8h", 8), ("alk_c14_d35", 0)):
+        s = spec(cid, 2)
+        assert s.name == f"O_{cid}_s2" and s.liquid == "hexadecane" and s.target_lx == 160.0
+        assert s.n_fluoro == n_f
+    assert SEED_OFFSET == 20_000
+
+
+def test_replacement_is_seed_100_plus_s_and_never_twice(monkeypatch, tmp_path):
+    from sims import screen
+    import tools.registry as reg
+    rows = {"S_alk_c14_d25_s3": {"status": "rejected"}, "S_alk_c14_d25_s103": {"status": "rejected"},
+            "S_alk_c12_d35_s1": {"status": "passed"}}
+    monkeypatch.setattr(reg, "load", lambda *a, **k: rows)
+    built = []
+    monkeypatch.setattr(screen, "build_runs", lambda c, s, r, f: built.append((c[0], s[0])) or [f"runs/S_{c[0]}_s{s[0]}"])
+    screen.replace_runs(["runs/S_alk_c14_d25_s3"], tmp_path / "l.txt")
+    assert built == [("alk_c14_d25", 103)]
+    for bad in ("S_alk_c14_d25_s103", "S_alk_c12_d35_s1", "B_ch3_s1"):
+        with pytest.raises(SystemExit):
+            screen.replace_runs([bad], tmp_path / "l.txt")

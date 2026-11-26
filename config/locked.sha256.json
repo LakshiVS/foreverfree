@@ -1,5 +1,5 @@
 {
-  "PROTOCOL.md": "c75c4d29586bf2e156595d54fbc6a2b52a4e9efbe254984ba530a52bb9196229",
+  "PROTOCOL.md": "569a2183cb52570029c3b9aa0e23c72c19f4d5d553334653c9b96ba25f6e6ef3",
   "config/thresholds.json": "a50a9b012eb30bb787c19402c77a0d4f2e787eef5f61d1fcd76095fa6d0573e4",
   "tools/checks.py": "91d63c7737480841263c275c6462be396d44a2ec469624507c39aae98b6bd81b",
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
@@ -14,7 +14,7 @@
   "tests/test_known_answers.py": "47a60f7b6e17e8acb9e44eab4bb8432a434cc7d7fee70a23ad2260ebf74154a7",
   "tests/test_lock.py": "fd3127682b5d07c64f2e084256b51970d381ddee70f77172392f16c23a4fb269",
   "tests/test_registry.py": "9b9d052a69e9f1cd790717d7561b88307579116f10b65eafb495ec035d13cc10",
-  "tests/test_screen.py": "2902942708a0117f932fad1705c7d2300f9b75dcba3da2473b70a4b615453825",
+  "tests/test_screen.py": "675f5ae3bc649d60364effced3c66656ee97b598d77ed5bd822d60a8385332f6",
   "tests/known_answers/B_cf3_s1.json": "e13db8cdf4fd13c469a738bf93b9814450433117992db11d2286bcdb182c7159",
   "tests/known_answers/B_cf3_s1.npz": "989a256584fe8be3009db5c455366112c67e73b061fe0abcde62f34d38016551",
   "tests/known_answers/B_ch3_s1.json": "e58d3847431673f296da778cc6e39bb32e518c79dfb72493074601b6dd56da6a",

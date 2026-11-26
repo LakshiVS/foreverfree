@@ -79,6 +79,32 @@ def build_runs(cids: list[str], seeds: list[int], round_no: int, list_file: Path
     return names
 
 
+def replace_runs(run_ids: list[str], list_file: Path) -> list[str]:
+    """PROTOCOL 7: a run that failed a check stays rejected and may be replaced ONCE, by seed 100 + s."""
+    from tools.registry import load
+    reg = load()
+    jobs = []
+    for rid in run_ids:
+        rid = Path(rid).name
+        if not rid.startswith("S_"):
+            raise SystemExit(f"{rid}: only screening runs are replaced")
+        cid, seed = rid[2:].rsplit("_s", 1)
+        seed = int(seed)
+        if seed > 100:
+            raise SystemExit(f"{rid}: already a replacement; no second replacement")
+        if rid not in reg or reg[rid]["status"] == "passed":
+            raise SystemExit(f"{rid}: not a rejected or failed run")
+        log = ROOT / "runs" / rid / "log.lammps"
+        if reg[rid]["status"] != "rejected" and log.exists() and "FOREVERFREE_RUN_COMPLETE" in log.read_text():
+            raise SystemExit(f"{rid}: completed but not collected; collect it first")
+        jobs.append((cid, 100 + seed))
+    names = []
+    for cid, seed in jobs:
+        names += build_runs([cid], [seed], 0, list_file)
+    list_file.write_text("\n".join(names) + "\n")
+    return names
+
+
 def table() -> dict:
     """Per-candidate water angle from passed runs; screen_mean leaves out finalist seeds 4 and 5."""
     from scipy import stats
@@ -120,11 +146,18 @@ def main(argv=None):
         p.add_argument("--seeds", nargs="+", type=int, default=[1, 2, 3])
         p.add_argument("--round", type=int, default=0)
         p.add_argument("--list", type=Path, required=True)
+    r = sub.add_parser("replace", help="one replacement seed (100 + s) per rejected or failed run")
+    r.add_argument("runs", nargs="+")
+    r.add_argument("--list", type=Path, required=True)
     sub.add_parser("table")
     a = ap.parse_args(argv)
     if a.cmd == "table":
         for cid, v in table().items():
             print(f"{cid:12s} n={v['n']} {v['mean']:6.1f} [{v['ci95'][0]:.1f}, {v['ci95'][1]:.1f}]")
+        return
+    if a.cmd == "replace":
+        names = replace_runs(a.runs, ROOT / a.list if not a.list.is_absolute() else a.list)
+        print(f"{len(names)} replacement runs; python -m tools.slurm submit {a.list}")
         return
     if a.cmd == "grid":
         built = {p.name.rsplit("_s", 1)[0][2:] for p in (ROOT / "runs").glob("S_*_s*")}
