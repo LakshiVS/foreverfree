@@ -281,3 +281,45 @@ The biggest risk is simulation speed; the fallback ladder below keeps a credible
 - [ ] Which LLM API to use, and whether there is a course or personal budget for it
 - [ ] Exact force-field source for PDMS and the C6 fluorotelomer
 - [ ] Whether any USC group could sanity-check the coating results
+
+## 11. Status log
+
+Where the project stands, newest entry first. Each entry: what is done, what is running, what is left.
+Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
+rule changes are in the PROTOCOL changelog.
+
+### Thu Nov 26, 2026
+
+**Done**
+- Screening grid finished: 20 PFAS-free alkyl monolayers (C6–C18 × 2.5/3.5/4.6 chains/nm²), 3 seeds each,
+  plus one replacement seed per failed run (PROTOCOL 0.4.1). All 8 completed replacements passed checks.
+- C6 at 2.5/nm² is a set-up failure (all 3 seeds and all 3 V100 replacements crashed silently): the grid
+  has **19 of 20** candidates. C8 at 2.5/nm² keeps 2 seeds (its replacement also crashed).
+- Finalists (`results/finalists.json`, by 3-seed mean water angle): **C14/3.5 134.1°, C12/3.5 133.6°,
+  C14/2.5 133.2°**. F8H2 (fluorinated reference) 134.6°, CH3 reference 130.1°.
+- Crashed runs are now recorded in `data/runs.csv` as rejected with Slurm's reason (8 screening runs).
+- Oil check recovered under the pre-registered correction (F8H2 78.0° vs CH3 50.9°; experiment 80° vs 48–50°).
+- Screening trends (`results/trends.json`, exploratory seed-level fit, 95% CI): denser coatings give *lower*
+  water angles (−1.29° per chain/nm², [−1.85, −0.74]); chain length matters little (−0.17° per carbon,
+  [−0.29, −0.04]). Figures: `results/figures/ranking.png`, `results/figures/grid_heatmap.png`.
+
+**Running on CARC**
+- Finalist water seeds 4–5: job 14906513 (6 runs, ~3 h each).
+- Finalist corrected-oil runs: job 14906514 (9 runs, ~11 h each).
+- Oil reference O_ch3_s3 (job 14873287_2). O_f8h_s3 crashed (not replaced; F8H2 oil n = 2).
+- Scaling study: moved off L40S (stuck a day on low fair-share, 0.012) to A40: single-node cases on the
+  `debug` partition, the two 4-GPU cases as 2 nodes × 2 GPUs on `gpu` with a 30-min limit.
+
+**Left**
+1. Confirmatory comparison (`sims.analysis confirm`: each finalist vs F8H2 and vs CH3, Welch + Holm), trends, figures.
+2. Oil table (`sims.oil_followup table`) and registry entries for the oil runs (incl. crashed O_f8h_s3).
+3. Prosecutor + Judge review of the screening and finalist runs.
+4. Scaling analysis (`sims.scaling analyse`) and the parallel-analysis timing.
+5. Agent vs random replay (`agents.benchmark --agent-replays 10`) and the live agent round (coordinate with the
+   parallel session that is editing `agents/`).
+6. README (oil result is out of date), report, viewer update with finalist frames, hero video check, slides.
+7. Reproducibility check from a fresh clone.
+8. Human: email Prof. Nakano (compute about 600 GPU-h so far) and give him repo access.
+
+**Limitations to report:** 9 silent crashes (exit 1, normal thermo, no LAMMPS error), all on sparse 2.5/nm²
+alkyl coatings plus one F8H2 oil run; cause not diagnosed. Absolute angles about 15° above experiment.
