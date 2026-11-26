@@ -1,0 +1,9 @@
+runs/S_alk_c06_d35_s101
+runs/S_alk_c08_d25_s101
+runs/S_alk_c10_d46_s102
+runs/S_alk_c14_d25_s103
+runs/S_alk_c14_d46_s102
+runs/S_alk_c16_d46_s102
+runs/S_alk_c18_d35_s102
+runs/S_alk_c18_d46_s103
+runs/S_alk_c16_d25_s101
