@@ -216,3 +216,18 @@ standard error (5 blocks), angle reported separately for each half of production
   hard stop). Screening campaign, finalist rule and confirmatory tests fixed (section 7); agent
   evaluation by replay benchmark, one live round and a fault-injection study (section 8). Deadline
   moved to Dec 2, so the campaign is the 21-point alkyl grid rather than 15–20 agent-chosen candidates.
+- **0.4.1 (Nov 25, 2026, after the oil check recovered, before any follow-up run is built).**
+  Operational rules for two steps section 7 and section 4b item 6 already require; no threshold
+  or comparison above changes.
+  1. *Replacements* (`python -m sims.screen replace`): a screening run that failed a check, or
+     crashed without completing, gets exactly one replacement seed 100 + s; a replacement is never
+     replaced. Finalists are chosen only after every replacement has finished, so each candidate's
+     screen mean is over 3 seeds where the rule allows it. If all seeds of one candidate crash, its
+     replacements wait for an Engineer triage of the crash logs (a systematic set-up fault is fixed
+     and recorded here, not rerun around).
+  2. *Oil follow-up* (`sims/oil_followup.py`): fresh corrected hexadecane droplets (`O_<surface>_s1–3`,
+     H–F ε × 0.75, `production_hex_long`, velocity seed 20,000 + s); the oil-check runs are not reused
+     as seeds. Run angle = mean of 0.25 ns blocks over the last 1 ns. A run is averaged only if those
+     four blocks span ≤ 8° (otherwise it is reported as unsettled). For reference, the three
+     oil-check runs spanned 5°, 8° and 5°. Differences vs F8H2 and vs CH3: Welch 95% CI, exploratory
+     (secondary measure), no Holm correction.
