@@ -61,16 +61,42 @@ def propose(k: int) -> list[str]:
     return ids
 
 
-def engineer(runs: list[Path]) -> None:
+def engineer_packets(runs: list[Path]) -> dict:
+    """Evidence for the Engineer (built where the runs are): checks packet, log and stdout tails, GPU,
+    and how other runs on the same GPU model fared, so hardware and physics faults can be told apart."""
+    import csv
     from agents.review import run_packet
-    packets = {r.name: run_packet(r) for r in runs}
+    reg = {r["run_id"]: r for r in csv.DictReader(open(ROOT / "data" / "runs.csv"))}
+    gpu_of = lambda d: (d / "gpu.txt").read_text().strip() if (d / "gpu.txt").exists() else "unknown"
+    by_gpu: dict[str, dict[str, int]] = {}
+    for d in (ROOT / "runs").glob("S_*_s*"):
+        if d.is_dir() and d.name in reg:
+            g = by_gpu.setdefault(gpu_of(d), {})
+            g[reg[d.name]["status"]] = g.get(reg[d.name]["status"], 0) + 1
+    packets = {}
     for r in runs:
-        log = r / "log.lammps"
-        packets[r.name]["log_tail"] = log.read_text().splitlines()[-25:] if log.exists() else ["no log.lammps"]
-    def left(r: Path) -> int:  # PROTOCOL 7: one replacement per failed run, seed 100 + its seed
-        base, seed = r.name.rsplit("_s", 1)
-        return 0 if int(seed) >= 101 or (r.parent / f"{base}_s{100 + int(seed)}").exists() else 1
-    left = {r.name: left(r) for r in runs}
+        p = run_packet(r)
+        log, out = r / "log.lammps", r / "stdout.txt"
+        p["log_tail"] = log.read_text().splitlines()[-25:] if log.exists() else ["no log.lammps"]
+        p["stdout_tail"] = out.read_text().splitlines()[-3:] if out.exists() else ["no stdout.txt"]
+        p["gpu"] = gpu_of(r)
+        p["grid_runs_by_gpu_and_status"] = by_gpu
+        base, seed = r.name.rsplit("_s", 1)  # PROTOCOL 7: one replacement per failed run, seed 100 + s
+        p["resubmits_left"] = 0 if int(seed) >= 101 or (r.parent / f"{base}_s{100 + int(seed)}").exists() else 1
+        packets[r.name] = p
+    return packets
+
+
+def engineer(runs: list[Path], packets_out: Path | None = None, from_packets: Path | None = None) -> None:
+    if from_packets:
+        packets = json.loads(from_packets.read_text())
+    else:
+        packets = engineer_packets(runs)
+    if packets_out:
+        packets_out.write_text(json.dumps(packets, indent=1, default=str))
+        print(f"{len(packets)} packets -> {packets_out}")
+        return
+    left = {n: int(p["resubmits_left"]) for n, p in packets.items()}
     llm = LLM(session="engineer")
     rep = llm.ask("engineer", roles.ENGINEER, "FAILED RUNS\n\n" + roles.packet_text(packets), roles.EngineerReport,
                   check=lambda x: roles.check_engineer(x, list(packets), left))
@@ -100,14 +126,16 @@ def main(argv=None):
     p = sub.add_parser("propose")
     p.add_argument("--k", type=int, default=5)
     e = sub.add_parser("engineer")
-    e.add_argument("runs", nargs="+", type=Path)
+    e.add_argument("runs", nargs="*", type=Path)
+    e.add_argument("--packets-out", type=Path)
+    e.add_argument("--from-packets", type=Path)
     r = sub.add_parser("report")
     r.add_argument("--round", type=int, required=True)
     a = ap.parse_args(argv)
     if a.cmd == "propose":
         propose(a.k)
     elif a.cmd == "engineer":
-        engineer(a.runs)
+        engineer(a.runs, a.packets_out, a.from_packets)
     else:
         report(a.round)
 
