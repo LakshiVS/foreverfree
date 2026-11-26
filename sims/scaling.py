@@ -8,7 +8,7 @@ times production MD under three designs, all with LAMMPS spatial (domain) decomp
   strong scaling, CPU   base system on 1, 2, 4, 8, 16, 32 MPI ranks, CPU styles only
 
   python -m sims.scaling build                         # runs/scaling/<case>/in.lammps
-  python -m sims.scaling submit --gpu-type a40         # one sbatch per case
+  python -m sims.scaling submit --gpu-type a40 --partition debug --gpus-per-node 2 --time 00:50:00
   python -m sims.scaling analyse                       # results/scaling.json + figure
 """
 from __future__ import annotations
@@ -59,15 +59,24 @@ def build() -> list[str]:
     return list(CASES)
 
 
-def submit(gpu_type: str, only: list[str] | None = None) -> None:
+def submit(gpu_type: str, only: list[str] | None = None, partition: str = "gpu",
+           gpus_per_node: int = 4, time: str = "02:00:00") -> None:
+    """One sbatch per case. Cases needing more GPUs than a node has span several nodes
+    (e.g. 4 GPUs as 2 nodes x 2 on A40/P100 nodes), one MPI rank per GPU, domain decomposition across nodes."""
     for name, (rx, ry, mode, n) in CASES.items():
         if only and name not in only:
             continue
-        g = n if mode == "gpu" else 1
-        cmd = ["sbatch", "--parsable", f"--gres=gpu:{gpu_type}:{g}", f"--ntasks={n}",
-               "sims/slurm/scale.slurm", str((OUT / name).relative_to(ROOT)), mode, str(n)]
+        if mode == "gpu":
+            nodes = max(1, -(-n // gpus_per_node))
+            gpn = n // nodes
+            res = [f"--nodes={nodes}", f"--ntasks-per-node={gpn}", f"--gres=gpu:{gpu_type}:{gpn}"]
+        else:  # CPU styles; lmp_gpu still needs a GPU node, so one GPU is held but not used
+            nodes, gpn = 1, 1
+            res = ["--nodes=1", f"--ntasks={n}", f"--gres=gpu:{gpu_type}:1"]
+        cmd = ["sbatch", "--parsable", f"--partition={partition}", f"--time={time}", *res,
+               "sims/slurm/scale.slurm", str((OUT / name).relative_to(ROOT)), mode, str(n), str(gpn)]
         job = subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()
-        print(name, job)
+        print(name, job, f"{nodes} node(s)")
 
 
 def analyse() -> dict:
@@ -84,7 +93,9 @@ def analyse() -> dict:
         m = PERF.search(timed)
         after = text.split("Replication is creating", 1)[-1] if "Replication is creating" in text else text
         atoms = re.search(r"^\s+(\d+) atoms$", after, re.M)
-        res[name] = {"mode": mode, "ranks": n, "replicas": rx * ry, "ns_per_day": float(m.group(1)),
+        cj = OUT / name / "case.json"
+        nodes = json.loads(cj.read_text()).get("nodes", 1) if cj.exists() else 1
+        res[name] = {"mode": mode, "ranks": n, "nodes": nodes, "replicas": rx * ry, "ns_per_day": float(m.group(1)),
                      "steps_per_s": float(m.group(3)),
                      "atoms": int(atoms.group(1)) if atoms else None,
                      "hardware": (OUT / name / ("gpu.txt" if mode == "gpu" else "cpu.txt")).read_text().strip()
@@ -142,12 +153,15 @@ def main(argv=None):
     s = sub.add_parser("submit")
     s.add_argument("--gpu-type", required=True)
     s.add_argument("--only", nargs="*")
+    s.add_argument("--partition", default="gpu", help="e.g. debug (1 h, 4 GPUs, fast start)")
+    s.add_argument("--gpus-per-node", type=int, default=4, help="2 on A40/P100/V100/A100 nodes")
+    s.add_argument("--time", default="02:00:00")
     sub.add_parser("analyse")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         print(len(build()), "cases in", OUT)
     elif a.cmd == "submit":
-        submit(a.gpu_type, a.only)
+        submit(a.gpu_type, a.only, a.partition, a.gpus_per_node, a.time)
     else:
         for k, v in analyse().items():
             print(f"{k:12s} {v['ns_per_day']:8.2f} ns/day  speed-up {v.get('speedup', float('nan')):.2f}"
