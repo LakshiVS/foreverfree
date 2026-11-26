@@ -1,0 +1,5714 @@
+{
+ "S_alk_c06_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d35_s1",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9935774225774,
+     "coating_K": 299.61706193806197
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0009705740674890616,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.9243144555058,
+     "fit_rms_A": 0.09568003226852809
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 5.368058493206377,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00014,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07890957971014512,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.9243144555058,
+   "angle_err_deg": 1.2532378233904846,
+   "angle_first_half": 133.69269232456836,
+   "angle_second_half": 128.32463383136198
+  },
+  "system": {
+   "surface": "alk_c06_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 920,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 1840,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7454,
+   "gpu_hours": 2.07056,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_3"
+  }
+ },
+ "S_alk_c06_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.995969030969,
+     "coating_K": 299.7925814185814
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 7.489073371198782e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.58830904940862,
+     "fit_rms_A": 0.1515409158109067
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.95209359711518,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 5.666666666666667e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09976504347825976,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.58830904940862,
+   "angle_err_deg": 1.2150715442511177,
+   "angle_first_half": 132.13764519373268,
+   "angle_second_half": 135.08973879084786
+  },
+  "system": {
+   "surface": "alk_c06_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 920,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 1840,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7319,
+   "gpu_hours": 2.03306,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_4"
+  }
+ },
+ "S_alk_c06_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.90527472527475,
+     "coating_K": 299.81909090909096
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00017550569213015845,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.7157222891304,
+     "fit_rms_A": 0.12210453056513336
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.907117569342205,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00034,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.01475608695652042,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.7157222891304,
+   "angle_err_deg": 1.49554146321146,
+   "angle_first_half": 133.21512525328572,
+   "angle_second_half": 130.30800768394352
+  },
+  "system": {
+   "surface": "alk_c06_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 920,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 1840,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7589,
+   "gpu_hours": 2.10806,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_5"
+  }
+ },
+ "S_alk_c06_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.8968001998002,
+     "coating_K": 299.9740739260739
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 5.996102831084828e-06,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.11009407247312,
+     "fit_rms_A": 0.1572371770997966
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.0160941570160844,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0003066666666666668,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.0037919337606844294,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.11009407247312,
+   "angle_err_deg": 1.088385077949128,
+   "angle_first_half": 128.6121397733662,
+   "angle_second_half": 129.6282339303823
+  },
+  "system": {
+   "surface": "alk_c06_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1248,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 2496,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7557,
+   "gpu_hours": 2.09917,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_6"
+  }
+ },
+ "S_alk_c06_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d46_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9671958041958,
+     "coating_K": 299.918003996004
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 8.167606084390782e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.74143800751258,
+     "fit_rms_A": 0.1391476780255405
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.8649261312660173,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00010333333333333333,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.009934070512819915,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.74143800751258,
+   "angle_err_deg": 1.21389047950314,
+   "angle_first_half": 127.32446283279039,
+   "angle_second_half": 130.1893889640564
+  },
+  "system": {
+   "surface": "alk_c06_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1248,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 2496,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7452,
+   "gpu_hours": 2.07,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_7"
+  }
+ },
+ "S_alk_c06_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d46_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.99514585414585,
+     "coating_K": 300.16857842157845
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00042981884369289034,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.5522660434268,
+     "fit_rms_A": 0.1598561045594456
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.283880780736581,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00019333333333333333,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.0022978952991454804,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.5522660434268,
+   "angle_err_deg": 1.2195836485311353,
+   "angle_first_half": 131.20604864312915,
+   "angle_second_half": 129.92216786239257
+  },
+  "system": {
+   "surface": "alk_c06_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1248,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 2496,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7484,
+   "gpu_hours": 2.07889,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_8"
+  }
+ },
+ "S_alk_c08_d25_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d25_s1",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1047102897103,
+     "coating_K": 299.8362017982018
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.000886747936710305,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.91360453856002,
+     "fit_rms_A": 0.20519694701255656
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 7.207317624114907,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1.6666666666666664e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.08218971491228011,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.91360453856002,
+   "angle_err_deg": 1.9283061308188612,
+   "angle_first_half": 131.63516192114284,
+   "angle_second_half": 124.42784429702793
+  },
+  "system": {
+   "surface": "alk_c08_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 912,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 1824,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7752,
+   "gpu_hours": 2.15333,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_9"
+  }
+ },
+ "S_alk_c08_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.91693006993006,
+     "coating_K": 299.8952927072927
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003580248483881746,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 134.72359806149376,
+     "fit_rms_A": 0.164385209684853
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.4967546466761235,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 6.666666666666667e-06,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.010718399122806588,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 134.72359806149376,
+   "angle_err_deg": 1.2061776506563322,
+   "angle_first_half": 135.99847894588967,
+   "angle_second_half": 133.50172429921355
+  },
+  "system": {
+   "surface": "alk_c08_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 912,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 1824,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7773,
+   "gpu_hours": 2.15917,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_10"
+  }
+ },
+ "S_alk_c08_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d25_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.02826373626374,
+     "coating_K": 299.8660779220779
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00010878942229557357,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.03606805928453,
+     "fit_rms_A": 0.1278756942951662
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.6164769489688524,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00047000000000000015,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.06074530701754455,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.03606805928453,
+   "angle_err_deg": 1.462082532216333,
+   "angle_first_half": 132.7657148965517,
+   "angle_second_half": 129.14923794758286
+  },
+  "system": {
+   "surface": "alk_c08_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 912,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 1824,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7951,
+   "gpu_hours": 2.20861,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_11"
+  }
+ },
+ "S_alk_c08_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1836483516484,
+     "coating_K": 300.19281418581414
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003103290982440509,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.18179947079958,
+     "fit_rms_A": 0.20261400857786102
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.72597379800402,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.025213492753621836,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.18179947079958,
+   "angle_err_deg": 1.0558514816666076,
+   "angle_first_half": 131.38443468521896,
+   "angle_second_half": 135.11040848322298
+  },
+  "system": {
+   "surface": "alk_c08_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1380,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 2760,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8349,
+   "gpu_hours": 2.31917,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_12"
+  }
+ },
+ "S_alk_c08_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9083346653347,
+     "coating_K": 300.22594305694304
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 5.706515721170027e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.81266940887036,
+     "fit_rms_A": 0.15037477685273093
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2700625239023395,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.08565072463768075,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.81266940887036,
+   "angle_err_deg": 0.9861151838693749,
+   "angle_first_half": 129.48107701165645,
+   "angle_second_half": 128.2110144877541
+  },
+  "system": {
+   "surface": "alk_c08_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1380,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 2760,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8537,
+   "gpu_hours": 2.37139,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_13"
+  }
+ },
+ "S_alk_c08_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0091428571429,
+     "coating_K": 299.9450559440559
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00010670164045483003,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.59688569411549,
+     "fit_rms_A": 0.1017579776284279
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.2825671230716864,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0002066666666666667,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09368807246376676,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.59688569411549,
+   "angle_err_deg": 1.1655649585473085,
+   "angle_first_half": 131.40526545268682,
+   "angle_second_half": 133.6878325757585
+  },
+  "system": {
+   "surface": "alk_c08_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1380,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 2760,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8518,
+   "gpu_hours": 2.36611,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_14"
+  }
+ },
+ "S_alk_c08_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.04334665334665,
+     "coating_K": 300.0009370629371
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00031770409002917046,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.01959984816645,
+     "fit_rms_A": 0.1302596726976021
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.9308467369803566,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07727039529914315,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.01959984816645,
+   "angle_err_deg": 1.366573686434831,
+   "angle_first_half": 130.46296232621606,
+   "angle_second_half": 129.5321155892357
+  },
+  "system": {
+   "surface": "alk_c08_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1872,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 3744,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8417,
+   "gpu_hours": 2.33806,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_15"
+  }
+ },
+ "S_alk_c08_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d46_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9831068931069,
+     "coating_K": 300.1468961038961
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003582339460971643,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.91747667201022,
+     "fit_rms_A": 0.1911349013364845
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.6958184252310105,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.06801391025640946,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.91747667201022,
+   "angle_err_deg": 2.3509789716996345,
+   "angle_first_half": 129.54420810626632,
+   "angle_second_half": 132.24002653149734
+  },
+  "system": {
+   "surface": "alk_c08_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1872,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 3744,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8451,
+   "gpu_hours": 2.3475,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_16"
+  }
+ },
+ "S_alk_c08_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c08_d46_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9814575424576,
+     "coating_K": 299.9646653346653
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00017331131805328387,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.88026763759643,
+     "fit_rms_A": 0.12242162193846436
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.76273940903053,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00016,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.005750363247862822,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.88026763759643,
+   "angle_err_deg": 1.58795087295654,
+   "angle_first_half": 127.04036094521834,
+   "angle_second_half": 130.80310035424887
+  },
+  "system": {
+   "surface": "alk_c08_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1872,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 3744,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8581,
+   "gpu_hours": 2.38361,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_17"
+  }
+ },
+ "S_alk_c10_d25_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d25_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.01191408591404,
+     "coating_K": 300.003945054945
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 1.8924663566443137e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.92040197608057,
+     "fit_rms_A": 0.10823820505531406
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.52980700930695,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0004333333333333335,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07613813596491248,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.92040197608057,
+   "angle_err_deg": 1.2519821559159487,
+   "angle_first_half": 133.2208137045881,
+   "angle_second_half": 130.69100669528115
+  },
+  "system": {
+   "surface": "alk_c10_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1216,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 2432,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8186,
+   "gpu_hours": 2.27389,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_18"
+  }
+ },
+ "S_alk_c10_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.06199800199806,
+     "coating_K": 299.9177202797203
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0007338718636540304,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.5284781466496,
+     "fit_rms_A": 0.11403095906403576
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.1517901457408755,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 4.666666666666665e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.11635864035087806,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.5284781466496,
+   "angle_err_deg": 1.005066411184214,
+   "angle_first_half": 129.4348093856943,
+   "angle_second_half": 131.58659953143518
+  },
+  "system": {
+   "surface": "alk_c10_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1216,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 2432,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8587,
+   "gpu_hours": 2.38528,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_19"
+  }
+ },
+ "S_alk_c10_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d25_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95271128871127,
+     "coating_K": 300.02530169830175
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0005562946769536084,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.29898353725025,
+     "fit_rms_A": 0.12809901881919003
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.4609206280153444,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.056903223684212634,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.29898353725025,
+   "angle_err_deg": 0.9496074313058233,
+   "angle_first_half": 131.59144587664767,
+   "angle_second_half": 133.052366504663
+  },
+  "system": {
+   "surface": "alk_c10_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1216,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 2432,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8263,
+   "gpu_hours": 2.29528,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_20"
+  }
+ },
+ "S_alk_c10_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0808871128871,
+     "coating_K": 300.01077022977023
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003096105264377046,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.98304738225627,
+     "fit_rms_A": 0.16866592151708937
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.0663809987789534,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1.3333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.04118468115941987,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.98304738225627,
+   "angle_err_deg": 1.4260742003472298,
+   "angle_first_half": 133.0369003417227,
+   "angle_second_half": 130.97051934294376
+  },
+  "system": {
+   "surface": "alk_c10_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1840,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 3680,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7393,
+   "gpu_hours": 2.05361,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_21"
+  }
+ },
+ "S_alk_c10_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1192267732268,
+     "coating_K": 300.0701458541459
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0008690742074068865,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 134.1215871415942,
+     "fit_rms_A": 0.11082159919727105
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.8202987391180443,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 5.6666666666666664e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.14367865217391262,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 134.1215871415942,
+   "angle_err_deg": 0.9742891120523852,
+   "angle_first_half": 135.05975501691623,
+   "angle_second_half": 133.23945627779818
+  },
+  "system": {
+   "surface": "alk_c10_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1840,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 3680,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7539,
+   "gpu_hours": 2.09417,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_22"
+  }
+ },
+ "S_alk_c10_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0513056943057,
+     "coating_K": 299.7956833166833
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00020388081522695675,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.1906367857073,
+     "fit_rms_A": 0.14996417792030292
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.8303330239160402,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0005833333333333334,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.05524678260869642,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.1906367857073,
+   "angle_err_deg": 0.783558027735205,
+   "angle_first_half": 131.2853030100831,
+   "angle_second_half": 133.11563603399915
+  },
+  "system": {
+   "surface": "alk_c10_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1840,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 3680,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7454,
+   "gpu_hours": 2.07056,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_23"
+  }
+ },
+ "S_alk_c10_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.08789910089905,
+     "coating_K": 299.99971028971026
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 5.518481916348412e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.61321843519607,
+     "fit_rms_A": 0.12626137139699317
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.716694154118059,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09040262820512801,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.61321843519607,
+   "angle_err_deg": 1.9985091644059447,
+   "angle_first_half": 127.2198374189211,
+   "angle_second_half": 129.93653157303916
+  },
+  "system": {
+   "surface": "alk_c10_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 2496,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 4992,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8781,
+   "gpu_hours": 2.43917,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_24"
+  }
+ },
+ "S_alk_c10_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d46_s2",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.85613786213787,
+     "coating_K": 299.9514525474525
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00010369377514180793,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.02375556509452,
+     "fit_rms_A": 0.0691088655962687
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 5.499267389307448,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0003400000000000002,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.04453632478632663,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.02375556509452,
+   "angle_err_deg": 2.0339476680636452,
+   "angle_first_half": 128.27678205663142,
+   "angle_second_half": 133.77604944593887
+  },
+  "system": {
+   "surface": "alk_c10_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 2496,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 4992,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8536,
+   "gpu_hours": 2.37111,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_25"
+  }
+ },
+ "S_alk_c10_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d46_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0097582417583,
+     "coating_K": 299.88504595404595
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0001163498403636935,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.0223124759769,
+     "fit_rms_A": 0.16593459641236497
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.245236124579236,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.03981036324786125,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.0223124759769,
+   "angle_err_deg": 1.332465784158,
+   "angle_first_half": 129.97524717885113,
+   "angle_second_half": 134.22048330343037
+  },
+  "system": {
+   "surface": "alk_c10_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 2496,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 4992,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9043,
+   "gpu_hours": 2.51194,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_26"
+  }
+ },
+ "S_alk_c12_d25_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d25_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.132982017982,
+     "coating_K": 299.91564535464533
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0008804669701223239,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.33835213736785,
+     "fit_rms_A": 0.13955461730640997
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.6965238481789697,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00023000000000000003,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.31140346491227966,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.33835213736785,
+   "angle_err_deg": 1.084648488185539,
+   "angle_first_half": 132.68707766106226,
+   "angle_second_half": 131.9905538128833
+  },
+  "system": {
+   "surface": "alk_c12_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1520,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3040,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 7932,
+   "gpu_hours": 2.20333,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_27"
+  }
+ },
+ "S_alk_c12_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.099985014985,
+     "coating_K": 299.93921378621377
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0004060217070889464,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 134.08608624069578,
+     "fit_rms_A": 0.2635713451914359
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.5546330635688719,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.06657000000000224,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 134.08608624069578,
+   "angle_err_deg": 1.7812481437939787,
+   "angle_first_half": 133.27545389282528,
+   "angle_second_half": 134.83008695639415
+  },
+  "system": {
+   "surface": "alk_c12_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1520,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3040,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9384,
+   "gpu_hours": 2.60667,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_28"
+  }
+ },
+ "S_alk_c12_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d25_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.12056643356647,
+     "coating_K": 299.89147452547456
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003001232844386541,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.6714284590835,
+     "fit_rms_A": 0.09319456407759927
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.4320059693109215,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.06446866228070292,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.6714284590835,
+   "angle_err_deg": 1.691656061067105,
+   "angle_first_half": 133.3408324726219,
+   "angle_second_half": 129.908826503311
+  },
+  "system": {
+   "surface": "alk_c12_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1520,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3040,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8595,
+   "gpu_hours": 2.3875,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_29"
+  }
+ },
+ "S_alk_c12_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95356843156844,
+     "coating_K": 299.773033966034
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0002989866071173994,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.357945480951,
+     "fit_rms_A": 0.14369678221925034
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.689298452328586,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 2.3333333333333332e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.058864623188405574,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.357945480951,
+   "angle_err_deg": 1.8824837468105278,
+   "angle_first_half": 131.5233130451971,
+   "angle_second_half": 135.2126114975257
+  },
+  "system": {
+   "surface": "alk_c12_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2300,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 4600,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10682,
+   "gpu_hours": 2.96722,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_30"
+  }
+ },
+ "S_alk_c12_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.14838761238764,
+     "coating_K": 299.9288861138861
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00010756656659337319,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.5415857889869,
+     "fit_rms_A": 0.1518275629284665
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.163932780484828,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.666666666666667e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.055897115942029174,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.5415857889869,
+   "angle_err_deg": 1.9776682251795086,
+   "angle_first_half": 135.1886372362004,
+   "angle_second_half": 132.02470445571558
+  },
+  "system": {
+   "surface": "alk_c12_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2300,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 4600,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10440,
+   "gpu_hours": 2.9,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_31"
+  }
+ },
+ "S_alk_c12_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c12_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.09795404595405,
+     "coating_K": 300.01626473526477
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0001983200189186943,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.82291510982492,
+     "fit_rms_A": 0.12928889346110642
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.1746527992852975,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00010999999999999996,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.03502818840579991,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.82291510982492,
+   "angle_err_deg": 2.019379444930327,
+   "angle_first_half": 132.77951740761304,
+   "angle_second_half": 134.95417020689834
+  },
+  "system": {
+   "surface": "alk_c12_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2300,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 4600,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11148,
+   "gpu_hours": 3.09667,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_32"
+  }
+ },
+ "S_alk_c14_d25_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d25_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1555514485514,
+     "coating_K": 300.1428641358641
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 2.848058318599481e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.9933181259486,
+     "fit_rms_A": 0.15638913558629208
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.415514782572302,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00044333333333333334,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.03623925438596487,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.9933181259486,
+   "angle_err_deg": 0.4038538218769467,
+   "angle_first_half": 133.79556980989366,
+   "angle_second_half": 134.21108459246597
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1824,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3648,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9158,
+   "gpu_hours": 2.54389,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_33"
+  }
+ },
+ "S_alk_c14_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95516383616376,
+     "coating_K": 300.0276623376623
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00016844359178463993,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.76145621705743,
+     "fit_rms_A": 0.1991598256552429
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.066864703803617,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 8.999999999999999e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.11255265350877508,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.76145621705743,
+   "angle_err_deg": 2.003685887913249,
+   "angle_first_half": 133.79995141831253,
+   "angle_second_half": 131.73308671450891
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1824,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3648,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8863,
+   "gpu_hours": 2.46194,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_34"
+  }
+ },
+ "S_alk_c14_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d25_s3",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1259040959041,
+     "coating_K": 299.8955334665335
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0015586220442636274,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 134.19589242726713,
+     "fit_rms_A": 0.11760597749650863
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 7.557250958743225,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00019000000000000004,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.0569419736842125,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 134.19589242726713,
+   "angle_err_deg": 1.7439083415747292,
+   "angle_first_half": 138.0026312435514,
+   "angle_second_half": 130.44538028480818
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1824,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3648,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8933,
+   "gpu_hours": 2.48139,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_35"
+  }
+ },
+ "S_alk_c14_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.18127372627373,
+     "coating_K": 300.1843166833167
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00012523488389359108,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 136.3123579924762,
+     "fit_rms_A": 0.09176926088811928
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.845146592252803,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00026333333333333346,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.12089339130434773,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 136.3123579924762,
+   "angle_err_deg": 2.5631463162932584,
+   "angle_first_half": 137.2372538675395,
+   "angle_second_half": 135.3921072752867
+  },
+  "system": {
+   "surface": "alk_c14_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2760,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 5520,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10098,
+   "gpu_hours": 2.805,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_36"
+  }
+ },
+ "S_alk_c14_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9718831168831,
+     "coating_K": 300.00420479520477
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00047477444359720424,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.1085993283511,
+     "fit_rms_A": 0.12028653635117725
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.7157119483574093,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.05439631884057938,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.1085993283511,
+   "angle_err_deg": 0.5802286753395969,
+   "angle_first_half": 132.4350173000712,
+   "angle_second_half": 131.71930535171379
+  },
+  "system": {
+   "surface": "alk_c14_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2760,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 5520,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10798,
+   "gpu_hours": 2.99944,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_37"
+  }
+ },
+ "S_alk_c14_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9014275724276,
+     "coating_K": 300.0534885114885
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0010058228880920317,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.9817879928588,
+     "fit_rms_A": 0.1981182689227795
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.44247903100262,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.08490842028985668,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.9817879928588,
+   "angle_err_deg": 2.0265123025404295,
+   "angle_first_half": 136.2760897387969,
+   "angle_second_half": 131.8336107077943
+  },
+  "system": {
+   "surface": "alk_c14_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2760,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 5520,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10410,
+   "gpu_hours": 2.89167,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_38"
+  }
+ },
+ "S_alk_c14_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.08236163836165,
+     "coating_K": 299.98661638361637
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00080430044493969,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.44945267097336,
+     "fit_rms_A": 0.1384518872515785
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.835407063126894,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 6.666666666666666e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07383269230768974,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.44945267097336,
+   "angle_err_deg": 1.4555754447359637,
+   "angle_first_half": 130.31624070315573,
+   "angle_second_half": 128.48083364002883
+  },
+  "system": {
+   "surface": "alk_c14_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 3744,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 7488,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 12033,
+   "gpu_hours": 3.3425,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_39"
+  }
+ },
+ "S_alk_c14_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d46_s2",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0592917082917,
+     "coating_K": 300.02956443556445
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.001071004926511793,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 126.94734504160618,
+     "fit_rms_A": 0.14443837836826995
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 6.055704263529961,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.00204925213674656,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 126.94734504160618,
+   "angle_err_deg": 2.256840814829448,
+   "angle_first_half": 130.17121046560564,
+   "angle_second_half": 124.11550620207568
+  },
+  "system": {
+   "surface": "alk_c14_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 3744,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 7488,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11673,
+   "gpu_hours": 3.2425,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_40"
+  }
+ },
+ "S_alk_c14_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d46_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.99144355644347,
+     "coating_K": 300.120925074925
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00038593699841193584,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.93372723791114,
+     "fit_rms_A": 0.19270011068430687
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.5967980629091869,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07198899572649964,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.93372723791114,
+   "angle_err_deg": 0.7238251677211611,
+   "angle_first_half": 131.6162749569334,
+   "angle_second_half": 132.2130730198426
+  },
+  "system": {
+   "surface": "alk_c14_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 3744,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 7488,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 12263,
+   "gpu_hours": 3.40639,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_41"
+  }
+ },
+ "S_alk_c16_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.8329330669331,
+     "coating_K": 300.1048681318681
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0016012859003522967,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.0407804462293,
+     "fit_rms_A": 0.31073298782108844
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.11326578305778412,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 2e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.16881263157894644,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.0407804462293,
+   "angle_err_deg": 0.9391174466056349,
+   "angle_first_half": 129.97567330241642,
+   "angle_second_half": 130.0889390854742
+  },
+  "system": {
+   "surface": "alk_c16_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2128,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4256,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9883,
+   "gpu_hours": 2.74528,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_43"
+  }
+ },
+ "S_alk_c16_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d25_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.8496943056943,
+     "coating_K": 300.0906463536463
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0010304981711604065,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.80895553956086,
+     "fit_rms_A": 0.09475743811962108
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.456688385355108,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.16335874999999866,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.80895553956086,
+   "angle_err_deg": 1.7867566390117595,
+   "angle_first_half": 132.9418741808699,
+   "angle_second_half": 128.48518579551478
+  },
+  "system": {
+   "surface": "alk_c16_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2128,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4256,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9400,
+   "gpu_hours": 2.61111,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_44"
+  }
+ },
+ "S_alk_c16_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0444835164836,
+     "coating_K": 299.8682997002997
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.003401494442462622,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 126.3139845753968,
+     "fit_rms_A": 0.11489937010938617
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2061480603515093,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.14120404347825755,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 126.3139845753968,
+   "angle_err_deg": 1.371789661475889,
+   "angle_first_half": 125.69877519223974,
+   "angle_second_half": 126.90492325259125
+  },
+  "system": {
+   "surface": "alk_c16_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3220,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 6440,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11331,
+   "gpu_hours": 3.1475,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_45"
+  }
+ },
+ "S_alk_c16_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d35_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.06353146853144,
+     "coating_K": 299.95663436563433
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0005772993035432676,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.52425523284802,
+     "fit_rms_A": 0.0996733059549428
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.8694685660702248,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.06085000000000207,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.52425523284802,
+   "angle_err_deg": 1.4784968207783697,
+   "angle_first_half": 130.95317023342292,
+   "angle_second_half": 130.0837016673527
+  },
+  "system": {
+   "surface": "alk_c16_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3220,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 6440,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10773,
+   "gpu_hours": 2.9925,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_46"
+  }
+ },
+ "S_alk_c16_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0096183816184,
+     "coating_K": 299.86426973026977
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.002140709834566833,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.65809440701076,
+     "fit_rms_A": 0.15865519743608358
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2538992828380344,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.031344956521738965,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.65809440701076,
+   "angle_err_deg": 0.4599540693056578,
+   "angle_first_half": 133.2874746136201,
+   "angle_second_half": 132.03357533078207
+  },
+  "system": {
+   "surface": "alk_c16_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3220,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 6440,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10273,
+   "gpu_hours": 2.85361,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_47"
+  }
+ },
+ "S_alk_c16_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.02565434565435,
+     "coating_K": 299.95374925074924
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0035714477912786226,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.75177556561286,
+     "fit_rms_A": 0.11759985907388826
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.684606614706141,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00020000000000000004,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09159273504273457,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.75177556561286,
+   "angle_err_deg": 1.5196315338136261,
+   "angle_first_half": 132.15378190702248,
+   "angle_second_half": 127.46917529231634
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11506,
+   "gpu_hours": 3.19611,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_48"
+  }
+ },
+ "S_alk_c16_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d46_s2",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0375124875125,
+     "coating_K": 299.9625924075924
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.009662107226459672,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.0547103269588,
+     "fit_rms_A": 0.11179345112926155
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 8.268617397017408,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00027333333333333344,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.4596911324786319,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.0547103269588,
+   "angle_err_deg": 1.9821943779885027,
+   "angle_first_half": 124.94455895965265,
+   "angle_second_half": 133.21317635667006
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 13213,
+   "gpu_hours": 3.67028,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_49"
+  }
+ },
+ "S_alk_c16_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d46_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0217182817183,
+     "coating_K": 299.9848981018981
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.015359832915535922,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.57480003313344,
+     "fit_rms_A": 0.1309923666834621
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.6200468515569071,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.5367905982906009,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.57480003313344,
+   "angle_err_deg": 1.164877393532705,
+   "angle_first_half": 129.26974000586335,
+   "angle_second_half": 129.88978685742026
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11386,
+   "gpu_hours": 3.16278,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_50"
+  }
+ },
+ "S_alk_c18_d25_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d25_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95881918081915,
+     "coating_K": 299.70031768231775
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0001594076667640738,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.88916743690854,
+     "fit_rms_A": 0.19781855202206797
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.0748393621902608,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.3177347807017572,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.88916743690854,
+   "angle_err_deg": 1.6933938843080203,
+   "angle_first_half": 130.43042456908972,
+   "angle_second_half": 129.35558520689946
+  },
+  "system": {
+   "surface": "alk_c18_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2432,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4864,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8974,
+   "gpu_hours": 2.49278,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14834250_51"
+  }
+ },
+ "S_alk_c18_d25_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d25_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.987014985015,
+     "coating_K": 300.01721178821185
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0013218244229026405,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.2110065870898,
+     "fit_rms_A": 0.13559233910453297
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.0840363977010554,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 4.6666666666666665e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.6232836184210502,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.2110065870898,
+   "angle_err_deg": 0.889239053600598,
+   "angle_first_half": 132.6620358709588,
+   "angle_second_half": 133.74607226865984
+  },
+  "system": {
+   "surface": "alk_c18_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2432,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4864,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10050,
+   "gpu_hours": 2.79167,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_52"
+  }
+ },
+ "S_alk_c18_d25_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d25_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.01250049950056,
+     "coating_K": 300.00016383616384
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0005578118921368089,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.54569195170876,
+     "fit_rms_A": 0.19495320023654938
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.3129180072812403,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0002900000000000001,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.5028625219298242,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.54569195170876,
+   "angle_err_deg": 1.2432337181001247,
+   "angle_first_half": 130.41630371814085,
+   "angle_second_half": 132.7292217254221
+  },
+  "system": {
+   "surface": "alk_c18_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 3
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2432,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4864,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 9957,
+   "gpu_hours": 2.76583,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_53"
+  }
+ },
+ "S_alk_c18_d35_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d35_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.09660739260744,
+     "coating_K": 299.9616753246753
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0032470766635708274,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.34356242737887,
+     "fit_rms_A": 0.09102959612729186
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.8681903589985467,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.04565247826086605,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.34356242737887,
+   "angle_err_deg": 1.4002503553541825,
+   "angle_first_half": 128.7535329662883,
+   "angle_second_half": 125.88534260728976
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3680,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 7360,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 12218,
+   "gpu_hours": 3.39389,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_54"
+  }
+ },
+ "S_alk_c18_d35_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d35_s2",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.93795604395604,
+     "coating_K": 299.89935664335667
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.004399720639899816,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 135.1327062092756,
+     "fit_rms_A": 0.20814614017792638
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 6.146373879131062,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.2971987246376848,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 135.1327062092756,
+   "angle_err_deg": 1.8654829268002193,
+   "angle_first_half": 138.40367931510457,
+   "angle_second_half": 132.2573054359735
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3680,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 7360,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 12778,
+   "gpu_hours": 3.54944,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_55"
+  }
+ },
+ "S_alk_c18_d35_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d35_s3",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.863001998002,
+     "coating_K": 300.0492907092907
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.000358080349171137,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.46704310612282,
+     "fit_rms_A": 0.1734844933218849
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.8845325380572433,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.12042347826087152,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.46704310612282,
+   "angle_err_deg": 1.5913427238004916,
+   "angle_first_half": 129.5273979411477,
+   "angle_second_half": 131.41193047920495
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 3
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3680,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 7360,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11991,
+   "gpu_hours": 3.33083,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_56"
+  }
+ },
+ "S_alk_c18_d46_s1": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d46_s1",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9800949050949,
+     "coating_K": 299.90365334665336
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00039664408778248894,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.49855676220758,
+     "fit_rms_A": 0.14319434924473418
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.7073162112810962,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00073,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.02434273504273321,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.49855676220758,
+   "angle_err_deg": 1.4400188986059905,
+   "angle_first_half": 125.66086683272479,
+   "angle_second_half": 129.3681830440059
+  },
+  "system": {
+   "surface": "alk_c18_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4992,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 9984,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 13820,
+   "gpu_hours": 3.83889,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_57"
+  }
+ },
+ "S_alk_c18_d46_s2": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d46_s2",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.076025974026,
+     "coating_K": 300.0518931068931
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00039980742966759086,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.02182816565613,
+     "fit_rms_A": 0.11470967000147791
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.169294209146102,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.999999999999999e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.00032329059829550033,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.02182816565613,
+   "angle_err_deg": 2.0454138827135573,
+   "angle_first_half": 133.14331813915382,
+   "angle_second_half": 128.97402393000772
+  },
+  "system": {
+   "surface": "alk_c18_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4992,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 9984,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 15158,
+   "gpu_hours": 4.21056,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_58"
+  }
+ },
+ "S_alk_c18_d46_s3": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d46_s3",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9802397602398,
+     "coating_K": 300.0212427572427
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0009153280306861226,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.9144945604973,
+     "fit_rms_A": 0.09340297525420818
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 5.424877673648282,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.014940598290596796,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.9144945604973,
+   "angle_err_deg": 2.100167203468388,
+   "angle_first_half": 131.82589467864872,
+   "angle_second_half": 126.40101700500044
+  },
+  "system": {
+   "surface": "alk_c18_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4992,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 9984,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 15328,
+   "gpu_hours": 4.25778,
+   "gpu": "Tesla P100-PCIE-16GB",
+   "slurm_job_id": "14834250_59"
+  }
+ },
+ "S_alk_c06_d35_s101": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c06_d35_s101",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9624805194805,
+     "coating_K": 299.8647392607393
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00025844120215149583,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.7737752528313,
+     "fit_rms_A": 0.14876141896072362
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.8571474823092444,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00010333333333333333,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.026098028985508392,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.7737752528313,
+   "angle_err_deg": 1.2125520654188324,
+   "angle_first_half": 134.7357331978452,
+   "angle_second_half": 132.87858571553596
+  },
+  "system": {
+   "surface": "alk_c06_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 101
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 920,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 1840,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 6518,
+   "gpu_hours": 1.81056,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_0"
+  }
+ },
+ "S_alk_c10_d46_s102": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c10_d46_s102",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.87588911088915,
+     "coating_K": 300.0553806193806
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00010058260776765724,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.77601143471213,
+     "fit_rms_A": 0.18198105560885772
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.125875595809589,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 6.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.03528621794871789,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.77601143471213,
+   "angle_err_deg": 1.2448963629725773,
+   "angle_first_half": 130.33059610376196,
+   "angle_second_half": 129.20472050795237
+  },
+  "system": {
+   "surface": "alk_c10_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 102
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 2496,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 4992,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8635,
+   "gpu_hours": 2.39861,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_2"
+  }
+ },
+ "S_alk_c14_d25_s103": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d25_s103",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9800479520479,
+     "coating_K": 299.99839460539465
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 7.335031530406185e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.99409695203275,
+     "fit_rms_A": 0.12461289555184488
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.9883171067092746,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.32441947368421253,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.99409695203275,
+   "angle_err_deg": 1.7771848560109782,
+   "angle_first_half": 134.4927490652765,
+   "angle_second_half": 131.50443195856724
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 103
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1824,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3648,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8026,
+   "gpu_hours": 2.22944,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_3"
+  }
+ },
+ "S_alk_c14_d46_s102": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c14_d46_s102",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0615544455544,
+     "coating_K": 300.03242457542456
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0008958700375272862,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.23268203035502,
+     "fit_rms_A": 0.07659678095054841
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.287216266479021,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09466559829060373,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.23268203035502,
+   "angle_err_deg": 0.21965774977355362,
+   "angle_first_half": 128.09204591715496,
+   "angle_second_half": 128.37926218363398
+  },
+  "system": {
+   "surface": "alk_c14_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 102
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 3744,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 7488,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 10776,
+   "gpu_hours": 2.99333,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_4"
+  }
+ },
+ "S_alk_c16_d46_s102": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d46_s102",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9579820179821,
+     "coating_K": 299.94040259740257
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.005089698902994393,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.54267736005804,
+     "fit_rms_A": 0.08245286255642215
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.009178574797417,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00031000000000000005,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.41262136752136414,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.54267736005804,
+   "angle_err_deg": 1.7920540207744748,
+   "angle_first_half": 127.9955695502753,
+   "angle_second_half": 131.00474812507272
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 102
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11534,
+   "gpu_hours": 3.20389,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_5"
+  }
+ },
+ "S_alk_c18_d35_s102": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d35_s102",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.02478821178823,
+     "coating_K": 300.03462837162834
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0024589358165131785,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.24080061889549,
+     "fit_rms_A": 0.13240901842003047
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.47494074823787,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.0008436376811609136,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.24080061889549,
+   "angle_err_deg": 0.7761081779199502,
+   "angle_first_half": 127.45975060232173,
+   "angle_second_half": 126.98480985408386
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 102
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3680,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 7360,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 11129,
+   "gpu_hours": 3.09139,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_6"
+  }
+ },
+ "S_alk_c18_d46_s103": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c18_d46_s103",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1333736263736,
+     "coating_K": 299.9836043956044
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0001895195938317266,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.83825835609963,
+     "fit_rms_A": 0.09346412735336945
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.5773234485859007,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.11070918803418905,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.83825835609963,
+   "angle_err_deg": 1.4354413673850512,
+   "angle_first_half": 131.68040181295362,
+   "angle_second_half": 128.10307836436772
+  },
+  "system": {
+   "surface": "alk_c18_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 103
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4992,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 9984,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 13053,
+   "gpu_hours": 3.62583,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_7"
+  }
+ },
+ "S_alk_c16_d25_s101": {
+  "kind": "simulation run",
+  "run_id": "S_alk_c16_d25_s101",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.2263566433566,
+     "coating_K": 300.0958741258741
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.000326238957118676,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.18767740020192,
+     "fit_rms_A": 0.2521674564876892
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.866156072235185,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00012333333333333334,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.3515021710526298,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.18767740020192,
+   "angle_err_deg": 1.9759975538785148,
+   "angle_first_half": 134.31178562569542,
+   "angle_second_half": 130.44562955346024
+  },
+  "system": {
+   "surface": "alk_c16_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 101
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2128,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4256,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "timing": {
+   "wall_seconds": 8936,
+   "gpu_hours": 2.48222,
+   "gpu": "Tesla V100-PCIE-32GB",
+   "slurm_job_id": "14873286_8"
+  }
+ }
+}
