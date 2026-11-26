@@ -1,2 +1,4 @@
 job_id,list,n_runs,time_limit,submitted_utc
 14834250,runs/S_grid.txt,60,08:00:00,2026-11-25T15:58:49+00:00
+14873286,runs/S_repl.txt,9,08:00:00,2026-11-26T05:32:54+00:00
+14873287,runs/O_refs.txt,6,18:00:00,2026-11-26T05:32:54+00:00
