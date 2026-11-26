@@ -1,0 +1,9 @@
+{
+  "slurm_job_id": "14834250_1",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:47:32",
+  "node": "e21-08",
+  "gpu_hours": 0.7922222222222222,
+  "lammps_error": false
+}

@@ -41,9 +41,9 @@ B_f8h_s5,passed,f8h,water,reference,5,0,3000,production,lopls,35e14c1d05e0105f,,
 H_cf3_s1,rejected,cf3,hexadecane,reference,1,0,160,production_hex,lopls,0609c590ddf66af2,,29 Aug 2024,14471837_1,4.238,92.35,3.53,96.13,88.27,reject,halves
 H_ch3_s1,rejected,ch3,hexadecane,reference,1,0,160,production_hex,lopls,3480155822ab0589,,29 Aug 2024,14471837_0,3.862,89.3,6.22,100.41,80.68,reject,halves
 H_f8h_s1,rejected,f8h,hexadecane,reference,1,0,160,production_hex,lopls,ba0b369a5a539d5e,,29 Aug 2024,14471837_2,4.272,92.26,10.06,109.97,74.17,reject,halves
-S_alk_c06_d25_s1,submitted,alk_c06_d25,water,screen,1,0,3000,0.3.1,lopls,6b6c4fcebbd743b1,8b877e63e7bd,,,,,,,,,
-S_alk_c06_d25_s2,submitted,alk_c06_d25,water,screen,2,0,3000,0.3.1,lopls,a43e4b6059666cd4,8b877e63e7bd,,,,,,,,,
-S_alk_c06_d25_s3,submitted,alk_c06_d25,water,screen,3,0,3000,0.3.1,lopls,6aaa15a7307828fe,8b877e63e7bd,,,,,,,,,
+S_alk_c06_d25_s1,rejected,alk_c06_d25,water,screen,1,0,3000,0.3.1,lopls,6b6c4fcebbd743b1,8b877e63e7bd,,14834250_0,0.222,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:13:18, no LAMMPS error"
+S_alk_c06_d25_s2,rejected,alk_c06_d25,water,screen,2,0,3000,0.3.1,lopls,a43e4b6059666cd4,8b877e63e7bd,,14834250_1,0.792,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:47:32, no LAMMPS error"
+S_alk_c06_d25_s3,rejected,alk_c06_d25,water,screen,3,0,3000,0.3.1,lopls,6aaa15a7307828fe,8b877e63e7bd,,14834250_2,0.111,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:06:38, no LAMMPS error"
 S_alk_c06_d35_s1,rejected,alk_c06_d35,water,screen,1,0,3000,0.3.1,lopls,6deb662779a39744,8b877e63e7bd,29 Aug 2024,14834250_3,2.071,130.92,1.25,133.69,128.32,reject,halves
 S_alk_c06_d35_s2,passed,alk_c06_d35,water,screen,2,0,3000,0.3.1,lopls,02bfe218a7acc896,8b877e63e7bd,29 Aug 2024,14834250_4,2.033,133.59,1.22,132.14,135.09,pass,
 S_alk_c06_d35_s3,passed,alk_c06_d35,water,screen,3,0,3000,0.3.1,lopls,7438fc703aa9d578,8b877e63e7bd,29 Aug 2024,14834250_5,2.108,131.72,1.5,133.22,130.31,pass,
@@ -83,7 +83,7 @@ S_alk_c14_d35_s3,passed,alk_c14_d35,water,screen,3,0,3000,0.3.1,lopls,090d37792b
 S_alk_c14_d46_s1,passed,alk_c14_d46,water,screen,1,0,3000,0.3.1,lopls,b067971df34b50f2,8b877e63e7bd,29 Aug 2024,14834250_39,3.342,129.45,1.46,130.32,128.48,pass,
 S_alk_c14_d46_s2,rejected,alk_c14_d46,water,screen,2,0,3000,0.3.1,lopls,ea9167f5cf2c0879,8b877e63e7bd,29 Aug 2024,14834250_40,3.243,126.95,2.26,130.17,124.12,reject,halves
 S_alk_c14_d46_s3,passed,alk_c14_d46,water,screen,3,0,3000,0.3.1,lopls,a6e7e9b61ade970a,8b877e63e7bd,29 Aug 2024,14834250_41,3.406,131.93,0.72,131.62,132.21,pass,
-S_alk_c16_d25_s1,submitted,alk_c16_d25,water,screen,1,0,3000,0.3.1,lopls,895e0de9c6048a71,8b877e63e7bd,,,,,,,,,
+S_alk_c16_d25_s1,rejected,alk_c16_d25,water,screen,1,0,3000,0.3.1,lopls,895e0de9c6048a71,8b877e63e7bd,,14834250_42,2.566,,,,,,"crashed: Slurm FAILED exit 1:0 after 02:33:57, no LAMMPS error"
 S_alk_c16_d25_s2,passed,alk_c16_d25,water,screen,2,0,3000,0.3.1,lopls,ce9277e18e1e5200,8b877e63e7bd,29 Aug 2024,14834250_43,2.745,130.04,0.94,129.98,130.09,pass,
 S_alk_c16_d25_s3,passed,alk_c16_d25,water,screen,3,0,3000,0.3.1,lopls,d178ef1623048630,8b877e63e7bd,29 Aug 2024,14834250_44,2.611,130.81,1.79,132.94,128.49,pass,
 S_alk_c16_d35_s1,passed,alk_c16_d35,water,screen,1,0,3000,0.3.1,lopls,1d470b27c6558391,8b877e63e7bd,29 Aug 2024,14834250_45,3.147,126.31,1.37,125.7,126.9,pass,
@@ -102,7 +102,7 @@ S_alk_c18_d46_s1,passed,alk_c18_d46,water,screen,1,0,3000,0.3.1,lopls,25437bf228
 S_alk_c18_d46_s2,passed,alk_c18_d46,water,screen,2,0,3000,0.3.1,lopls,cad743dfd4ee4851,8b877e63e7bd,29 Aug 2024,14834250_58,4.211,131.02,2.05,133.14,128.97,pass,
 S_alk_c18_d46_s3,rejected,alk_c18_d46,water,screen,3,0,3000,0.3.1,lopls,22804df571c2fbc8,8b877e63e7bd,29 Aug 2024,14834250_59,4.258,128.91,2.1,131.83,126.4,reject,halves
 S_alk_c06_d35_s101,passed,alk_c06_d35,water,screen,101,0,3000,0.3.1,lopls,5c9c7ad8f0b13e08,9f3ce7caf029,29 Aug 2024,14873286_0,1.811,133.77,1.21,134.74,132.88,pass,
-S_alk_c08_d25_s101,submitted,alk_c08_d25,water,screen,101,0,3000,0.3.1,lopls,d7b4cec940f82fb5,9f3ce7caf029+dirty,,,,,,,,,
+S_alk_c08_d25_s101,rejected,alk_c08_d25,water,screen,101,0,3000,0.3.1,lopls,d7b4cec940f82fb5,9f3ce7caf029+dirty,,14873286_1,0.507,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:30:27, no LAMMPS error"
 S_alk_c10_d46_s102,passed,alk_c10_d46,water,screen,102,0,3000,0.3.1,lopls,8b010bd6b84046f6,9f3ce7caf029+dirty,29 Aug 2024,14873286_2,2.399,129.78,1.24,130.33,129.2,pass,
 S_alk_c14_d25_s103,passed,alk_c14_d25,water,screen,103,0,3000,0.3.1,lopls,641076a39a80aa6c,9f3ce7caf029+dirty,29 Aug 2024,14873286_3,2.229,132.99,1.78,134.49,131.5,pass,
 S_alk_c14_d46_s102,passed,alk_c14_d46,water,screen,102,0,3000,0.3.1,lopls,56bb6990aabf762a,9f3ce7caf029+dirty,29 Aug 2024,14873286_4,2.993,128.23,0.22,128.09,128.38,pass,
@@ -116,9 +116,9 @@ O_ch3_s3,prechecked,ch3,hexadecane,oil_followup,3,0,160,0.3.1,lopls,ed3ba5fefb0f
 O_f8h_s1,prechecked,f8h,hexadecane,oil_followup,1,0,160,0.3.1,lopls,a673a2f08cb1f38e,9f3ce7caf029+dirty,,,,,,,,,
 O_f8h_s2,prechecked,f8h,hexadecane,oil_followup,2,0,160,0.3.1,lopls,88bbb65a30d7746d,9f3ce7caf029+dirty,,,,,,,,,
 O_f8h_s3,prechecked,f8h,hexadecane,oil_followup,3,0,160,0.3.1,lopls,7f6a8d55fd0ecd23,9f3ce7caf029+dirty,,,,,,,,,
-S_alk_c06_d25_s101,submitted,alk_c06_d25,water,screen,101,0,3000,0.3.1,lopls,5fc82650509a10f8,df985eef6e55,,,,,,,,,
-S_alk_c06_d25_s102,submitted,alk_c06_d25,water,screen,102,0,3000,0.3.1,lopls,ac2b69aa60745f1c,df985eef6e55+dirty,,,,,,,,,
-S_alk_c06_d25_s103,submitted,alk_c06_d25,water,screen,103,0,3000,0.3.1,lopls,1327c8ecd22c8893,df985eef6e55+dirty,,,,,,,,,
+S_alk_c06_d25_s101,rejected,alk_c06_d25,water,screen,101,0,3000,0.3.1,lopls,5fc82650509a10f8,df985eef6e55,,14874587_0,0.648,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:38:53, no LAMMPS error"
+S_alk_c06_d25_s102,rejected,alk_c06_d25,water,screen,102,0,3000,0.3.1,lopls,ac2b69aa60745f1c,df985eef6e55+dirty,,14874587_1,0.245,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:14:42, no LAMMPS error"
+S_alk_c06_d25_s103,rejected,alk_c06_d25,water,screen,103,0,3000,0.3.1,lopls,1327c8ecd22c8893,df985eef6e55+dirty,,14874587_2,0.362,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:21:45, no LAMMPS error"
 S_alk_c14_d35_s4,prechecked,alk_c14_d35,water,screen,4,0,3000,0.3.1,lopls,5c58ddab9dc77ea7,feb68d563e8b,,,,,,,,,
 S_alk_c14_d35_s5,prechecked,alk_c14_d35,water,screen,5,0,3000,0.3.1,lopls,4dfd1bf2f04b50d3,feb68d563e8b,,,,,,,,,
 S_alk_c12_d35_s4,prechecked,alk_c12_d35,water,screen,4,0,3000,0.3.1,lopls,f7d8f2984ccf95aa,feb68d563e8b,,,,,,,,,
