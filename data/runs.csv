@@ -116,3 +116,6 @@ O_ch3_s3,prechecked,ch3,hexadecane,oil_followup,3,0,160,0.3.1,lopls,ed3ba5fefb0f
 O_f8h_s1,prechecked,f8h,hexadecane,oil_followup,1,0,160,0.3.1,lopls,a673a2f08cb1f38e,9f3ce7caf029+dirty,,,,,,,,,
 O_f8h_s2,prechecked,f8h,hexadecane,oil_followup,2,0,160,0.3.1,lopls,88bbb65a30d7746d,9f3ce7caf029+dirty,,,,,,,,,
 O_f8h_s3,prechecked,f8h,hexadecane,oil_followup,3,0,160,0.3.1,lopls,7f6a8d55fd0ecd23,9f3ce7caf029+dirty,,,,,,,,,
+S_alk_c06_d25_s101,prechecked,alk_c06_d25,water,screen,101,0,3000,0.3.1,lopls,5fc82650509a10f8,df985eef6e55,,,,,,,,,
+S_alk_c06_d25_s102,prechecked,alk_c06_d25,water,screen,102,0,3000,0.3.1,lopls,ac2b69aa60745f1c,df985eef6e55+dirty,,,,,,,,,
+S_alk_c06_d25_s103,prechecked,alk_c06_d25,water,screen,103,0,3000,0.3.1,lopls,1327c8ecd22c8893,df985eef6e55+dirty,,,,,,,,,
