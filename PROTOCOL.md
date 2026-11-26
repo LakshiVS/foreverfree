@@ -231,3 +231,10 @@ standard error (5 blocks), angle reported separately for each half of production
      four blocks span ≤ 8° (otherwise it is reported as unsettled). For reference, the three
      oil-check runs spanned 5°, 8° and 5°. Differences vs F8H2 and vs CH3: Welch 95% CI, exploratory
      (secondary measure), no Holm correction.
+- **Nov 26, 2026 (bookkeeping only; no version change, no run setting, threshold, check or comparison changes).**
+  A run that crashed before LAMMPS finished stayed `submitted` in `data/runs.csv`, because the array
+  script stops before writing `timing.json`. `tools.slurm collect` now asks sacct about each unfinished
+  run and writes `crash.json` for an array task that ended FAILED, TIMEOUT, CANCELLED, OUT_OF_MEMORY or
+  NODE_FAIL; the registry then moves the run `submitted -> rejected` (an arrow that already existed) with
+  the reason `crashed: Slurm <state> exit <code> after <time>, no LAMMPS error | LAMMPS ERROR line`.
+  New locked test: `tests/test_crash_records.py`.

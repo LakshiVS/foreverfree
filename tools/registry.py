@@ -1,7 +1,8 @@
 """Run registry (Stage B step 1, requirement A11): data/runs.csv is the single source of truth.
 
 Every run moves  planned -> prechecked -> submitted -> finished -> passed | rejected,
-and only along those arrows (a failed precheck goes straight to rejected). Agents and
+and only along those arrows (a failed precheck goes straight to rejected, and so does a run
+that crashed before finishing: its crash.json, written from sacct, gives the reason). Agents and
 humans read and write it only through this module.
 
   python -m tools.registry ingest runs/B_*     # register built runs, check finished ones
@@ -76,6 +77,12 @@ def _fields_from_run(run: Path) -> dict:
             "input_hash": meta.get("input_hash", ""), "git_commit": prov.get("git_commit", "")}
 
 
+def crash_reason(c: dict) -> str:
+    """A run that died before LAMMPS finished: Slurm's verdict plus whether LAMMPS said why."""
+    why = "LAMMPS ERROR line" if c.get("lammps_error") else "no LAMMPS error"
+    return f"crashed: Slurm {c.get('state', '?')} exit {c.get('exit_code', '?')} after {c.get('elapsed', '?')}, {why}"
+
+
 def ingest(runs: list[Path], path: Path = REGISTRY) -> dict:
     """Register built runs and walk finished ones through the automatic checks."""
     from tools.checks import run_checks
@@ -93,6 +100,11 @@ def ingest(runs: list[Path], path: Path = REGISTRY) -> dict:
         timing = run / "timing.json"
         if r["status"] == "prechecked" and (timing.exists() or (run / "log.lammps").exists()):
             advance(rows, rid, "submitted")
+        crash = run / "crash.json"
+        if r["status"] == "submitted" and not timing.exists() and crash.exists():
+            c = json.loads(crash.read_text())   # written by tools.slurm collect from sacct
+            advance(rows, rid, "rejected", slurm_job_id=c.get("slurm_job_id", ""),
+                    gpu_hours=round(float(c.get("gpu_hours", 0)), 3), reject_reason=crash_reason(c))
         if r["status"] == "submitted" and timing.exists():
             t = json.loads(timing.read_text())
             advance(rows, rid, "finished", slurm_job_id=t.get("slurm_job_id", ""),
