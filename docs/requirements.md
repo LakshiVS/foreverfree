@@ -298,6 +298,9 @@ rule changes are in the PROTOCOL changelog.
 - Finalists (`results/finalists.json`, by 3-seed mean water angle): **C14/3.5 134.1°, C12/3.5 133.6°,
   C14/2.5 133.2°**. F8H2 (fluorinated reference) 134.6°, CH3 reference 130.1°.
 - Crashed runs are now recorded in `data/runs.csv` as rejected with Slurm's reason (8 screening runs).
+- Agent code committed (e3a51a7, PROTOCOL 0.4.2): neutral review prompts, held-out fault study (8/8 caught,
+  0/5 false rejections, 3 repeats), Reporter numbers computed by code, agent code fingerprint in every result.
+  Benchmark ready for the final 19-candidate grid. 60 tests pass; lock verifies.
 - Oil check recovered under the pre-registered correction (F8H2 78.0° vs CH3 50.9°; experiment 80° vs 48–50°).
 - Screening trends (`results/trends.json`, exploratory seed-level fit, 95% CI): denser coatings give *lower*
   water angles (−1.29° per chain/nm², [−1.85, −0.74]); chain length matters little (−0.17° per carbon,
@@ -315,8 +318,8 @@ rule changes are in the PROTOCOL changelog.
 2. Oil table (`sims.oil_followup table`) and registry entries for the oil runs (incl. crashed O_f8h_s3).
 3. Prosecutor + Judge review of the screening and finalist runs.
 4. Scaling analysis (`sims.scaling analyse`) and the parallel-analysis timing.
-5. Agent vs random replay (`agents.benchmark --agent-replays 10`) and the live agent round (coordinate with the
-   parallel session that is editing `agents/`).
+5. Agent vs random replay (`agents.benchmark --agent-replays 10`), the Prosecutor + Judge review and the
+   Reporter: waiting for the user to choose which session runs them (real API calls).
 6. README (oil result is out of date), report, viewer update with finalist frames, hero video check, slides.
 7. Reproducibility check from a fresh clone.
 8. Human: email Prof. Nakano (compute about 600 GPU-h so far) and give him repo access.
