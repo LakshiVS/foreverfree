@@ -1,0 +1,17 @@
+{
+  "hf_scale": 0.75,
+  "f8h_mean_deg": 77.99128813013155,
+  "ch3_deg": 50.85355891246414,
+  "bracket_gap_deg": 2.531422901285964,
+  "bracketing_pass": true,
+  "f8h_minus_ch3_deg": 27.137729217667413,
+  "ordering_pass": true,
+  "experiment": {
+    "ch3_deg": "48-50",
+    "f8_deg": "about 80"
+  },
+  "recovered": true
+}
+HX_ch3_s1c 64 59 56 52 52 51 53 48
+HX_f8h_s1c 55 59 66 72 71 76 73 74 72 77 80 78
+HX_f8h_s2 67 66 67 67 76 81 81 80
