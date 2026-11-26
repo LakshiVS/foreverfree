@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4 (Nov 25, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.2 (Nov 25, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -231,6 +231,22 @@ standard error (5 blocks), angle reported separately for each half of production
      four blocks span ≤ 8° (otherwise it is reported as unsettled). For reference, the three
      oil-check runs spanned 5°, 8° and 5°. Differences vs F8H2 and vs CH3: Welch 95% CI, exploratory
      (secondary measure), no Holm correction.
+- **0.4.2 (Nov 25, 2026, after the first fault-study scoring, before the benchmark and the live round).**
+  Agent verification only; no run setting, threshold value, check or comparison changes.
+  1. *Version label:* `config/thresholds.json` said 0.3.1 although the protocol was at 0.4.1. It now
+     carries the current version (0.4.2), which new runs and check results record. Run settings and
+     check thresholds are unchanged since 0.3.1, so runs labelled 0.3.1 and 0.4.x are pooled.
+  2. *Disclosure about the first fault study (section 8):* the Prosecutor prompt used for it (prompt
+     version 1) named most of the planted fault types and stated the reference values, so its 10/10
+     measures recall of disclosed fault types, not detection of unseen ones. Prompt version 2 gives the
+     Prosecutor and Judge the study description only.
+  3. *Held-out fault set (added to section 8):* 8 faults of types no prompt names (4 metadata faults in
+     run packets, 4 faulty claims) and 5 controls, built from protocol 0.3 reference packets not used in
+     the first set (`python -m agents.faults heldout-build`, hashes in `data/faults_heldout/frozen.sha256.json`),
+     scored with prompt version 2: checks only, checks + Prosecutor, full (3 repeats each).
+  4. *Agent code is outside this lock.* Prompts, schemas, validation rules and fault scoring live in
+     `agents/`; every logged call and saved agent result records their SHA-256 (`agent_code_sha`) and the
+     model that actually answered (server-side fallback is recorded, not hidden). See `docs/agents.md`.
 - **Nov 26, 2026 (bookkeeping only; no version change, no run setting, threshold, check or comparison changes).**
   A run that crashed before LAMMPS finished stayed `submitted` in `data/runs.csv`, because the array
   script stops before writing `timing.json`. `tools.slurm collect` now asks sacct about each unfinished

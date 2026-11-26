@@ -36,19 +36,23 @@ Full video: [`results/hero.mp4`](results/hero.mp4). Interactive 3D viewer: [`doc
 - **Screening:** 20 PFAS-free alkyl monolayers (C6–C18 × 2.5/3.5/4.6 chains/nm², 3 seeds each) are
   running; the top 3 get 2 more seeds and are compared with F8H2 (Welch 95% CI, Holm correction).
 
-**Verification (fault-injection study, fixed before scoring):** 10 known faults, 6 clean controls.
+**Verification (fault-injection studies, each set fixed before scoring).**
 
-| Set-up | Faults caught | Clean items wrongly rejected |
+| Set-up | First set: 10 faults, 6 controls | Held-out set: 8 faults, 5 controls |
 | --- | --- | --- |
-| Automatic checks only | 4 / 10 | 0 / 6 |
-| Checks + Prosecutor agent | 10 / 10 (3 of 3 repeats) | 0 / 6 |
-| Checks + Prosecutor + Judge | 10 / 10 (3 of 3 repeats) | 0 / 6 |
+| Automatic checks only | 4 / 10 caught, 0 / 6 wrongly rejected | 0 / 8 (by construction), 0 / 5 |
+| Checks + Prosecutor agent | 10 / 10 (3 of 3 repeats), 0 / 6 | 8 / 8 (3 of 3 repeats), 0 / 5 |
+| Checks + Prosecutor + Judge | 10 / 10 (3 of 3 repeats), 0 / 6 | 8 / 8 (3 of 3 repeats), 0 / 5 |
 
-The faults the checks cannot see (a mislabelled surface, a run from the wrong protocol, four
-overstated or wrong claims) are exactly the ones the Prosecutor caught, each time citing the right
-evidence. A widened threshold in a locked file is caught by the SHA-256 lock. On the 15 real
-reference runs the Prosecutor raised two minor objections and the Judge overruled both with
-evidence. Details: [`results/fault_study.json`](results/fault_study.json).
+**Read the first set with care:** the Prosecutor prompt used for it named five of the six fault
+types only an agent could catch, and stated the reference values, so it measures recall of disclosed
+fault types. The held-out set uses fault types no prompt names, scored with a neutral prompt
+(rescored on the first set: still 10 / 10, 0 / 6). It is small (8 / 8 is consistent with a true rate
+as low as 63%), and every fault is an inconsistency inside one evidence packet, so this is not a
+general detection rate. A widened threshold in a locked file is caught by the SHA-256 lock. On the
+15 real reference runs the Prosecutor raised two minor objections and the Judge overruled both with
+evidence. Details: [`docs/agents.md`](docs/agents.md), [`results/fault_study.json`](results/fault_study.json),
+[`results/fault_study_heldout.json`](results/fault_study_heldout.json).
 
 ## How it works
 
@@ -97,7 +101,7 @@ flowchart LR
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r env/requirements.txt
-.venv/bin/pytest -q                                   # 46 tests, including the file lock
+.venv/bin/pytest -q                                   # 60 tests, including the file lock
 ```
 
 On CARC Discovery, from the repo root (light commands only on the login node):

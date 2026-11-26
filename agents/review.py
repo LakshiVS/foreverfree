@@ -93,7 +93,7 @@ def review(packets: dict[str, dict], mode: str, llm=None) -> dict[str, dict]:
         o = out[v.item_id]
         # check_judge already refuses an accept of a failed run; this keeps code as the last word
         final = "reject" if v.verdict == "accept" and o["final"] == "reject" else v.verdict
-        o.update(judge=v.verdict, final=final, reason=f"judge: {v.reason} [{v.deciding_evidence}]")
+        o.update(judge=v.verdict, final=final, reason=f"judge: {v.reason} [{', '.join(v.deciding_evidence)}]")
     return out
 
 

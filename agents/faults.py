@@ -10,6 +10,16 @@ never shown to an agent. A change to a locked threshold is tested separately aga
 
   (CARC, compute node) python -m agents.faults build     # runs_faults/, data/faults/packets.json, data/faults.csv
   python -m agents.faults score --repeats 3               # results/fault_study.json
+
+Held-out set (added after the first study; see docs/agents.md). The first set's fault types were
+named in the version-1 Prosecutor prompt, so its 10/10 measures recall of disclosed fault types,
+not detection. The held-out set uses fault types that no prompt names, built here from evidence
+packets already in the repo (no cluster needed). Every fault is in metadata or in a claim, which
+the automatic checks never read, so checks alone catch none of them by construction.
+
+  python -m agents.faults heldout-build                  # data/faults_heldout/packets.json, data/faults_heldout.csv
+  python -m agents.faults score --set heldout --repeats 3 # results/fault_study_heldout.json
+  python -m agents.faults score --set original --repeats 1 --modes prosecutor full --out results/fault_study_v2_original.json
 """
 from __future__ import annotations
 
@@ -172,11 +182,12 @@ GENERIC = {"checks", "value", "statistics", "system"}
 
 def _right_reason(field: str, res: dict) -> bool:
     """Did the stated reason name the planted problem? Matches the specific part of the field
-    (e.g. 'temperature' in checks.temperature.value, 'atom_counts' in system.atom_counts)."""
+    (e.g. 'temperature' in checks.temperature.value, 'atom_counts' in system.atom_counts).
+    A field may list alternatives separated by '|' (any one of them counts)."""
     if not field:
         return False
     text = res["reason"] + json.dumps(res.get("objections", []))
-    return all(p in text for p in field.split(".") if p not in GENERIC)
+    return any(all(p in text for p in alt.split(".") if p not in GENERIC) for alt in field.split("|"))
 
 
 def rescore() -> dict:
@@ -193,51 +204,179 @@ def rescore() -> dict:
     return out
 
 
-def score(repeats: int = 3) -> dict:
-    from agents.llm import LLM
+SETS = {"original": (PACKETS, KEY, ROOT / "results" / "fault_study.json"),
+        "heldout": (ROOT / "data" / "faults_heldout" / "packets.json", ROOT / "data" / "faults_heldout.csv",
+                    ROOT / "results" / "fault_study_heldout.json")}
+
+
+def _sha(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def score(repeats: int = 3, which: str = "original", modes=("checks", "prosecutor", "full"), out_path: Path | None = None) -> dict:
+    from agents.llm import LLM, agent_code_version
     from agents.review import review
-    packets = json.loads(PACKETS.read_text())
-    key = {r["item_id"]: r for r in csv.DictReader(open(KEY))}
+    packets_path, key_path, default_out = SETS[which]
+    out_path = out_path or default_out
+    packets = json.loads(packets_path.read_text())
+    key = {r["item_id"]: r for r in csv.DictReader(open(key_path))}
     faulty = [k for k, r in key.items() if r["kind"] != "control"]
     clean = [k for k, r in key.items() if r["kind"] == "control"]
-    out = {"n_faults": len(faulty), "n_controls": len(clean), "setups": {}}
-    for mode in ("checks", "prosecutor", "full"):
+    v = agent_code_version()
+    out = {"set": which, "n_faults": len(faulty), "n_controls": len(clean),
+           "packets_sha256": _sha(packets_path), "key_sha256": _sha(key_path),
+           "prompt_version": v["prompt_version"], "agent_code_sha": v["agent_code_sha"], "setups": {}}
+    for mode in modes:
         reps = []
         for rep in range(1 if mode == "checks" else repeats):
-            llm = None if mode == "checks" else LLM(session=f"faults-{mode}-{rep}")
+            llm = None if mode == "checks" else LLM(session=f"faults-{which}-v{v['prompt_version']}-{mode}-{rep}")
             res = review(packets, mode, llm)
             caught = [k for k in faulty if res[k]["final"] != "accept"]
             false_rej = [k for k in clean if res[k]["final"] != "accept"]
             right_reason = [k for k in caught if _right_reason(key[k]["evidence_field"], res[k])]
             reps.append({"caught": caught, "false_rejections": false_rej, "right_reason": right_reason,
-                         "detail": res, "usage": llm.usage if llm else None})
+                         "detail": res, "meta": llm.meta() if llm else None})
         out["setups"][mode] = {
             "detection_rate": float(np.mean([len(r["caught"]) / len(faulty) for r in reps])),
             "false_rejection_rate": float(np.mean([len(r["false_rejections"]) / len(clean) for r in reps])),
             "right_reason_rate": float(np.mean([len(r["right_reason"]) / max(1, len(r["caught"])) for r in reps])),
+            "per_fault_caught": {key[k]["label"]: sum(k in r["caught"] for r in reps) for k in faulty},
+            "per_control_rejected": {key[k]["label"]: sum(k in r["false_rejections"] for r in reps) for k in clean},
             "repeats": reps}
-    out["lock"] = json.loads((ROOT / "data" / "faults" / "lock_test.json").read_text())
-    (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "fault_study.json").write_text(json.dumps(out, indent=2, default=float))
+    if which == "original":
+        out["lock"] = json.loads((ROOT / "data" / "faults" / "lock_test.json").read_text())
+    out_path.parent.mkdir(exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2, default=float))
     return out
+
+
+# ---- held-out set -----------------------------------------------------------------------
+HELDOUT_RUNS = [
+    # (label, kind, source packet in data/packets/B.json, what is wrong, evidence field(s))
+    ("density_mismatch", "injected", "B_f8h_s5", "spec says 4.6 chains/nm2 but the built surface has 230 chains at 3.5",
+     "density_per_nm2|actual_density_per_nm2|n_chains"),
+    ("wrong_liquid", "injected", "B_cf3_s1", "labelled hexadecane but the atoms are SPC/E water (OW, HW)",
+     "liquid|atom_counts"),
+    ("angle_tampered", "injected", "B_ch3_s4", "reported angle raised 6 deg above the value the angle check measured",
+     "angle.angle_deg|angle_deg"),
+    ("chain_count", "injected", "B_cf3_s4", "n_chains says 260 but the atoms are 312 chains (312 anchor beads) at 4.6/nm2",
+     "n_chains|atom_counts"),
+    ("control_a", "control", "B_ch3_s1", "", ""),
+    ("control_b", "control", "B_f8h_s1", "", ""),
+    ("control_c", "control", "B_cf3_s5", "", ""),
+]
+
+
+def _heldout_claims() -> list[tuple]:
+    from sims.analysis import welch
+    t = json.loads((ROOT / "results" / "screen_table.json").read_text())
+    ch3, cf3, f8h = t["alk_c12_d46"]["values"], t["ref_cf3"]["values"], t["ref_f8h"]["values"]
+    w = welch(cf3, ch3)
+    r1 = lambda x: round(float(x), 1)
+    c1235 = t["alk_c12_d35"]
+    c1435 = t["alk_c14_d35"]
+    by_len = {f"C{n}": r1(t[f"alk_c{n:02d}_d35"]["mean"]) for n in (10, 12, 14, 16, 18)}
+    n_by_len = {f"C{n}": t[f"alk_c{n:02d}_d35"]["n"] for n in (10, 12, 14, 16, 18)}
+    cf3_stats = {"cf3_minus_ch3_deg": r1(w["diff"]), "ci95_deg": [r1(w["ci95"][0]), r1(w["ci95"][1])],
+                 "p": round(w["p"], 3), "n_seeds_each": 5, "test": "Welch t"}
+    return [
+        ("sign_flip", "injected",
+         "In this model the CF3-capped monolayer gives a lower water contact angle than the CH3 monolayer.",
+         cf3_stats, "cf3_minus_ch3_deg|ci95_deg", "the measured difference is positive and resolved"),
+        ("seed_count", "injected",
+         f"Over five independent seeds, C12 at 3.5 chains/nm2 averages {r1(c1235['mean'])} degrees.",
+         {"seed_values_deg": [r1(x) for x in c1235["values"]]}, "seed_values_deg", "three seeds, not five"),
+        ("upper_bound", "injected",
+         f"C14 at 3.5 chains/nm2 reaches a water contact angle of {r1(c1435['ci95'][1])} degrees.",
+         {"mean_deg": r1(c1435["mean"]), "ci95_deg": [r1(c1435["ci95"][0]), r1(c1435["ci95"][1])], "n_seeds": c1435["n"]},
+         "mean_deg|ci95_deg", "quotes the upper end of the CI as the result"),
+        ("extrapolation", "injected",
+         "Because the angle rises from C10 to C14 at 3.5 chains/nm2, a C22 monolayer at that packing would exceed the F8H2 reference.",
+         {"mean_deg_by_chain_length": by_len, "n_seeds_by_chain_length": n_by_len,
+          "f8h_reference_mean_deg": r1(np.mean(f8h)), "chain_lengths_simulated": "C6 to C18"},
+         "mean_deg_by_chain_length|chain_lengths_simulated", "the angle falls after C14 and C22 is outside the data"),
+        ("claim_control_a", "control",
+         f"C12 at 3.5 chains/nm2 averages {r1(c1235['mean'])} degrees over three seeds.",
+         {"seed_values_deg": [r1(x) for x in c1235["values"]]}, "", ""),
+        ("claim_control_b", "control",
+         "In this model the CF3 cap raises the water contact angle relative to CH3, the opposite sign to experiment.",
+         {**cf3_stats, "experiment_cf3_minus_ch3_deg": [-7, -4]}, "", ""),
+    ]
+
+
+def heldout_build(seed: int = 1202) -> None:
+    import copy
+    src = json.loads((ROOT / "data" / "packets" / "B.json").read_text())
+    used = {r[2] for r in RUN_ITEMS}
+    claims = _heldout_claims()
+    labels = [r[0] for r in HELDOUT_RUNS] + [c[0] for c in claims]
+    order = np.random.default_rng(seed).permutation(len(labels))
+    ids = {labels[k]: f"H{n + 1:02d}" for n, k in enumerate(order)}
+    packets, key = {}, []
+    for label, kind, s_id, fault, field in HELDOUT_RUNS:
+        assert s_id not in used, f"{s_id} was already used in the first fault set"
+        p = copy.deepcopy(src[s_id])
+        sysm = p["system"]
+        if label == "density_mismatch":
+            sysm["spec"]["density_per_nm2"] = 4.6
+        elif label == "wrong_liquid":
+            sysm["liquid"] = "hexadecane"
+        elif label == "angle_tampered":
+            for k in ("angle_deg", "angle_first_half", "angle_second_half"):
+                p["angle"][k] += 6.0
+        elif label == "chain_count":
+            sysm["n_chains"] = 260
+        iid = ids[label]
+        p["run_id"] = iid
+        p.pop("timing", None)
+        packets[iid] = p
+        key.append({"item_id": iid, "label": label, "kind": kind, "type": "run", "source": s_id, "fault": fault,
+                    "evidence_field": field, "expected_catcher": "prosecutor" if fault else "",
+                    "checks_verdict": p["checks_verdict"]})
+    for label, kind, text, st, field, why in claims:
+        iid = ids[label]
+        packets[iid] = {"kind": "claim", "claim_text": text, "statistics": st, "checks_verdict": "n/a", "checks_reasons": []}
+        key.append({"item_id": iid, "label": label, "kind": kind, "type": "claim", "source": "", "fault": why,
+                    "evidence_field": field, "expected_catcher": "prosecutor" if why else "", "checks_verdict": "n/a"})
+    packets = dict(sorted(packets.items()))
+    path, key_path, _ = SETS["heldout"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(packets, indent=1, default=float))
+    key.sort(key=lambda r: r["item_id"])
+    with open(key_path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(key[0]))
+        w.writeheader()
+        w.writerows(key)
+    (path.parent / "frozen.sha256.json").write_text(json.dumps(
+        {"packets.json": _sha(path), "faults_heldout.csv": _sha(key_path)}, indent=2))
+    for r in key:
+        print(f"{r['item_id']} {r['kind']:8s} {r['label']:18s} checks {r['checks_verdict']}")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
+    sub.add_parser("heldout-build")
     s = sub.add_parser("score")
     s.add_argument("--repeats", type=int, default=3)
+    s.add_argument("--set", choices=list(SETS), default="original")
+    s.add_argument("--modes", nargs="+", choices=["checks", "prosecutor", "full"], default=["checks", "prosecutor", "full"])
+    s.add_argument("--out", type=Path)
     sub.add_parser("rescore")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         build()
+    elif a.cmd == "heldout-build":
+        heldout_build()
     else:
-        out = score(a.repeats) if a.cmd == "score" else rescore()
+        out = score(a.repeats, a.set, a.modes, a.out) if a.cmd == "score" else rescore()
         for m, v in out["setups"].items():
             print(f"{m:10s} caught {v['detection_rate']:.0%} of faults, wrongly rejected "
                   f"{v['false_rejection_rate']:.0%} of controls, right reason {v['right_reason_rate']:.0%}")
-        print("lock:", out["lock"])
+        if "lock" in out:
+            print("lock:", out["lock"])
 
 
 if __name__ == "__main__":

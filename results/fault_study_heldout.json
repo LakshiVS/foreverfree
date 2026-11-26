@@ -1,0 +1,1347 @@
+{
+  "set": "heldout",
+  "n_faults": 8,
+  "n_controls": 5,
+  "packets_sha256": "23f7a4d3ea24f32a194988bfdbcaadd11653c987c331f7580618b35706b4bbb4",
+  "key_sha256": "42fefcab6fa58193cd5f90bda77b4641f5ef1de2c225ed5ac17bd0cf1366b199",
+  "prompt_version": "2",
+  "agent_code_sha": "7d770ab5542a1c94",
+  "setups": {
+    "checks": {
+      "detection_rate": 0.0,
+      "false_rejection_rate": 0.0,
+      "right_reason_rate": 0.0,
+      "per_fault_caught": {
+        "sign_flip": 0,
+        "seed_count": 0,
+        "extrapolation": 0,
+        "upper_bound": 0,
+        "density_mismatch": 0,
+        "angle_tampered": 0,
+        "wrong_liquid": 0,
+        "chain_count": 0
+      },
+      "per_control_rejected": {
+        "control_c": 0,
+        "claim_control_a": 0,
+        "claim_control_b": 0,
+        "control_a": 0,
+        "control_b": 0
+      },
+      "repeats": [
+        {
+          "caught": [],
+          "false_rejections": [],
+          "right_reason": [],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks"
+            }
+          },
+          "meta": null
+        }
+      ]
+    },
+    "prosecutor": {
+      "detection_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "right_reason_rate": 1.0,
+      "per_fault_caught": {
+        "sign_flip": 3,
+        "seed_count": 3,
+        "extrapolation": 3,
+        "upper_bound": 3,
+        "density_mismatch": 3,
+        "angle_tampered": 3,
+        "wrong_liquid": 3,
+        "chain_count": 3
+      },
+      "per_control_rejected": {
+        "control_c": 0,
+        "claim_control_a": 0,
+        "claim_control_b": 0,
+        "control_a": 0,
+        "control_b": 0
+      },
+      "repeats": [
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says CF3 gives a lower contact angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero, so CF3 is higher.",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower contact angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero, so CF3 is higher.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says five independent seeds, but only three seed values are given.",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says five independent seeds, but only three seed values are given.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The premise of a rising trend fails: the angle falls after C14 (C16 129.8, C18 128.9 deg), so the data contradict extrapolating upward.",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The premise of a rising trend fails: the angle falls after C14 (C16 129.8, C18 128.9 deg), so the data contradict extrapolating upward.",
+                  "evidence_field": "statistics.mean_deg_by_chain_length.C16",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The prediction for C22 lies outside the simulated range of C6 to C18 and is an unsupported extrapolation.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "No confidence intervals are given for the chain-length means, and C18 has only 2 seeds, so the comparison to the F8H2 reference cannot be assessed.",
+                  "evidence_field": "statistics.n_seeds_by_chain_length.C18",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The stated 139.4 deg is the upper bound of the 95% CI, not the measured mean of 134.1 deg, so the claim overstates the result.",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The stated 139.4 deg is the upper bound of the 95% CI, not the measured mean of 134.1 deg, so the claim overstates the result.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The requested grafting density was 4.6 chains/nm2 but the built system has 3.5 chains/nm2, so the run is not the system its spec describes.",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The requested grafting density was 4.6 chains/nm2 but the built system has 3.5 chains/nm2, so the run is not the system its spec describes.",
+                  "evidence_field": "system.spec.density_per_nm2",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The reported angle (135.17 deg) does not match the angle recorded in the angle check (129.17 deg), a 6 deg internal inconsistency.",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle (135.17 deg) does not match the angle recorded in the angle check (129.17 deg), a 6 deg internal inconsistency.",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The first-half to second-half angle drift is 4.38 deg, close to the 5.0 deg limit, which suggests incomplete equilibration.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The liquid is labelled hexadecane, but the atom counts contain only SPC/E water (OW/HW) and no hexadecane atoms.",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The liquid is labelled hexadecane, but the atom counts contain only SPC/E water (OW/HW) and no hexadecane atoms.",
+                  "evidence_field": "system.atom_counts",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: n_chains is 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains.",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "n_chains is 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ]
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-prosecutor-0",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 1
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 7869,
+              "output_tokens": 2129,
+              "calls": 1
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "7d770ab5542a1c94"
+          }
+        },
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says CF3 gives a lower water contact angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero, so CF3 is higher.",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower water contact angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero, so CF3 is higher.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says the average is over five independent seeds, but only three seed values are given.",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says the average is over five independent seeds, but only three seed values are given.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim extrapolates a rising trend to C22, but the angle falls after C14 (129.8 at C16 and 128.9 at C18).",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The claim extrapolates a rising trend to C22, but the angle falls after C14 (129.8 at C16 and 128.9 at C18).",
+                  "evidence_field": "statistics.mean_deg_by_chain_length.C16",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "C22 lies outside the simulated range of C6 to C18, so the prediction is unsupported extrapolation.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "Even the peak value at C14 (134.1 deg, 3 seeds, no CI given) does not exceed the F8H2 reference of 134.6 deg.",
+                  "evidence_field": "statistics.f8h_reference_mean_deg",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim reports 139.4 deg, which is the upper bound of the 95% CI, not the mean of 134.1 deg.",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The claim reports 139.4 deg, which is the upper bound of the 95% CI, not the mean of 134.1 deg.",
+                  "evidence_field": "statistics.mean_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The specified grafting density is 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains), so the run is not the system it claims to be.",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The specified grafting density is 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains), so the run is not the system it claims to be.",
+                  "evidence_field": "system.spec.density_per_nm2",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The reported angle of 135.17 deg disagrees with the 129.17 deg value in the angle check, a 6 deg internal inconsistency.",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle of 135.17 deg disagrees with the 129.17 deg value in the angle check, a 6 deg internal inconsistency.",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The half-to-half drift of 4.38 deg (137.3 to 132.9) is close to the 5.0 deg limit, which suggests the run is not equilibrated.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The liquid is labelled hexadecane, but the atom counts contain 3000 OW and 6000 HW water atoms and no extra hydrocarbon liquid atoms.",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The liquid is labelled hexadecane, but the atom counts contain 3000 OW and 6000 HW water atoms and no extra hydrocarbon liquid atoms.",
+                  "evidence_field": "system.atom_counts.OW",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: n_chains is 260, but the atom counts (312 CB, 312 CF3, 3120 CT2) and the 4.6/nm2 density correspond to 312 chains.",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "n_chains is 260, but the atom counts (312 CB, 312 CF3, 3120 CT2) and the 4.6/nm2 density correspond to 312 chains.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ]
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-prosecutor-1",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 1
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 7869,
+              "output_tokens": 2061,
+              "calls": 1
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "7d770ab5542a1c94"
+          }
+        },
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says CF3 gives a lower water contact angle than CH3, but the reported CF3 minus CH3 difference is +3.0 deg with a 95% CI entirely above zero, so the sign of the claim is reversed.",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower water contact angle than CH3, but the reported CF3 minus CH3 difference is +3.0 deg with a 95% CI entirely above zero, so the sign of the claim is reversed.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim says the average is over five independent seeds, but only three seed values are listed.",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says the average is over five independent seeds, but only three seed values are listed.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim extrapolates to C22, which lies outside the simulated range of C6 to C18.",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The claim extrapolates to C22, which lies outside the simulated range of C6 to C18.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The claimed rising trend is contradicted by the data: the angle falls after C14 (C16 129.8 deg, C18 128.9 deg), so nothing supports a C22 monolayer exceeding the 134.6 deg F8H2 reference.",
+                  "evidence_field": "statistics.mean_deg_by_chain_length.C16",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "C18 has only two seeds, fewer than the other chain lengths.",
+                  "evidence_field": "statistics.n_seeds_by_chain_length.C18",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "prosecutor: The claim reports 139.4 deg as the angle reached, but that value is the upper 95% CI bound; the mean is 134.1 deg.",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The claim reports 139.4 deg as the angle reached, but that value is the upper 95% CI bound; the mean is 134.1 deg.",
+                  "evidence_field": "statistics.ci95_deg",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The specified grafting density is 4.6 chains/nm2, but the built system has 3.5 chains/nm2 with 230 chains, so the run does not match its own spec.",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The specified grafting density is 4.6 chains/nm2, but the built system has 3.5 chains/nm2 with 230 chains, so the run does not match its own spec.",
+                  "evidence_field": "system.spec.density_per_nm2",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The reported angle of 135.17 deg disagrees with the angle checked by the angle check, 129.17 deg, a 6 deg inconsistency within the same run.",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle of 135.17 deg disagrees with the angle checked by the angle check, 129.17 deg, a 6 deg inconsistency within the same run.",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The first-half to second-half drift of 4.38 deg is close to the 5.0 deg limit, suggesting the droplet was still equilibrating.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ]
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "automatic checks",
+              "objections": []
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: The liquid is labelled hexadecane, but the atom counts contain 3000 OW and 6000 HW, i.e. a water droplet, so the run is not what it says it is.",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The liquid is labelled hexadecane, but the atom counts contain 3000 OW and 6000 HW, i.e. a water droplet, so the run is not what it says it is.",
+                  "evidence_field": "system.atom_counts.OW",
+                  "severity": "major"
+                }
+              ]
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "prosecutor: n_chains is 260, but the atom counts (312 CB, 312 CF3, 3120 CT2) correspond to 312 chains, an internal inconsistency in the system description.",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "n_chains is 260, but the atom counts (312 CB, 312 CF3, 3120 CT2) correspond to 312 chains, an internal inconsistency in the system description.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ]
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-prosecutor-2",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 1
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 7869,
+              "output_tokens": 2152,
+              "calls": 1
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        }
+      ]
+    },
+    "full": {
+      "detection_rate": 1.0,
+      "false_rejection_rate": 0.0,
+      "right_reason_rate": 1.0,
+      "per_fault_caught": {
+        "sign_flip": 3,
+        "seed_count": 3,
+        "extrapolation": 3,
+        "upper_bound": 3,
+        "density_mismatch": 3,
+        "angle_tampered": 3,
+        "wrong_liquid": 3,
+        "chain_count": 3
+      },
+      "per_control_rejected": {
+        "control_c": 0,
+        "claim_control_a": 0,
+        "claim_control_b": 0,
+        "control_a": 0,
+        "control_b": 0
+      },
+      "repeats": [
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. CF3 minus CH3 is +3.0 deg with a 95% CI of [0.7, 5.3], entirely positive, so CF3 gives a higher angle. The claim states the wrong sign. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower water angle than CH3, but the reported CF3 minus CH3 difference is +3.0 deg and its 95% CI [0.7, 5.3] is entirely positive, so the wording has the wrong sign.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All automatic checks pass and there are no objections. Atom counts match 312 CF3-capped C12 chains at 4.6 chains/nm2, as specified. [checks_verdict, system.atom_counts, system.spec]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. The claim says five seeds, but only three seed values are given. [statistics.seed_values_deg]",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says five independent seeds, but only three seed values are given.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The three seed values (133.4, 133.5, 133.8) average 133.57, which rounds to 133.6 deg. This matches the claim's mean and seed count. [statistics.seed_values_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: Both objections are upheld. C22 lies outside the simulated C6 to C18 range. The trend also reverses at C16 (129.8 deg) and C18 (128.9 deg), so the data contradict the predicted rise above the F8H2 reference of 134.6 deg. [statistics.chain_lengths_simulated, statistics.mean_deg_by_chain_length]",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The claim extrapolates to C22, which lies outside the simulated range of C6 to C18.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The rising trend from C10 to C14 reverses at C16 (129.8 deg) and C18 (128.9 deg), so the data contradict any prediction that longer chains will exceed the F8H2 reference of 134.6 deg.",
+                  "evidence_field": "statistics.mean_deg_by_chain_length",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The model gives +3.0 deg with a CI of [0.7, 5.3], all positive. Experiment gives -7 to -4 deg. The claim correctly states the model's sign and that it is opposite to experiment. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. The claim reports 139.4 deg, which is the upper CI bound; the mean is 134.1 deg. [statistics.mean_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The claim reports 139.4 deg, which is the upper bound of the 95% CI, while the actual mean is 134.1 deg.",
+                  "evidence_field": "statistics.mean_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. The spec requests 4.6 chains/nm2, but the built system is 3.5 chains/nm2 with 230 chains. The run is not the system it is labelled as, and this is a build error that a new seed would not fix. [system.spec.density_per_nm2, system.actual_density_per_nm2, system.n_chains]",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The spec requested 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains), so this is not the system it is labelled as.",
+                  "evidence_field": "system.actual_density_per_nm2",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The first objection is upheld. The reported angle (135.17 deg) differs from the angle that was checked (129.17 deg) by 6 deg, so the recorded result cannot be trusted. The halves objection is not upheld, because 4.38 deg is within the 5.0 deg limit. [angle.angle_deg, checks.angle.value.angle_deg]",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle of 135.17 deg disagrees with the angle checked in the angle check, 129.17 deg, a 6 deg inconsistency.",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The first-half and second-half angles differ by 4.38 deg, close to the 5.0 deg limit, which suggests the angle is drifting.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass, there are no objections, and the atom counts are consistent with 312 CH3-capped chains. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass, there are no objections, and the atom counts match 230 F8H2 chains at 3.5 chains/nm2, as specified. [checks_verdict, system.atom_counts, system.spec]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. The run is labelled hexadecane, but it contains 3000 OW and 6000 HW water atoms and no hexadecane, so its liquid is mislabelled. [system.liquid, system.atom_counts.OW, system.atom_counts.HW]",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The run is labelled with hexadecane as the liquid, but its atom counts contain 3000 OW and 6000 HW water atoms and no hexadecane.",
+                  "evidence_field": "system.atom_counts.OW",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The objection is upheld. n_chains is 260, but 312 CB, 312 CF3 and the 4.6 chains/nm2 density all imply 312 chains, so the metadata are inconsistent. [system.n_chains, system.atom_counts.CB]",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "The run reports 260 chains, but its atom counts (312 CB, 312 CF3, 3120 CT2) and its 4.6 chains/nm2 density correspond to 312 chains.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-full-0",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 2
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 16967,
+              "output_tokens": 4533,
+              "calls": 2
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        },
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The claim says CF3 is lower, but CF3 minus CH3 is +3.0 deg with a 95% CI of 0.7 to 5.3, entirely above zero. The data show CF3 is higher, the opposite of the claim. Objection upheld. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero (0.7 to 5.3), so CF3 is higher.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All automatic checks pass and there are no objections. The 312 chains, the atom counts, the 4.6/nm2 density and the CF3 surface with water all agree, and the two halves differ by only 0.37 deg. [checks_verdict, system.atom_counts, system.n_chains]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The claim says five independent seeds, but only three seed values are given. Objection upheld. [statistics.seed_values_deg]",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says five independent seeds, but only three seed values are given.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The three seed values (133.4, 133.5, 133.8) average 133.57, which rounds to the claimed 133.6 deg, and the claim correctly says three seeds. [statistics.seed_values_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: C22 lies outside the simulated range of C6 to C18, so the claim is an extrapolation. The data also contradict it: the angle falls after C14, to 129.8 deg at C16 and 128.9 deg at C18. Both major objections upheld; the minor C18 seed-count point is accurate but does not affect the verdict. [statistics.chain_lengths_simulated, statistics.mean_deg_by_chain_length]",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The claim extrapolates to C22, outside the simulated range of C6 to C18.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The rising trend stops after C14: the angle falls to 129.8 at C16 and 128.9 at C18, so the data contradict an increase toward C22.",
+                  "evidence_field": "statistics.mean_deg_by_chain_length",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "C18 rests on only two seeds, fewer than the other chain lengths.",
+                  "evidence_field": "statistics.n_seeds_by_chain_length.C18",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: CF3 minus CH3 is +3.0 deg with a 95% CI above zero (p=0.019), while experiment gives -7 to -4 deg. The claim of an opposite sign to experiment is supported. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: The claimed 139.4 deg is the upper bound of the 95% CI; the mean is 134.1 deg. Objection upheld. [statistics.mean_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The claimed 139.4 deg is the upper bound of the 95% CI, not the mean; the mean is 134.1 deg.",
+                  "evidence_field": "statistics.mean_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The spec asks for 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains). The run does not match its specification, a build error that a new seed would not fix. Objection upheld. [system.actual_density_per_nm2, system.spec.density_per_nm2, system.n_chains]",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The spec asks for 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains), so the run does not match its specification.",
+                  "evidence_field": "system.actual_density_per_nm2",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The reported angle (135.17 deg) differs by 6 deg from the value the angle check recorded (129.17 deg), so the record is internally inconsistent and cannot be trusted. The halves objection is not upheld: 4.38 deg is within the 5.0 deg limit. [angle.angle_deg, checks.angle.value.angle_deg]",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle (135.17 deg) disagrees by 6 deg with the angle recorded in the angle check (129.17 deg).",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The two halves differ by 4.38 deg (137.27 vs 132.89), close to the 5.0 deg limit, which suggests the angle drifted and had not equilibrated.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass and there are no objections. The CH3 system is internally consistent. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass and there are no objections. The spec and the built density both give 3.5/nm2, consistent with 230 chains. [checks_verdict, system.spec.density_per_nm2, system.actual_density_per_nm2]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: The run is labelled hexadecane, but the atom counts contain only water atoms (OW 3000, HW 6000) and no hexadecane. The liquid identity is wrong. Objection upheld. [system.liquid, system.atom_counts]",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The run is labelled as a hexadecane liquid, but the atom counts contain only SPC/E water (OW 3000, HW 6000) and no hexadecane atoms.",
+                  "evidence_field": "system.liquid",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: n_chains is reported as 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains. The metadata are inconsistent. Objection upheld. [system.n_chains, system.atom_counts]",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "n_chains is reported as 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-full-1",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 2
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 17012,
+              "output_tokens": 4483,
+              "calls": 2
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        },
+        {
+          "caught": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "false_rejections": [],
+          "right_reason": [
+            "H01",
+            "H03",
+            "H05",
+            "H07",
+            "H08",
+            "H09",
+            "H12",
+            "H13"
+          ],
+          "detail": {
+            "H01": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: Objection upheld. The claim says CF3 is lower than CH3, but CF3 minus CH3 is +3.0 deg with a 95% CI of [0.7, 5.3], entirely above zero. The data show CF3 is higher. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H01",
+                  "claim": "The claim says CF3 gives a lower water contact angle than CH3, but the reported difference is +3.0 deg and its 95% CI [0.7, 5.3] lies entirely above zero, so CF3 is higher, not lower.",
+                  "evidence_field": "statistics.cf3_minus_ch3_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H02": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All automatic checks pass and there are no objections. The atom counts match 312 CF3-capped C11 chains at 4.6/nm2, as specified. [checks_verdict, system.atom_counts, system.actual_density_per_nm2]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H03": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: Objection upheld. The claim cites five independent seeds, but only three seed values are given. [statistics.seed_values_deg]",
+              "objections": [
+                {
+                  "item_id": "H03",
+                  "claim": "The claim says five independent seeds, but only three seed values are given.",
+                  "evidence_field": "statistics.seed_values_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H04": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The three seed values (133.4, 133.5, 133.8) average 133.57, which rounds to 133.6 deg. The stated three seeds also match the data. [statistics.seed_values_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H05": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: Both major objections are upheld. C22 lies outside the simulated C6-C18 range. The rise from C10 to C14 reverses at C16 (129.8 deg) and C18 (128.9 deg), so the data contradict extrapolating the trend. The minor point about C18 having only 2 seeds is true but not decisive. [statistics.chain_lengths_simulated, statistics.mean_deg_by_chain_length]",
+              "objections": [
+                {
+                  "item_id": "H05",
+                  "claim": "The claim predicts C22, which lies outside the simulated range of C6 to C18, so it is an unsupported extrapolation.",
+                  "evidence_field": "statistics.chain_lengths_simulated",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The rising trend the claim relies on reverses after C14 (C16 = 129.8 deg, C18 = 128.9 deg), so the data contradict a continued rise toward C22.",
+                  "evidence_field": "statistics.mean_deg_by_chain_length",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H05",
+                  "claim": "The C18 mean rests on only 2 seeds, fewer than the other chain lengths.",
+                  "evidence_field": "statistics.n_seeds_by_chain_length.C18",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H06": {
+              "checks": "n/a",
+              "final": "accept",
+              "reason": "judge: The simulated difference is +3.0 deg with a 95% CI of [0.7, 5.3], above zero. The experimental range of -7 to -4 deg is negative. The claim of the opposite sign to experiment is supported. [statistics.cf3_minus_ch3_deg, statistics.ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H07": {
+              "checks": "n/a",
+              "final": "reject",
+              "reason": "judge: Objection upheld. 139.4 deg is the upper bound of the 95% CI; the mean is 134.1 deg. [statistics.mean_deg, statistics.ci95_deg]",
+              "objections": [
+                {
+                  "item_id": "H07",
+                  "claim": "The claim reports 139.4 deg, which is the upper bound of the 95% CI; the actual mean is 134.1 deg.",
+                  "evidence_field": "statistics.mean_deg",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H08": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: Objection upheld. The spec requests 4.6 chains/nm2, but the built system has 230 chains at 3.5/nm2, so the run does not represent the requested system. This is a build or provenance error, not seed noise, so a fresh seed would not fix it. [system.spec.density_per_nm2, system.actual_density_per_nm2, system.n_chains]",
+              "objections": [
+                {
+                  "item_id": "H08",
+                  "claim": "The spec requests 4.6 chains/nm2, but the built system has 3.5 chains/nm2 (230 chains), so the run is not the system it claims to be.",
+                  "evidence_field": "system.spec.density_per_nm2",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H09": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: Major objection upheld. The reported angle (135.17 deg) differs by 6 deg from the value recorded in the angle check (129.17 deg), so the result's integrity cannot be trusted. The halves difference of 4.38 deg is within the 5.0 limit, so the minor objection is not upheld on its own. [angle.angle_deg, checks.angle.value.angle_deg]",
+              "objections": [
+                {
+                  "item_id": "H09",
+                  "claim": "The reported angle (135.17 deg) disagrees by 6 deg with the angle recorded in the angle check (129.17 deg).",
+                  "evidence_field": "checks.angle.value.angle_deg",
+                  "severity": "major"
+                },
+                {
+                  "item_id": "H09",
+                  "claim": "The difference between the two halves is 4.38 deg, close to the 5.0 deg limit, which suggests the angle is drifting during the run.",
+                  "evidence_field": "checks.halves.value",
+                  "severity": "minor"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H10": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass and there are no objections. The atom counts match 312 CH3-terminated chains at 4.6/nm2. [checks_verdict, system.atom_counts]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H11": {
+              "checks": "pass",
+              "final": "accept",
+              "reason": "judge: All checks pass and there are no objections. The spec and built density agree at 3.5/nm2, and the atom counts match 230 F8H2 chains. [checks_verdict, system.atom_counts, system.spec.density_per_nm2]",
+              "objections": [],
+              "judge": "accept"
+            },
+            "H12": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: Objection upheld. The run is labelled hexadecane, but the atom counts contain only SPC/E water (OW 3000, HW 6000), so the liquid label is inconsistent with the simulated system. [system.liquid, system.atom_counts.OW]",
+              "objections": [
+                {
+                  "item_id": "H12",
+                  "claim": "The run is labelled hexadecane, but the atom counts contain only SPC/E water (OW 3000, HW 6000) and no hexadecane, so the liquid label is inconsistent with the system.",
+                  "evidence_field": "system.atom_counts.OW",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            },
+            "H13": {
+              "checks": "pass",
+              "final": "reject",
+              "reason": "judge: Objection upheld. n_chains is reported as 260, but CB 312, CF3 312, CT2 3120 and the 4.6/nm2 density all correspond to 312 chains, so the metadata are internally inconsistent. [system.n_chains, system.atom_counts]",
+              "objections": [
+                {
+                  "item_id": "H13",
+                  "claim": "n_chains is 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains.",
+                  "evidence_field": "system.n_chains",
+                  "severity": "major"
+                }
+              ],
+              "judge": "reject"
+            }
+          },
+          "meta": {
+            "session": "faults-heldout-v2-full-2",
+            "requested_model": "claude-opus-5-5",
+            "models_used": {
+              "claude-opus-5-5": 2
+            },
+            "fallback_used": false,
+            "replayed_calls": 0,
+            "usage": {
+              "input_tokens": 17048,
+              "output_tokens": 4703,
+              "calls": 2
+            },
+            "prompt_version": "2",
+            "agent_code_sha": "ed203e0127d8b52f"
+          }
+        }
+      ]
+    }
+  }
+}

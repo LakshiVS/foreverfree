@@ -1,6 +1,6 @@
 {
   "_doc": "Automatic run checks (tools/checks.py). Locked: changed only by a human, with a PROTOCOL.md changelog entry, then `python -m tools.lock update`. Starting values from requirements section 4.",
-  "protocol_version": "0.3.1",
+  "protocol_version": "0.4.2",
   "temperature_K": 300.0,
   "temperature_tol_K": 5.0,
   "halves_max_diff_deg": 5.0,

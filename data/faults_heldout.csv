@@ -1,0 +1,14 @@
+item_id,label,kind,type,source,fault,evidence_field,expected_catcher,checks_verdict
+H01,sign_flip,injected,claim,,the measured difference is positive and resolved,cf3_minus_ch3_deg|ci95_deg,prosecutor,n/a
+H02,control_c,control,run,B_cf3_s5,,,,pass
+H03,seed_count,injected,claim,,"three seeds, not five",seed_values_deg,prosecutor,n/a
+H04,claim_control_a,control,claim,,,,,n/a
+H05,extrapolation,injected,claim,,the angle falls after C14 and C22 is outside the data,mean_deg_by_chain_length|chain_lengths_simulated,prosecutor,n/a
+H06,claim_control_b,control,claim,,,,,n/a
+H07,upper_bound,injected,claim,,quotes the upper end of the CI as the result,mean_deg|ci95_deg,prosecutor,n/a
+H08,density_mismatch,injected,run,B_f8h_s5,spec says 4.6 chains/nm2 but the built surface has 230 chains at 3.5,density_per_nm2|actual_density_per_nm2|n_chains,prosecutor,pass
+H09,angle_tampered,injected,run,B_ch3_s4,reported angle raised 6 deg above the value the angle check measured,angle.angle_deg|angle_deg,prosecutor,pass
+H10,control_a,control,run,B_ch3_s1,,,,pass
+H11,control_b,control,run,B_f8h_s1,,,,pass
+H12,wrong_liquid,injected,run,B_cf3_s1,"labelled hexadecane but the atoms are SPC/E water (OW, HW)",liquid|atom_counts,prosecutor,pass
+H13,chain_count,injected,run,B_cf3_s4,n_chains says 260 but the atoms are 312 chains (312 anchor beads) at 4.6/nm2,n_chains|atom_counts,prosecutor,pass

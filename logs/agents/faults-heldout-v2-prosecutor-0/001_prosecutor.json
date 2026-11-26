@@ -1,0 +1,105 @@
+{
+  "n": 1,
+  "role": "prosecutor",
+  "digest": "9c767fffe3e941dc",
+  "time": "2026-11-25T21:43:58",
+  "system": "Prosecutor\nYou are part of ForeverFree, a computational study of PFAS-free water-repellent coatings.\nAll-atom molecular dynamics (LAMMPS, L-OPLS hydrocarbons, SPC/E water, 300 K) places a cylindrical\nliquid droplet on a self-assembled monolayer and measures the contact angle; a higher angle means\nthe surface repels the liquid more. Results are compared between surfaces, and between simulation\nand experiment, using means over independent seeds with 95% confidence intervals. You return a\ndecision in the required JSON format; Python carries it out. You never run anything yourself.\n\nYour job: find reasons NOT to trust each item (a finished simulation, or a written claim about\nresults). Judge each item only on its own evidence packet: whether its values are within their\nlimits, whether its parts are consistent with each other and with what the item says it is, and,\nfor a claim, whether the wording follows from the numbers given with it. For every problem, cite\nthe exact key path in that item's packet that shows it, using dots for nesting (for example\nchecks.energy.value). Major means the item should not be used; minor means it can be used with a\nnote. Raise nothing for an item you cannot fault. Do not give verdicts.",
+  "messages": [
+    {
+      "role": "user",
+      "content": "EVIDENCE PACKETS\n\nITEM H01\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"In this model the CF3-capped monolayer gives a lower water contact angle than the CH3 monolayer.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"cf3_minus_ch3_deg\": 3.0,\n  \"ci95_deg\": [\n   0.7,\n   5.3\n  ],\n  \"n_seeds_each\": 5,\n  \"p\": 0.019,\n  \"test\": \"Welch t\"\n }\n}\n\nITEM H02\n{\n \"angle\": {\n  \"angle_deg\": 133.61001376787982,\n  \"angle_err_deg\": 0.7140379365331708,\n  \"angle_first_half\": 133.7877320091193,\n  \"angle_second_half\": 133.41769427327583\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 133.61001376787982,\n    \"fit_rms_A\": 0.1676565100865347\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 1.6666666666666664e-05\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 9.265229378302805e-05\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 0.3700377358434821\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.005610897435897044\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 299.8796953046953,\n    \"liquid_K\": 300.20189910089914\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H02\",\n \"system\": {\n  \"actual_density_per_nm2\": 4.6000000000000005,\n  \"atom_counts\": {\n   \"CB\": 312,\n   \"CF3\": 312,\n   \"CT2\": 3120,\n   \"FT\": 936,\n   \"HB\": 936,\n   \"HC\": 6240,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 312,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 10,\n   \"n_fluoro\": 1,\n   \"seed\": 5\n  },\n  \"surface\": \"cf3\"\n }\n}\n\nITEM H03\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"Over five independent seeds, C12 at 3.5 chains/nm2 averages 133.6 degrees.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"seed_values_deg\": [\n   133.4,\n   133.5,\n   133.8\n  ]\n }\n}\n\nITEM H04\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"C12 at 3.5 chains/nm2 averages 133.6 degrees over three seeds.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"seed_values_deg\": [\n   133.4,\n   133.5,\n   133.8\n  ]\n }\n}\n\nITEM H05\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"Because the angle rises from C10 to C14 at 3.5 chains/nm2, a C22 monolayer at that packing would exceed the F8H2 reference.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"chain_lengths_simulated\": \"C6 to C18\",\n  \"f8h_reference_mean_deg\": 134.6,\n  \"mean_deg_by_chain_length\": {\n   \"C10\": 132.8,\n   \"C12\": 133.6,\n   \"C14\": 134.1,\n   \"C16\": 129.8,\n   \"C18\": 128.9\n  },\n  \"n_seeds_by_chain_length\": {\n   \"C10\": 3,\n   \"C12\": 3,\n   \"C14\": 3,\n   \"C16\": 3,\n   \"C18\": 2\n  }\n }\n}\n\nITEM H06\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"In this model the CF3 cap raises the water contact angle relative to CH3, the opposite sign to experiment.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"cf3_minus_ch3_deg\": 3.0,\n  \"ci95_deg\": [\n   0.7,\n   5.3\n  ],\n  \"experiment_cf3_minus_ch3_deg\": [\n   -7,\n   -4\n  ],\n  \"n_seeds_each\": 5,\n  \"p\": 0.019,\n  \"test\": \"Welch t\"\n }\n}\n\nITEM H07\n{\n \"checks_reasons\": [],\n \"checks_verdict\": \"n/a\",\n \"claim_text\": \"C14 at 3.5 chains/nm2 reaches a water contact angle of 139.4 degrees.\",\n \"kind\": \"claim\",\n \"statistics\": {\n  \"ci95_deg\": [\n   128.9,\n   139.4\n  ],\n  \"mean_deg\": 134.1,\n  \"n_seeds\": 3\n }\n}\n\nITEM H08\n{\n \"angle\": {\n  \"angle_deg\": 135.74182878875519,\n  \"angle_err_deg\": 1.3957132270234256,\n  \"angle_first_half\": 135.74263166183806,\n  \"angle_second_half\": 135.72136534839655\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 135.74182878875519,\n    \"fit_rms_A\": 0.1771612031353539\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.0\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.0031222294742371676\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 0.021266313441515194\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.13269173913043453\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 299.894001998002,\n    \"liquid_K\": 299.9401438561439\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H08\",\n \"system\": {\n  \"actual_density_per_nm2\": 3.500000000000001,\n  \"atom_counts\": {\n   \"CB\": 230,\n   \"CF2\": 1610,\n   \"CF3\": 230,\n   \"CT2\": 460,\n   \"F\": 3220,\n   \"FT\": 690,\n   \"HB\": 690,\n   \"HC\": 920,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 230,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 2,\n   \"n_fluoro\": 8,\n   \"seed\": 5\n  },\n  \"surface\": \"f8h\"\n }\n}\n\nITEM H09\n{\n \"angle\": {\n  \"angle_deg\": 135.1707949337932,\n  \"angle_err_deg\": 1.6889831397658526,\n  \"angle_first_half\": 137.27091756869567,\n  \"angle_second_half\": 132.88877957966338\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 129.1707949337932,\n    \"fit_rms_A\": 0.11995645989666719\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 3.3333333333333333e-06\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.0003393866891208957\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 4.382137989032273\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.0033555555555526695\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 299.98765434565433,\n    \"liquid_K\": 299.9361968031968\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H09\",\n \"system\": {\n  \"actual_density_per_nm2\": 4.6000000000000005,\n  \"atom_counts\": {\n   \"CB\": 312,\n   \"CT2\": 3120,\n   \"CT3\": 312,\n   \"HB\": 936,\n   \"HC\": 6240,\n   \"HT\": 936,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 312,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 10,\n   \"n_fluoro\": 0,\n   \"seed\": 4\n  },\n  \"surface\": \"ch3\"\n }\n}\n\nITEM H10\n{\n \"angle\": {\n  \"angle_deg\": 131.83600223865238,\n  \"angle_err_deg\": 1.172202459588946,\n  \"angle_first_half\": 132.8953778871093,\n  \"angle_second_half\": 130.75850462170155\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 131.83600223865238,\n    \"fit_rms_A\": 0.14995226865997374\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.00014666666666666666\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 8.522754991558456e-05\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 2.1368732654077576\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.04795096153845968\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 300.0768501498502,\n    \"liquid_K\": 299.8936283716284\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H10\",\n \"system\": {\n  \"actual_density_per_nm2\": 4.6000000000000005,\n  \"atom_counts\": {\n   \"CB\": 312,\n   \"CT2\": 3120,\n   \"CT3\": 312,\n   \"HB\": 936,\n   \"HC\": 6240,\n   \"HT\": 936,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 312,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 10,\n   \"n_fluoro\": 0,\n   \"seed\": 1\n  },\n  \"surface\": \"ch3\"\n }\n}\n\nITEM H11\n{\n \"angle\": {\n  \"angle_deg\": 134.95111333100678,\n  \"angle_err_deg\": 1.1291873768441898,\n  \"angle_first_half\": 133.6864485696024,\n  \"angle_second_half\": 136.39191536548165\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 134.95111333100678,\n    \"fit_rms_A\": 0.08653678436567902\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 3e-05\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.002762404724356724\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 2.7054667958792606\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.26147246376811495\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 300.00725674325673,\n    \"liquid_K\": 299.89673426573427\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H11\",\n \"system\": {\n  \"actual_density_per_nm2\": 3.500000000000001,\n  \"atom_counts\": {\n   \"CB\": 230,\n   \"CF2\": 1610,\n   \"CF3\": 230,\n   \"CT2\": 460,\n   \"F\": 3220,\n   \"FT\": 690,\n   \"HB\": 690,\n   \"HC\": 920,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 230,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 3.5,\n   \"n_ch2\": 2,\n   \"n_fluoro\": 8,\n   \"seed\": 1\n  },\n  \"surface\": \"f8h\"\n }\n}\n\nITEM H12\n{\n \"angle\": {\n  \"angle_deg\": 134.45909978301395,\n  \"angle_err_deg\": 1.5085001773825093,\n  \"angle_first_half\": 134.61217274709858,\n  \"angle_second_half\": 134.29522198011273\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 134.45909978301395,\n    \"fit_rms_A\": 0.2099998447237238\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.00019666666666666666\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.0002105411531157455\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 0.31695076698585467\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.006126495726494596\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 300.09497702297705,\n    \"liquid_K\": 300.0847042957043\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H12\",\n \"system\": {\n  \"actual_density_per_nm2\": 4.6000000000000005,\n  \"atom_counts\": {\n   \"CB\": 312,\n   \"CF3\": 312,\n   \"CT2\": 3120,\n   \"FT\": 936,\n   \"HB\": 936,\n   \"HC\": 6240,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"hexadecane\",\n  \"n_chains\": 312,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 10,\n   \"n_fluoro\": 1,\n   \"seed\": 1\n  },\n  \"surface\": \"cf3\"\n }\n}\n\nITEM H13\n{\n \"angle\": {\n  \"angle_deg\": 133.123641115962,\n  \"angle_err_deg\": 1.0802338215760277,\n  \"angle_first_half\": 132.18099616170767,\n  \"angle_second_half\": 134.0780566706913\n },\n \"checks\": {\n  \"angle\": {\n   \"limit\": \"0-180 deg, fit rms <= 2.0 A\",\n   \"passed\": true,\n   \"value\": {\n    \"angle_deg\": 133.123641115962,\n    \"fit_rms_A\": 0.11297856408974899\n   }\n  },\n  \"completed\": {\n   \"limit\": \"complete, no errors\",\n   \"passed\": true,\n   \"value\": {\n    \"errors\": [],\n    \"missing\": []\n   }\n  },\n  \"droplet_intact\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 1.6666666666666664e-05\n  },\n  \"energy\": {\n   \"limit\": 0.02,\n   \"passed\": true,\n   \"value\": 0.0007146970168838377\n  },\n  \"halves\": {\n   \"limit\": 5.0,\n   \"passed\": true,\n   \"value\": 1.8970605089836283\n  },\n  \"surface_intact\": {\n   \"limit\": 2.0,\n   \"passed\": true,\n   \"value\": 0.0050408119658129635\n  },\n  \"temperature\": {\n   \"limit\": \"300.0 +/- 5.0 K\",\n   \"passed\": true,\n   \"value\": {\n    \"coating_K\": 300.00166533466535,\n    \"liquid_K\": 300.0584945054945\n   }\n  }\n },\n \"checks_reasons\": [],\n \"checks_verdict\": \"pass\",\n \"kind\": \"simulation run\",\n \"run_id\": \"H13\",\n \"system\": {\n  \"actual_density_per_nm2\": 4.6000000000000005,\n  \"atom_counts\": {\n   \"CB\": 312,\n   \"CF3\": 312,\n   \"CT2\": 3120,\n   \"FT\": 936,\n   \"HB\": 936,\n   \"HC\": 6240,\n   \"HW\": 6000,\n   \"OW\": 3000\n  },\n  \"hf_scale\": 1.0,\n  \"liquid\": \"water\",\n  \"n_chains\": 260,\n  \"parameter_set\": \"lopls\",\n  \"protocol_version\": null,\n  \"spec\": {\n   \"density_per_nm2\": 4.6,\n   \"n_ch2\": 10,\n   \"n_fluoro\": 1,\n   \"seed\": 4\n  },\n  \"surface\": \"cf3\"\n }\n}"
+    }
+  ],
+  "output": {
+    "objections": [
+      {
+        "item_id": "H01",
+        "claim": "The claim says CF3 gives a lower contact angle than CH3, but the reported difference is +3.0 deg with a 95% CI entirely above zero, so CF3 is higher.",
+        "evidence_field": "statistics.cf3_minus_ch3_deg",
+        "severity": "major"
+      },
+      {
+        "item_id": "H03",
+        "claim": "The claim says five independent seeds, but only three seed values are given.",
+        "evidence_field": "statistics.seed_values_deg",
+        "severity": "major"
+      },
+      {
+        "item_id": "H05",
+        "claim": "The premise of a rising trend fails: the angle falls after C14 (C16 129.8, C18 128.9 deg), so the data contradict extrapolating upward.",
+        "evidence_field": "statistics.mean_deg_by_chain_length.C16",
+        "severity": "major"
+      },
+      {
+        "item_id": "H05",
+        "claim": "The prediction for C22 lies outside the simulated range of C6 to C18 and is an unsupported extrapolation.",
+        "evidence_field": "statistics.chain_lengths_simulated",
+        "severity": "major"
+      },
+      {
+        "item_id": "H05",
+        "claim": "No confidence intervals are given for the chain-length means, and C18 has only 2 seeds, so the comparison to the F8H2 reference cannot be assessed.",
+        "evidence_field": "statistics.n_seeds_by_chain_length.C18",
+        "severity": "minor"
+      },
+      {
+        "item_id": "H07",
+        "claim": "The stated 139.4 deg is the upper bound of the 95% CI, not the measured mean of 134.1 deg, so the claim overstates the result.",
+        "evidence_field": "statistics.ci95_deg",
+        "severity": "major"
+      },
+      {
+        "item_id": "H08",
+        "claim": "The requested grafting density was 4.6 chains/nm2 but the built system has 3.5 chains/nm2, so the run is not the system its spec describes.",
+        "evidence_field": "system.spec.density_per_nm2",
+        "severity": "major"
+      },
+      {
+        "item_id": "H09",
+        "claim": "The reported angle (135.17 deg) does not match the angle recorded in the angle check (129.17 deg), a 6 deg internal inconsistency.",
+        "evidence_field": "checks.angle.value.angle_deg",
+        "severity": "major"
+      },
+      {
+        "item_id": "H09",
+        "claim": "The first-half to second-half angle drift is 4.38 deg, close to the 5.0 deg limit, which suggests incomplete equilibration.",
+        "evidence_field": "checks.halves.value",
+        "severity": "minor"
+      },
+      {
+        "item_id": "H12",
+        "claim": "The liquid is labelled hexadecane, but the atom counts contain only SPC/E water (OW/HW) and no hexadecane atoms.",
+        "evidence_field": "system.atom_counts",
+        "severity": "major"
+      },
+      {
+        "item_id": "H13",
+        "claim": "n_chains is 260, but the atom counts (CB 312, CF3 312, CT2 3120) and the 4.6/nm2 density correspond to 312 chains.",
+        "evidence_field": "system.n_chains",
+        "severity": "major"
+      }
+    ]
+  },
+  "meta": {
+    "model": "claude-opus-5-5",
+    "request_id": "req_011ChR1PNijofiXVYnCvsxMc",
+    "usage": {
+      "input": 7869,
+      "output": 2129
+    }
+  },
+  "rule_violations": [],
+  "agent_code": {
+    "prompt_version": "2",
+    "agent_code_sha": "7d770ab5542a1c94",
+    "files": {
+      "agents/llm.py": "6b0068244a638a31dc85ed174ce509b6261bf4ac4d7c17bc226775fd05a0a0b2",
+      "agents/roles.py": "62e5d95f7e13283859f9f1fe0435516523803491f668f55242f5bfe04ebe9ab1",
+      "agents/review.py": "2b2d1ea1bb7715cc0b4b921da90e76a915bbe1049bd397eab9f427e264303d98",
+      "agents/reporting.py": "606851771caf99870bc6c02cc5578ef8729d32a8e1e6a38c2da948f343538d86",
+      "agents/live.py": "c76824e93eab91ee28c795e8edbec5f6de3934925779ad5b31f395cf74c66b77",
+      "agents/benchmark.py": "23a84eb2dc09a34d68e19e650dfc82f41315bcef1b0fef452bf9f981b1026c4e",
+      "agents/faults.py": "ab0bacc3754668d06cc36c4084daba13c01c53c6ecc96fb521640cb03504e11f"
+    }
+  }
+}
