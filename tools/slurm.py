@@ -30,13 +30,15 @@ def read_list(list_file: Path) -> list[str]:
     return lines
 
 
-def submit(list_file: Path, time: str = "08:00:00", dry_run: bool = False) -> str:
+def submit(list_file: Path, time: str = "08:00:00", dry_run: bool = False, gpu_type: str | None = None) -> str:
     runs = read_list(list_file)
     done = [r for r in runs if (ROOT / r / "log.lammps").exists()]
     if done:
         raise SystemExit(f"already started, never resubmit in place: {done}")
-    cmd = ["sbatch", "--parsable", f"--time={time}", f"--array=0-{len(runs) - 1}%{MAX_CONCURRENT}",
-           ARRAY_SCRIPT, str(list_file)]
+    cmd = ["sbatch", "--parsable", f"--time={time}", f"--array=0-{len(runs) - 1}%{MAX_CONCURRENT}"]
+    if gpu_type:  # overrides the script's --gres=gpu:1, e.g. to keep runs off a suspect GPU model
+        cmd.append(f"--gres=gpu:{gpu_type}:1")
+    cmd += [ARRAY_SCRIPT, str(list_file)]
     if dry_run:
         print(" ".join(cmd))
         return ""
@@ -76,13 +78,14 @@ def main(argv=None):
     s.add_argument("list_file", type=Path)
     s.add_argument("--time", default="08:00:00")
     s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--gpu-type", help="request one GPU model, e.g. v100")
     p = sub.add_parser("poll")
     p.add_argument("job")
     c = sub.add_parser("collect")
     c.add_argument("list_file", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "submit":
-        submit(a.list_file, a.time, a.dry_run)
+        submit(a.list_file, a.time, a.dry_run, a.gpu_type)
     elif a.cmd == "poll":
         poll(a.job)
     else:
