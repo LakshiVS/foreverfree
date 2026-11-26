@@ -169,6 +169,8 @@ def figures() -> None:
         if np.isfinite(val):
             dark = (val - vmin) / max(vmax - vmin, 1e-9) > 0.45
             ax.text(k, r, f"{val:.1f}", ha="center", va="center", fontsize=9, color="#ffffff" if dark else INK)
+        else:  # no passed run: every seed and its replacement crashed (docs/human-decisions.md)
+            ax.text(k, r, "set-up\nfailure", ha="center", va="center", fontsize=8, color=INK2)
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_xticks(np.arange(-0.5, len(lengths)), minor=True)
