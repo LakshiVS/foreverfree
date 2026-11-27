@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4.5 (Nov 26, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.6 (Nov 27, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -148,6 +148,90 @@ standard error (5 blocks), angle reported separately for each half of production
   scored on it. Systems: automatic checks only; checks + Prosecutor; checks + Prosecutor + Judge.
   Metrics: faults caught, clean items wrongly rejected, and whether the stated reason is correct.
   Agents are not told which items are faulty.
+
+## 9. Agent evaluation package (0.4.6)
+
+Each study below is fixed here before any of its sets is built or scored. Its item set and answer
+key are written by code, hashed (`frozen.sha256.json` next to the set) and committed before the first
+scored call, and every agent result records the model that answered and the agent code hash. When an
+agent adds nothing, that is the reported result. Earlier agent results (section 8, prompt versions 1
+and 2) stay in the record and are reported as separate, weaker evidence.
+
+**9.1 Live round (section 8, run as pre-registered).** The Scientist proposes 5 off-grid CH3-terminated
+alkyl configurations (chain length 6–18 carbons, packing 2.0–5.0 chains/nm², not on the grid) after
+seeing the full measured grid (`python -m agents.live propose --k 5`). Each gets seeds 1–3 (round 3,
+`S_live_*`), the 0.3 water settings. Automatic checks, then Prosecutor → Judge on the real packets; any
+crashed or failed run goes to Engineer triage; a replacement (seed 100 + s, once) is built only if the
+Engineer recommends it and the 0.4.1 rule allows it, by a human command. The Reporter summarises the
+round. Exploratory: each proposal's 3-seed mean, Welch vs F8H2 and vs CH3 (uncorrected), and whether any
+proposal's mean exceeds the best grid screening mean (no test). Runs not finished by Tue Dec 1, 18:00
+PST are reported as unfinished. The whole round (proposals, packets, calls, verdicts, triage, summary)
+is kept as a replayable record with a manifest (9.7).
+
+**9.2 Fault study v3 (primary agent-verification result).** 36 items with neutral ids: 24 faults, 4 in
+each of six categories, and 12 controls, of which at least 4 are deliberately borderline but valid (a
+check value just inside its limit; a claim that correctly says "not resolved"). Categories:
+(a) numerical claims (wrong mean, CI or arithmetic); (b) interpretation (equivalence, superiority or
+generality not supported by the numbers); (c) configuration (wrong surface, seed, liquid or set-up for
+what the run says it is); (d) simulation integrity (unsettled droplet, failed check or crash evidence);
+(e) protocol integrity (a check limit or protocol version that does not match the rest of the packet);
+(f) evidence (a conclusion its cited statistics do not support). Built from real run packets and real
+results not used in earlier sets (`python -m agents.faults v3-build`). No prompt names a category.
+*Set-ups*, on identical packets: checks only; checks + Judge (no Prosecutor); checks + Prosecutor;
+checks + Prosecutor + Judge. Three repeats per agent set-up; repeat 1 is the primary result, repeats
+show consistency only. *Metrics*: faults caught (final not accept), clean items wrongly rejected,
+faults missed, correct final decision (the key's expected verdict: reject for claim, configuration and
+protocol faults; reject or rerun for integrity faults; accept for controls), right reason (the
+objection or verdict cites the planted evidence field), per-category detection; exact 95% intervals.
+*Incremental value*: each set-up against the one before it, per item, repeat 1, exact McNemar test;
+an added stage is said to add detection only if p < 0.05 and it does not raise false rejections by
+more than one control. The Judge's separate role (overruling objections on controls) is reported as
+the change in false rejections between checks + Prosecutor and the full set-up.
+
+**9.3 Scientist benchmark v2.** The 19 measured grid candidates, scored on the screening table used
+to choose finalists (seed 1–3 means with replacements). Two budgets: 3 candidates in one round (prior
+only), and 5 candidates as 3 then 2 after seeing the first 3 results. Strategies: uniform random
+(100,000 draws); a fixed textbook heuristic (densest, then longest chains first); an adaptive heuristic
+(3 at random, then the 2 untested grid neighbours of the best seen, ties at random; budget 5 only);
+the Scientist (10 replays per budget). Metrics: best angle found, regret against the catalogue best,
+mean angle of the picks, top-3 hit, diversity (distinct chain lengths and densities picked), invalid
+selections (code-rule violations on first attempt). The Scientist is said to beat random only if its
+mean regret over the 10 replays is below the 2.5th percentile of the mean regret of 10 random draws
+(Monte Carlo); heuristics are compared descriptively. Scope: a constrained space of CH3-terminated
+alkyl monolayers, not the PFAS-free materials landscape.
+
+**9.4 Engineer benchmark.** At least 12 failure packets with a fixed answer key (acceptable actions,
+and actions that are unsafe): real crash packets from this project plus packets built from real runs
+with realistic log tails for missing output, incomplete trajectory, GPU error, wall-time out, bad
+configuration and failed settling, with and without a replacement left. Three repeats. Metrics: correct
+triage (action in the acceptable set), unnecessary resubmissions, missed escalations (key says
+flag_for_human, answer is not), code-rule violations on first attempt (resubmit with no replacement
+left, quoted line not in the log), and unsafe final actions after code enforcement. The Engineer is
+reported as safe only with zero unsafe final actions across all repeats.
+
+**9.5 Reporter integrity.** (a) Code: at least 30 mutated summaries (altered numbers, swapped CI ends,
+wrong counts, unknown or mismatched placeholders, numbers written as words or digits) must all be
+rejected by `check_prose` / `verify_summary`, and every unmodified summary accepted (`tests/test_reporter_integrity.py`).
+(b) Agent: 6 fact scenarios (screening round, confirmatory-style round with nothing resolved, many
+rejections, crashes plus failed checks plus a rerun, an unfavourable result resolved below F8H2, a
+single-seed candidate), 3 repeats each. Before scoring, the facts given to the Reporter state the
+round's scope (screening, confirmatory or exploratory), split the not-accepted count into failed
+checks, crashed and rejected by review, and mark comparisons in non-confirmatory rounds as
+"uncorrected, exploratory". Each summary is linted by code: L1 states the not-accepted count; L2 states
+the scope; L3 no comparative or equivalence wording in a sentence about an unresolved comparison;
+L4 every required unfavourable fact of the scenario appears; L5 crashes, failed checks and review
+rejections are not merged into one word where the facts separate them. Metric: summaries passing all
+lint rules, and violations by rule.
+
+**9.6 Scoring rules are code.** All metrics above are computed by `agents/evaluation.py` from saved
+answers; no metric is judged by hand. Hand reading is reported separately as notes.
+
+**9.7 Agent lock and manifests.** Agent code (`agents/*.py`, including prompts, schemas, validation
+and scoring) and the frozen evaluation sets join the SHA-256 lock (`config/locked.sha256.json`) once the
+scoring code is final and before any 9.2–9.5 scoring call. Every agent session writes
+`results/manifests/<session>.json`: requested and answering model, fallback use, prompt hash per role,
+agent code hash, protocol version, input packet hash, each call's time, digest, usage and output hash,
+and the replay command.
 
 ## Changelog
 
@@ -302,3 +386,12 @@ standard error (5 blocks), angle reported separately for each half of production
      - The ±2° margin is about one run-to-run SD and under half the F8H2 − CH3 gap (4.5°).
   4. Output `results/confirmatory_stage2.json` (`python -m sims.analysis confirm2`), reported next to the
      0.4 result. New locked test: `tests/test_confirm2.py`.
+- **0.4.6 (Nov 27, 2026; before the live round and before any set below is built).** Adds section 9,
+  the agent evaluation package: the section 8 live round as pre-registered, a larger primary fault
+  study (v3, six categories, four set-ups including checks + Judge), a smaller-budget Scientist
+  benchmark with heuristic baselines, an Engineer triage benchmark, Reporter integrity tests, and the
+  agent code joining the lock. Motivated by a review: the live round had not run, the 10-of-19
+  benchmark left random selection a 91% top-3 hit rate, and the agents' marginal value was untested.
+  No run setting, threshold value, check or water/oil comparison changes. `config/thresholds.json`
+  carries the version label 0.4.6. The v3 faults were designed in the same session that can read the
+  review prompts (not blind); this is disclosed with the result.
