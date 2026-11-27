@@ -1,0 +1,14 @@
+runs/B_ch3_s6
+runs/B_ch3_s7
+runs/B_ch3_s8
+runs/B_ch3_s9
+runs/B_ch3_s10
+runs/B_ch3_s11
+runs/B_ch3_s12
+runs/B_f8h_s6
+runs/B_f8h_s7
+runs/B_f8h_s8
+runs/B_f8h_s9
+runs/B_f8h_s10
+runs/B_f8h_s11
+runs/B_f8h_s12
