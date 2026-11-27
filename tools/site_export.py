@@ -142,6 +142,30 @@ def cmd_carc(a):
     cmd_results(a)
 
 
+def _traj_info(run):
+    """Run shown for a trajectory; for oil, that run's own angle and whether it settled under
+    the protocol rule (results/oil_followup.json). No oil mean or comparison is implied."""
+    info = {"run": run, "pilot": run.startswith("H_")}
+    for surf in ((_load("oil_followup") or {}).get("surfaces", {})).values():
+        for r in surf.get("runs", []):
+            if r["run"] == run:
+                info.update(angle=_r(r.get("angle_deg")), status=r.get("status"))
+    return info
+
+
+def _mci(vals):
+    vals = [float(v) for v in vals]
+    n = len(vals)
+    if not n:
+        return None
+    m = float(np.mean(vals))
+    if n < 2:
+        return {"mean": _r(m), "ci": None, "n": n}
+    from scipy import stats
+    h = float(stats.t.ppf(0.975, n - 1) * np.std(vals, ddof=1) / np.sqrt(n))
+    return {"mean": _r(m), "ci": [_r(m - h), _r(m + h)], "n": n}
+
+
 def cmd_results(_):
     cands = {r["candidate_id"]: r for r in csv.DictReader((ROOT / "data" / "candidates.csv").open())}
     screen = _load("screen_table") or {}
@@ -164,6 +188,17 @@ def cmd_results(_):
         if s and s.get("n"):
             row.update(mean=_r(s["mean"]), ci=[_r(v) for v in s.get("ci95", [None, None])],
                        n=s["n"], values=[_r(v) for v in s.get("values", [])])
+            sc = screen.get(cid) or {}
+            pairs = list(zip(sc.get("runs", []), sc.get("values", [])))
+            seed = lambda r: int(r.rsplit("_s", 1)[1]) % 100
+            if c["role"] == "candidate" and pairs:
+                # screening = seeds 1-3 and their replacements: the one basis every candidate shares
+                row["screen"] = _mci([v for r, v in pairs if seed(r) <= 3])
+                if cid in finalists:
+                    # seeds that played no part in choosing the finalists (free of the winner's curse)
+                    row["fresh"] = _mci([v for r, v in pairs if seed(r) >= 4])
+            else:
+                row["screen"] = {"mean": row["mean"], "ci": row["ci"], "n": row["n"]}
         surfaces.append(row)
 
     oil = _load("oil_check") or {}
@@ -177,6 +212,22 @@ def cmd_results(_):
                        "half_bulk_A": _r(v["half_bulk_height_seed_mean_sd"][0], 3), "first_peak": _r(v.get("first_peak_rel"))}
         prof["z"] = [_r(x) for x in z[sel]]
     fault = _load("fault_study") or {}
+    v3 = (_load("fault_study_v3") or {}).get("metrics", {})
+    sci = (_load("scientist_benchmark_v2") or {}).get("metrics", {})
+    eng = (_load("engineer_eval_v2") or {}).get("metrics", {})
+    rep = (_load("reporter_eval") or {}).get("metrics", {})
+    conf_all = (_load("confirmatory") or {}).get("comparisons", {})
+    s2 = _load("confirmatory_stage2")
+    if s2:   # PROTOCOL 0.4.5 stage 2, the decisive answer, once it exists
+        headline = {"stage": "stage2", "answers": {c: {"vs_f8h": v["vs_ref_f8h"]["answer"], "vs_ch3": v["vs_alk_c12_d46"]["answer"],
+                                                       "diff_f8h": _r(v["vs_ref_f8h"].get("diff")), "n": len(v["fresh_values"])}
+                                                   for c, v in s2["finalists"].items()}}
+    else:    # the pre-registered 0.4 test (seeds 1-5, Holm): best finalist vs F8H2
+        vf = conf_all.get("vs_ref_f8h", {})
+        best = max(vf, key=lambda c: vf[c]["diff"]) if vf else None
+        headline = {"stage": "0.4", "best": best, "diff": _r(vf[best]["diff"]) if best else None,
+                    "ci": [_r(x) for x in vf[best]["ci95"]] if best else None,
+                    "resolved_any": any(v["resolved"] for v in vf.values()), "n": 5}
     conf = (_load("confirmatory") or {}).get("comparisons", {})
     for row in surfaces:
         c = {k.removeprefix("vs_"): v[row["id"]] for k, v in conf.items() if row["id"] in v}
@@ -196,12 +247,24 @@ def cmd_results(_):
                 "before": {"ch3": 66.7, "f8h": 54.0}},  # results/hex_settling.json, protocol 0.3
         "experiment": EXPERIMENT,
         "density": prof,
-        "verification": {"n_faults": fault.get("n_faults"), "n_controls": fault.get("n_controls"),
-                         "setups": {k: {m: v[m] for m in ("detection_rate", "false_rejection_rate")}
-                                    for k, v in fault.get("setups", {}).items()}},
-        "trajectories": {p.stem: {"run": json.loads(p.read_text())["run"],
-                                  "pilot": json.loads(p.read_text())["run"].startswith("H_")}
-                         for p in sorted((OUT / "traj").glob("*.json"))},
+        "headline": headline,
+        "verification": ({"set": "v3", "n_faults": v3["n_faults"], "n_controls": v3["n_controls"],
+                          "setups": {k: {"detection_rate": v["primary_repeat_1"]["detection_rate"],
+                                         "false_rejection_rate": v["primary_repeat_1"]["false_rejection_rate"]}
+                                     for k, v in v3["setups"].items()}} if v3 else
+                         {"set": "v1", "n_faults": fault.get("n_faults"), "n_controls": fault.get("n_controls"),
+                          "setups": {k: {m: v[m] for m in ("detection_rate", "false_rejection_rate")}
+                                     for k, v in fault.get("setups", {}).items()}}),
+        "agents": {
+            "scientist": {b: {"budget": v["budget"], "agent_regret": _r(v["scientist"]["regret_mean"]),
+                              "random_regret": _r(v["random"]["regret_mean"]),
+                              "agent_top3": v["scientist"]["top3_hit_rate"], "random_top3": _r(v["random"]["top3_hit_rate"], 2),
+                              "beats_random": v["scientist"]["beats_random"]}
+                          for b, v in sci.get("budgets", {}).items() if "scientist" in v},
+            "engineer": {"acceptable": eng["per_repeat"][0]["acceptable_action"], "unsafe": sum(r["unsafe_final_actions"] for r in eng["per_repeat"]),
+                         "repeats": eng["repeats"]} if eng else None,
+            "reporter": {"passing": rep.get("summaries_passing_all_rules")} if rep else None},
+        "trajectories": {p.stem: _traj_info(json.loads(p.read_text())["run"]) for p in sorted((OUT / "traj").glob("*.json"))},
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "site.json").write_text(json.dumps(site, separators=(",", ":")))
