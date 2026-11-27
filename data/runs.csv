@@ -119,12 +119,12 @@ O_f8h_s3,prechecked,f8h,hexadecane,oil_followup,3,0,160,0.3.1,lopls,7f6a8d55fd0e
 S_alk_c06_d25_s101,rejected,alk_c06_d25,water,screen,101,0,3000,0.3.1,lopls,5fc82650509a10f8,df985eef6e55,,14874587_0,0.648,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:38:53, no LAMMPS error"
 S_alk_c06_d25_s102,rejected,alk_c06_d25,water,screen,102,0,3000,0.3.1,lopls,ac2b69aa60745f1c,df985eef6e55+dirty,,14874587_1,0.245,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:14:42, no LAMMPS error"
 S_alk_c06_d25_s103,rejected,alk_c06_d25,water,screen,103,0,3000,0.3.1,lopls,1327c8ecd22c8893,df985eef6e55+dirty,,14874587_2,0.362,,,,,,"crashed: Slurm FAILED exit 1:0 after 00:21:45, no LAMMPS error"
-S_alk_c14_d35_s4,prechecked,alk_c14_d35,water,screen,4,0,3000,0.3.1,lopls,5c58ddab9dc77ea7,feb68d563e8b,,,,,,,,,
-S_alk_c14_d35_s5,prechecked,alk_c14_d35,water,screen,5,0,3000,0.3.1,lopls,4dfd1bf2f04b50d3,feb68d563e8b,,,,,,,,,
-S_alk_c12_d35_s4,prechecked,alk_c12_d35,water,screen,4,0,3000,0.3.1,lopls,f7d8f2984ccf95aa,feb68d563e8b,,,,,,,,,
-S_alk_c12_d35_s5,prechecked,alk_c12_d35,water,screen,5,0,3000,0.3.1,lopls,29c90eac69594c42,feb68d563e8b,,,,,,,,,
-S_alk_c14_d25_s4,prechecked,alk_c14_d25,water,screen,4,0,3000,0.3.1,lopls,7e8a86535e353175,feb68d563e8b,,,,,,,,,
-S_alk_c14_d25_s5,prechecked,alk_c14_d25,water,screen,5,0,3000,0.3.1,lopls,c911a375b7514d3e,feb68d563e8b,,,,,,,,,
+S_alk_c14_d35_s4,passed,alk_c14_d35,water,screen,4,0,3000,0.3.1,lopls,5c58ddab9dc77ea7,feb68d563e8b,29 Aug 2024,14906513_0,3.568,130.19,1.32,132.69,127.81,pass,
+S_alk_c14_d35_s5,passed,alk_c14_d35,water,screen,5,0,3000,0.3.1,lopls,4dfd1bf2f04b50d3,feb68d563e8b,29 Aug 2024,14906513_1,2.909,130.67,0.68,131.63,129.73,pass,
+S_alk_c12_d35_s4,passed,alk_c12_d35,water,screen,4,0,3000,0.3.1,lopls,f7d8f2984ccf95aa,feb68d563e8b,29 Aug 2024,14906513_2,2.711,132.45,1.75,133.43,131.51,pass,
+S_alk_c12_d35_s5,passed,alk_c12_d35,water,screen,5,0,3000,0.3.1,lopls,29c90eac69594c42,feb68d563e8b,29 Aug 2024,14906513_3,2.584,128.15,1.15,128.04,128.27,pass,
+S_alk_c14_d25_s4,passed,alk_c14_d25,water,screen,4,0,3000,0.3.1,lopls,7e8a86535e353175,feb68d563e8b,29 Aug 2024,14906513_4,2.459,129.68,1.32,129.04,130.38,pass,
+S_alk_c14_d25_s5,passed,alk_c14_d25,water,screen,5,0,3000,0.3.1,lopls,c911a375b7514d3e,feb68d563e8b,29 Aug 2024,14906513_5,2.479,131.55,0.83,133.08,130.06,pass,
 O_alk_c14_d35_s1,prechecked,alk_c14_d35,hexadecane,oil_followup,1,0,160,0.3.1,lopls,283d72f33b2557f0,feb68d563e8b+dirty,,,,,,,,,
 O_alk_c14_d35_s2,prechecked,alk_c14_d35,hexadecane,oil_followup,2,0,160,0.3.1,lopls,6df2c9383982cbcc,feb68d563e8b+dirty,,,,,,,,,
 O_alk_c14_d35_s3,prechecked,alk_c14_d35,hexadecane,oil_followup,3,0,160,0.3.1,lopls,cffd2892d1bd438b,feb68d563e8b+dirty,,,,,,,,,
