@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4.3 (Nov 26, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.4 (Nov 26, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -270,3 +270,18 @@ standard error (5 blocks), angle reported separately for each half of production
      trend as for water) and the website. They never change the water result or the finalists.
   3. *Failures:* a crash or unsettled run is reported as such; no replacement seed (deadline).
   4. `config/thresholds.json` carries the version label 0.4.3.
+- **0.4.4 (Nov 26, 2026, 10 pm; after the oil follow-up table, before any extension below is built).**
+  The oil follow-up of 0.4.1 item 2 is inconclusive under its own rule: oil droplets fluctuate 5–15°
+  between 0.25 ns blocks with no drift, so no CH3 or F8H2 run met "last four blocks within 8°". That
+  result stands and is reported. This adds a longer average, fixed before any extended data exist:
+  1. *Extension:* every oil follow-up run that completed (O_ch3_s1–3, O_f8h_s1–2, the 9 finalist runs) is
+     continued for 2 ns from its final state (`<run>/ext/`, `python -m sims.oil_followup extend`), same
+     settings and H–F ε × 0.75. Crashed runs (O_f8h_s3) are not extended or replaced.
+  2. *Angle:* mean of the 0.25 ns blocks over the last 3 ns (the last 1 ns of production and the 2 ns
+     extension: 12 blocks). *Settled:* the means of the first and second 1.5 ns of that window differ by
+     ≤ 5° (the water halves limit). The block standard deviation is reported for every run.
+  3. *Comparisons:* unchanged from 0.4.1 item 2 (settled runs only; Welch 95% CI vs F8H2 and vs CH3;
+     exploratory, secondary measure, no Holm correction). Reported next to the 0.4.1 result, never in
+     place of it.
+  4. The 0.4.3 add-on (one oil droplet on 16 more candidates) is on hold, not built; if run later it uses
+     the same 5 ns + 2 ns length and the rule in item 2. New locked test: `tests/test_oil_extension.py`.
