@@ -302,9 +302,11 @@ for every coating, plus each finalist's 5-seed result.
 - Agent benchmark (7354a67): the Scientist found the same best angle as random (133.9 vs 133.8°); no edge.
 - Round 1 review (a2bc760): Prosecutor + Judge on 64 screening runs; no verdict differs from the checks.
 - Finalist review packets: `data/packets/finalists.json` (2f011eb), with replacement history.
+- Round 2 review (b906e1e): all 6 finalist runs accepted. Across 70 reviewed runs no agent verdict differs from
+  the automatic checks. All agent work for the deadline is done.
 
 **Running:** finalist oil runs (job 14906514, ~10 pm); 3 of 13 scaling cases still queued.
-**Left:** oil table; round 2 review + Reporter (agent session); scaling analysis; README, report, viewer,
+**Left:** oil table; scaling analysis; README, report, viewer,
 slides; reproducibility check; email Prof. Nakano.
 
 ### Thu Nov 26, 2026 (morning)
