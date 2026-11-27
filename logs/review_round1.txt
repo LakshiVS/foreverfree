@@ -1,0 +1,64 @@
+S_alk_c06_d35_s1           checks reject  objections 1  -> reject: judge: Objection upheld: the two halves differ by 5.37 deg, above the 5.0 deg limit, so th
+S_alk_c06_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c06_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c06_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c06_d46_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c06_d46_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d25_s1           checks reject  objections 1  -> rerun: judge: Objection upheld: the halves differ by 7.21 deg, above the 5.0 deg limit. All other
+S_alk_c08_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d25_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d46_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c08_d46_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d25_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d25_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c10_d46_s2           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 5.50 deg, above the 5.0 deg limit, so the ru
+S_alk_c10_d46_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d25_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d25_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c12_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d25_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d25_s3           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 7.56 deg, above the 5.0 deg limit, so the ru
+S_alk_c14_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d46_s2           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 6.06 deg, above the 5.0 deg limit, so the ru
+S_alk_c14_d46_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d25_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d35_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c16_d46_s2           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 8.27 deg, above the 5.0 deg limit, so the ru
+S_alk_c16_d46_s3           checks pass    objections 1  -> accept: judge: Minor objection not upheld. Energy drift of 0.0154 is within the 0.02 limit and the
+S_alk_c18_d25_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d25_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d25_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d35_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d35_s2           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 6.15 deg, above the 5.0 deg limit, so the ru
+S_alk_c18_d35_s3           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d46_s1           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d46_s2           checks pass    objections 0  -> accept: judge: All automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c18_d46_s3           checks reject  objections 1  -> reject: judge: Objection upheld: the halves differ by 5.42 deg, above the 5.0 deg limit, so the ru
+S_alk_c06_d35_s101         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c10_d46_s102         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c14_d25_s103         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c14_d46_s102         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c16_d46_s102         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c18_d35_s102         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c18_d46_s103         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve
+S_alk_c16_d25_s101         checks pass    objections 0  -> accept: judge: Replacement seed; all automatic checks pass and there are no objections. [checks_ve

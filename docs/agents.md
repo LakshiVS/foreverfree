@@ -127,3 +127,31 @@ How far this goes: the landscape is nearly flat (top 3 within 1°, screening SEs
 picking 10 of 19 at random already has a 91% chance of including a top-3 candidate; any strategy has
 little room to win here. Replays re-ask the same model with the same table, so they show
 consistency, not 10 independent tests.
+
+## Round 1: review of the screening runs (26 Nov 2026)
+Packets: `data/packets/screen.json` (built on CARC, 64 runs with check results; crashed runs have
+none and are rejected in code). Before review they were checked against `data/runs.csv`: the same
+pass/reject status and the same angle for all 64.
+
+| | Checks pass (56) | Checks fail (8, halves > 5°) |
+| --- | --- | --- |
+| Final verdict | 56 accept | 7 reject, 1 rerun |
+
+The Prosecutor raised 9 objections: one per failed run (each citing `checks.halves.value`) and one
+minor one on an accepted run (energy drift 0.0154, limit 0.02), which the Judge overruled with
+the evidence. No verdict differed from the automatic checks. One error of fact: the Judge asked for a
+rerun of `S_alk_c08_d25_s1`, saying no replacement exists. Its replacement (s101) does exist but
+crashed, and crashed runs are not in the packets, so the Judge could not see it. PROTOCOL 7 allows
+no second replacement, so the rerun is not acted on; the run is not used either way.
+
+Reporter (`results/round_1_summary.json`, one call, `claude-opus-5-5`, no fallback): every number
+came from code and passed `verify_summary`. Its qualitative statements are not checked by code, so
+they were checked by hand against the facts: "the runner-up, C12 at 3.5"; "top candidates have
+overlapping CIs"; "all those at the highest grafting density are resolved below the fluorinated
+reference" (6 of 6, true). After the call, the rejection-rate rounding was changed from
+round-half-even to half-up (12.5% now shows as 13%) and the saved prose was rendered again with no
+new call (`meta.rendered_again`).
+
+Gaps this round shows: (1) wording such as "all", "runner-up" or "overlapping" is not checked by code;
+(2) packets without crashed runs can mislead the Judge about replacements. Adding `resubmits_left`
+to review packets would close (2).
