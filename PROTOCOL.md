@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4.2 (Nov 25, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.3 (Nov 26, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -257,3 +257,16 @@ standard error (5 blocks), angle reported separately for each half of production
   Review packets (`agents/review.py`) now carry each run's replacement history from `data/runs.csv`
   (whether it is a replacement, and whether its one replacement exists and how it ended), so the Judge
   sees that a crashed replacement cannot be replaced again. New locked test: `tests/test_review_replacements.py`.
+- **0.4.3 (Nov 26, 2026, 9 pm; after the confirmatory water result and the finalist oil runs, before any
+  run below is built).** Adds one exploratory measurement; no run setting, threshold, check or existing
+  comparison changes.
+  1. *Oil across the grid (exploratory):* one corrected-hexadecane droplet (`O_<candidate>_s1`, the 0.4.1
+     item 2 settings: H–F ε × 0.75, `production_hex_long`, velocity seed 20,001) on each of the 16
+     remaining grid candidates (every candidate except the 3 finalists, which have 3 oil seeds, and
+     alk_c06_d25, a set-up failure). CH3 and F8H2 already have oil seeds.
+  2. *How it is used:* the settled-run rule of 0.4.1 item 2 (last four 0.25 ns blocks within 8°). With one
+     seed per candidate there are no per-candidate confidence intervals and no tests; the runs feed only
+     an exploratory description (an oil map over chain length × packing, and the same seed-level linear
+     trend as for water) and the website. They never change the water result or the finalists.
+  3. *Failures:* a crash or unsettled run is reported as such; no replacement seed (deadline).
+  4. `config/thresholds.json` carries the version label 0.4.3.

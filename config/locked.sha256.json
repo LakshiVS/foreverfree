@@ -1,6 +1,6 @@
 {
-  "PROTOCOL.md": "c2073c3511896dde22be690ed69a229e3afd129abc8e4162d7ffe7c70c1f58dd",
-  "config/thresholds.json": "ae05c5dd575657f64d5fc23949f00a573775dd47a7752cdc898bb08990d6d256",
+  "PROTOCOL.md": "6cf64c3e2fc8da1318fa8dcf2c08714865f5be0d560317b73d289f6e38c3c352",
+  "config/thresholds.json": "153550670a599617ae791899624cc3cd4402b5f1f84cef0de5e33c17a0b0a012",
   "tools/checks.py": "91d63c7737480841263c275c6462be396d44a2ec469624507c39aae98b6bd81b",
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
   "tools/lock.py": "06d2cbd50bab6ec38ad86b071a42ea01455e65a09399a82c015a219da32aa390",
