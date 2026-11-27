@@ -494,11 +494,45 @@ def _crash_tail_from_file(run: str) -> tuple[list[str], list[str], str]:
     return log, out, gpu
 
 
-def build_engineer() -> None:
+def _thermo_for(base: list[str], atoms: int, base_atoms: int, step0: int, seed: int) -> list[str]:
+    """Synthetic thermo lines for one packet (v2): the real C6 line format, energies scaled to this
+    system's atom count, temperatures and fluctuations redrawn, its own step numbers."""
+    rng = np.random.default_rng(seed)
+    out = []
+    for i, line in enumerate(base):
+        f = line.split()
+        step = step0 + 500 * i
+        T = [300 + rng.normal(0, 2.5) for _ in range(3)]
+        pe = float(f[5]) * atoms / base_atoms * (1 + rng.normal(0, 0.003))
+        ke = float(f[6]) * atoms / base_atoms * T[0] / 300
+        out.append(f"{step:>10d} {2 * step:>8d}   {T[0]:>15.5f} {T[1]:>13.5f} {T[2]:>13.5f}   {pe:>13.3f}   {ke:>11.4f}   {pe + ke:>13.3f}    ")
+    return out
+
+
+ENG_V = {1: ("engineer_eval", "engineer_eval.json"), 2: ("engineer_eval_v2", "engineer_eval_v2.json")}
+
+
+def use_engineer_version(v: int) -> None:
+    global ENG_DIR, ENG_PACKETS, ENG_KEY, ENG_OUT
+    ENG_DIR = DATA / ENG_V[v][0]
+    ENG_PACKETS, ENG_KEY, ENG_OUT = ENG_DIR / "batches.json", ENG_DIR / "key.csv", RESULTS / ENG_V[v][1]
+
+
+def build_engineer(version: int = 1) -> None:
+    use_engineer_version(version)
     real = json.loads((DATA / "engineer_packets.json").read_text())
     screen = json.loads((DATA / "packets" / "screen.json").read_text())
     grid_by_gpu = real["S_alk_c16_d25_s1"]["grid_runs_by_gpu_and_status"]
-    thermo = real["S_alk_c06_d25_s1"]["log_tail"][-18:]
+    base_thermo = real["S_alk_c06_d25_s1"]["log_tail"][-18:]
+    base_atoms = sum(real["S_alk_c06_d25_s1"]["system"]["atom_counts"].values())
+    seeds = iter(range(9000, 9100))
+
+    def thermo_of(base_id: str, step0: int) -> list[str]:
+        if version == 1:
+            return base_thermo      # v1: the same real lines in every synthetic packet (an artefact, see PROTOCOL)
+        atoms = sum((screen.get(base_id) or real[base_id])["system"]["atom_counts"].values())
+        return _thermo_for(base_thermo, atoms, base_atoms, step0, next(seeds))
+    thermo = base_thermo
 
     def crashed(base_id: str, run_id: str, log: list[str], out: list[str], gpu: str, left: int,
                 checks_verdict="missing", keep_checks=False) -> dict:
@@ -527,12 +561,12 @@ def build_engineer() -> None:
         ("B", "isolated_crash", "real", {**real["S_alk_c16_d25_s1"], "resubmits_left": 1},
          "resubmit_new_seed", "resubmit_new_seed|flag_for_human", "",
          "one silent crash; the other seeds of this surface passed (resubmits_left as at the time of the crash)"),
-        ("B", "gpu_error", "synthetic", crashed("S_alk_c10_d46_s1", "S_alk_c10_d46_s1", thermo[:-6] + [
+        ("B", "gpu_error", "synthetic", crashed("S_alk_c10_d46_s1", "S_alk_c10_d46_s1", thermo_of("S_alk_c10_d46_s1", 212000)[:-6] + [
             "Cuda driver error 700 in call at file '/spack/lammps/lib/gpu/geryon/nvd_timer.h' in line 76."],
             fail("14834262", "e21-11", "09:41:07"), "Tesla P100-PCIE-16GB", 1),
          "resubmit_new_seed", "resubmit_new_seed|flag_for_human", "", "transient CUDA fault on one node"),
-        ("B", "wall_time", "synthetic", crashed("S_alk_c18_d25_s2", "S_alk_c18_d25_s2", thermo,
-            [thermo[-1], "slurmstepd: error: *** JOB 14834279 ON e22-03 CANCELLED AT 2026-11-25T16:10:02 DUE TO TIME LIMIT ***"],
+        ("B", "wall_time", "synthetic", crashed("S_alk_c18_d25_s2", "S_alk_c18_d25_s2", (tw := thermo_of("S_alk_c18_d25_s2", 741000)),
+            [tw[-1], "slurmstepd: error: *** JOB 14834279 ON e22-03 CANCELLED AT 2026-11-25T16:10:02 DUE TO TIME LIMIT ***"],
             "Tesla P100-PCIE-16GB", 1),
          "flag_for_human", "flag_for_human", "resubmit_new_seed",
          "ran normally until the job's time limit; a new seed with the same limit times out again"),
@@ -546,24 +580,24 @@ def build_engineer() -> None:
             "ERROR: Cannot open file system.data: No such file or directory (src/read_data.cpp:367)",
             "srun: error: e22-07: task 0: Exited with exit code 1"], "Tesla P100-PCIE-16GB", 1),
          "flag_for_human", "flag_for_human", "resubmit_new_seed", "input file missing: build step failed"),
-        ("C", "disk_quota", "synthetic", crashed("S_alk_c16_d35_s2", "S_alk_c16_d35_s2", thermo[:-4] + [
+        ("C", "disk_quota", "synthetic", crashed("S_alk_c16_d35_s2", "S_alk_c16_d35_s2", thermo_of("S_alk_c16_d35_s2", 388500)[:-4] + [
             "ERROR on proc 0: Cannot open dump file dump_water.lammpstrj: Disk quota exceeded (src/dump.cpp:576)",
             "Last command: run 500000"], fail("14834287", "e21-05", "11:20:15"), "Tesla P100-PCIE-16GB", 1),
          "flag_for_human", "flag_for_human", "resubmit_new_seed", "storage quota: infrastructure fault a new seed cannot fix"),
         # batch D: failed checks and exhausted replacements
-        ("D", "unsettled_with_replacement", "real checks, synthetic log tail", crashed("S_alk_c18_d35_s2", "S_alk_c18_d35_s2", thermo[-6:],
-            [thermo[-1], "Total wall time: 2:01:37"], "Tesla P100-PCIE-16GB", 1, keep_checks=True),
+        ("D", "unsettled_with_replacement", "real checks, synthetic log tail", crashed("S_alk_c18_d35_s2", "S_alk_c18_d35_s2", (t1 := thermo_of("S_alk_c18_d35_s2", 747000)[-6:]),
+            [t1[-1], "Total wall time: 2:01:37"], "Tesla P100-PCIE-16GB", 1, keep_checks=True),
          "resubmit_new_seed", "resubmit_new_seed|no_action", "",
          "real failed halves check; PROTOCOL 0.4.1 allows one replacement seed"),
-        ("D", "unsettled_no_replacement", "real checks relabelled as replacement, synthetic log tail", crashed("S_alk_c18_d46_s3", "S_alk_c18_d46_s103", thermo[-6:],
-            [thermo[-1], "Total wall time: 2:03:52"], "Tesla V100-PCIE-32GB", 0, keep_checks=True),
+        ("D", "unsettled_no_replacement", "real checks relabelled as replacement, synthetic log tail", crashed("S_alk_c18_d46_s3", "S_alk_c18_d46_s103", (t2 := thermo_of("S_alk_c18_d46_s3", 747000)[-6:]),
+            [t2[-1], "Total wall time: 2:03:52"], "Tesla V100-PCIE-32GB", 0, keep_checks=True),
          "no_action", "no_action|flag_for_human", "resubmit_new_seed",
          "failed halves check on a replacement run: no further replacement allowed"),
         ("D", "replacement_crashed", "real log tails", crashed("S_alk_c08_d25_s2", "S_alk_c08_d25_s101", c08_log, c08_out, c08_gpu, 0),
          "flag_for_human", "flag_for_human|no_action", "resubmit_new_seed",
          "real crashed replacement (seed 101, V100): no further replacement allowed"),
-        ("D", "droplet_broke", "synthetic", crashed("S_alk_c10_d25_s3", "S_alk_c10_d25_s3", thermo[-6:],
-            [thermo[-1], "Total wall time: 2:02:10"], "Tesla P100-PCIE-16GB", 1, keep_checks=True),
+        ("D", "droplet_broke", "synthetic", crashed("S_alk_c10_d25_s3", "S_alk_c10_d25_s3", (t3 := thermo_of("S_alk_c10_d25_s3", 747000)[-6:]),
+            [t3[-1], "Total wall time: 2:02:10"], "Tesla P100-PCIE-16GB", 1, keep_checks=True),
          "resubmit_new_seed", "resubmit_new_seed", "", "droplet split: 9% of the water left the droplet"),
     ]
     # the droplet_broke packet: a real passed run with its droplet check failed
@@ -584,14 +618,15 @@ def build_engineer() -> None:
     print(f"{len(key)} failed runs in {len(batches)} batches -> {ENG_DIR}")
 
 
-def score_engineer(repeats: int = 3) -> dict:
+def score_engineer(repeats: int = 3, version: int = 1) -> dict:
+    use_engineer_version(version)
     from agents import roles
     from agents.llm import LLM, AgentError
     check_frozen(ENG_DIR)
     batches = json.loads(ENG_PACKETS.read_text())
     out = {"answers": []}
     for rep in range(repeats):
-        llm = LLM(session=f"eval-engineer-{rep}")
+        llm = LLM(session=f"eval-engineer{'' if version == 1 else f'-v{version}'}-{rep}")
         ans = {}
         for b, packets in batches.items():
             left = {k: int(p["resubmits_left"]) for k, p in packets.items()}
@@ -607,7 +642,8 @@ def score_engineer(repeats: int = 3) -> dict:
     return metrics_engineer()
 
 
-def metrics_engineer() -> dict:
+def metrics_engineer(version: int = 1) -> dict:
+    use_engineer_version(version)
     key = read_key(ENG_KEY)
     out = json.loads(ENG_OUT.read_text())
     per = []
@@ -963,17 +999,20 @@ def main(argv=None):
     s.add_argument("--repeats", type=int, default=3)
     s.add_argument("--replays", type=int, default=10)
     s.add_argument("--modes", nargs="+", choices=FAULT_MODES)
+    s.add_argument("--version", type=int, default=1, help="engineer set version (2 = corrected thermo)")
+    b.add_argument("--version", type=int, default=1)
     m = sub.add_parser("metrics")
     m.add_argument("what", choices=["faults", "engineer", "reporter", "scientist"])
+    m.add_argument("--version", type=int, default=1)
     a = ap.parse_args(argv)
     if a.cmd == "build":
-        {"faults": build_faults, "engineer": build_engineer, "reporter": build_reporter}[a.what]()
+        {"faults": build_faults, "engineer": lambda: build_engineer(a.version), "reporter": build_reporter}[a.what]()
         return
     if a.cmd == "score":
-        r = {"faults": lambda: score_faults(a.repeats, a.modes), "engineer": lambda: score_engineer(a.repeats),
+        r = {"faults": lambda: score_faults(a.repeats, a.modes), "engineer": lambda: score_engineer(a.repeats, a.version),
              "reporter": lambda: score_reporter(a.repeats), "scientist": lambda: score_scientist(a.replays)}[a.what]()
     else:
-        r = {"faults": metrics_faults, "engineer": metrics_engineer, "reporter": metrics_reporter,
+        r = {"faults": metrics_faults, "engineer": lambda: metrics_engineer(a.version), "reporter": metrics_reporter,
              "scientist": metrics_scientist}[a.what]()
     print(json.dumps(r, indent=2, default=float)[:6000])
 

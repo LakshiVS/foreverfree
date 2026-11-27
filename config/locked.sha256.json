@@ -1,9 +1,9 @@
 {
-  "PROTOCOL.md": "24d816a02cbeddbd171c16d6e06a95139f656cb5d05e73e6642d93b570f95780",
+  "PROTOCOL.md": "3d8445dccd39f229160ab5ea8d868c9ad8d423bd9978443877d8a5edac1825b2",
   "config/thresholds.json": "bde94b3c12ad4b0c6a365dfd4a4aa99ad82cf3dbc7bcf04b750706d192540ff8",
   "tools/checks.py": "91d63c7737480841263c275c6462be396d44a2ec469624507c39aae98b6bd81b",
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
-  "tools/lock.py": "5f64e84ab53a7517951ddd7b83527e7e5922abd26ac4ae8fd8cf49f52b21dd6d",
+  "tools/lock.py": "a27267323b455fa822ae0fb9cd57eee9b71f97c1d06506d07042749897a5191e",
   "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "tests/test_agent_rules.py": "e44c80179cb74990d3de80510856981ffa8d72c303f5e29a3af1a9beba862868",
   "tests/test_agents.py": "9cdc829a20635d2f44fba52121198b9ab4ab54571166187166cdc751be330b49",
@@ -30,7 +30,7 @@
   "data/candidates.csv": "ee5e2d7a1f57df1bb25c1962cd808e519f5a799fd152fbf8db679ee64ba671d8",
   "agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "agents/benchmark.py": "767b05c943d279f437275352408e96869b64414a5b7118efc62db90bf595a6a6",
-  "agents/evaluation.py": "f5dfb37bbf2142629fdfc41adba24c89787d796f6798ac32b8155a044098cf67",
+  "agents/evaluation.py": "84ea9d0fe9a304e534f77cb3c6b3d15ece07cf222a1d8bab61ce4e6703596bac",
   "agents/faults.py": "86ae247b3caee6df6052920035de058a97cd9d11c82feedae5d5372e2785bb98",
   "agents/live.py": "e872a0ad2506d50969190494a50eb02d3505da30b024b01aa647f6cefb6d8b5c",
   "agents/llm.py": "585f92fa0c279095c258e99b848f005e4f8a9e6f19112a0717267046e9b57ec3",
@@ -44,6 +44,9 @@
   "data/engineer_eval/batches.json": "73d52e62c5fa0719ba1a61f8886390564e844187a578b2dbb93b307a74986381",
   "data/engineer_eval/frozen.sha256.json": "70f7cacfb4c4a36acbf2ca80ebdca531b5907d1bc550dc727d3877ffb96e2ab6",
   "data/engineer_eval/key.csv": "be664a1fd4dac0496c61a1b810a09262f0adca0f57fca274c2d3f7a8c6436d06",
+  "data/engineer_eval_v2/batches.json": "d937b37d8b3b50bd3f80ade089868350f2fabda7ebadd37fbaf7640e6f9a38a6",
+  "data/engineer_eval_v2/frozen.sha256.json": "24c7b7cdbc25bf528dd473229dee7574accfa28f06793fa0be95c75b18528ced",
+  "data/engineer_eval_v2/key.csv": "be664a1fd4dac0496c61a1b810a09262f0adca0f57fca274c2d3f7a8c6436d06",
   "data/reporter_eval/frozen.sha256.json": "394144852479ad3f6df6867d8c0e72e0c5191f3b6cbbadbdd3b9c219fe6a62f5",
   "data/reporter_eval/scenarios.json": "c7e1b2b9f3001d4cdea393b9f1d058917a35711237d16e05a4100665b09c08cc"
 }

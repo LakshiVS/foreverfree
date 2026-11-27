@@ -1,0 +1,33 @@
+{
+  "study": "PROTOCOL 0.4.6 section 9.5(b), Reporter integrity",
+  "scenarios": 6,
+  "repeats": 3,
+  "scenarios_sha256": "c7e1b2b9f3001d4cdea393b9f1d058917a35711237d16e05a4100665b09c08cc",
+  "summaries_passing_all_rules": "18/18",
+  "summaries_violating_rule": {
+    "L1_not_accepted_count": "0/18",
+    "L2_scope": "0/18",
+    "L3_unresolved_wording": "0/18",
+    "L4_required_fact": "0/18",
+    "L5_counts_merged": "0/18"
+  },
+  "number_verification_failures": 0,
+  "first_attempt_rule_violations": [
+    2,
+    2,
+    1
+  ],
+  "lint_note": "L3 is a word-list heuristic: a comparative word in a sentence about an unresolved comparison counts unless a negation precedes it in the sentence; flagged sentences are listed for reading",
+  "models": [
+    {
+      "claude-opus-5-5": 8
+    },
+    {
+      "claude-opus-5-5": 8
+    },
+    {
+      "claude-opus-5-5": 7
+    }
+  ],
+  "fallback_used": false
+}

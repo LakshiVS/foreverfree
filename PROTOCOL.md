@@ -395,3 +395,10 @@ and the replay command.
   No run setting, threshold value, check or water/oil comparison changes. `config/thresholds.json`
   carries the version label 0.4.6. The v3 faults were designed in the same session that can read the
   review prompts (not blind); this is disclosed with the result.
+- **Nov 27, 2026 (Engineer set v2; before any v2 scoring; no other change).** The 9.4 set as first built
+  (`data/engineer_eval`, scored and reported as v1) reused the same real thermo lines in six synthetic
+  packets of different sizes. The Engineer noticed the identical logs and flagged those runs for a human,
+  so v1 partly measures the set's artefact. v2 (`data/engineer_eval_v2`) is identical except that each
+  synthetic packet gets its own thermo lines (same format, energies scaled to its atom count,
+  temperatures redrawn, its own step numbers). Same answer key, metrics and three repeats. v1 is reported
+  next to v2, not replaced.

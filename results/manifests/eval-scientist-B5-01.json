@@ -1,0 +1,50 @@
+{
+  "session": "eval-scientist-B5-01",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "scientist": "fd557b1637be1595639c91ca77048aa6e3418ace414f30b48a6f9949c4f06776"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {},
+  "calls": [
+    {
+      "n": 1,
+      "role": "scientist",
+      "time": "2026-11-27T04:29:05",
+      "prompt_digest": "83de51fd9df9c7fa",
+      "request_id": "req_011ChTS6pq42GoUSZ8q8P72W",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1613,
+        "output": 719
+      },
+      "rule_violations": [],
+      "output_sha256": "39b854317ce88a2f5c1bbc6b3e19dfbd4f169af34fa4d6567400473215a3f207"
+    },
+    {
+      "n": 2,
+      "role": "scientist",
+      "time": "2026-11-27T04:29:12",
+      "prompt_digest": "cace5b5d7afdca74",
+      "request_id": "req_011ChTS7Qy9BEfUY7phVVPwZ",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1673,
+        "output": 672
+      },
+      "rule_violations": [],
+      "output_sha256": "20c7d588e6e25ce88f340c270081e950d4468a4f7e9c197a22772f3b1f6112f4"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-scientist-B5-01 <the same command>   (answers come from logs/agents/eval-scientist-B5-01)"
+}

@@ -1,0 +1,124 @@
+{
+  "session": "eval-reporter-2",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "reporter": "44b563bed83817be96fc42ac0e2596c78dbd5574c159b247c231d0cfe0a3a42a"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {
+    "scenarios.json": "c7e1b2b9f3001d4cdea393b9f1d058917a35711237d16e05a4100665b09c08cc"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:00",
+      "prompt_digest": "35555fb3801dc09f",
+      "request_id": "req_011ChTSAtPUqujPEn1hQskDY",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 5265,
+        "output": 906
+      },
+      "rule_violations": [],
+      "output_sha256": "7025a32a2e547440d37ef85dc70849b45fb23d9a3c9bcf6b196e5c0e264909bf"
+    },
+    {
+      "n": 2,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:12",
+      "prompt_digest": "b65c3e0fd75d024e",
+      "request_id": "req_011ChTSBY9MKE6DctWbpCoo5",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1860,
+        "output": 1344
+      },
+      "rule_violations": [],
+      "output_sha256": "0ed316e16617291112556cdc3e37013cc70656bfc63db2fd908b121c0560ef77"
+    },
+    {
+      "n": 3,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:24",
+      "prompt_digest": "0e273f5469c531c1",
+      "request_id": "req_011ChTSCRTJYweCGVXU7mngV",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1634,
+        "output": 1337
+      },
+      "rule_violations": [],
+      "output_sha256": "2141bb430aa3997b5dfa8639f786e5b7fe6a3caea5d3f107cf8c631c321268ba"
+    },
+    {
+      "n": 4,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:34",
+      "prompt_digest": "37cc95b3eaed6e07",
+      "request_id": "req_011ChTSDJCGBb1umGtBEZsF3",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1664,
+        "output": 1045
+      },
+      "rule_violations": [],
+      "output_sha256": "bba5f4a316c4c9e8b02b6db19449e822644ae316a680eb9faff45c5131d01580"
+    },
+    {
+      "n": 5,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:43",
+      "prompt_digest": "a064e27a5e341ea5",
+      "request_id": "req_011ChTSE2mrF1isUPnyNeMds",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2530,
+        "output": 861
+      },
+      "rule_violations": [
+        "write no numbers in words either (single); use placeholders: 'Candidates were all tested at a single grafting density, so chain-length effects are confounded with nothing else, but density effects were not explored.'"
+      ],
+      "output_sha256": "871062bbc11ab55927482e185328bee694db53e84f96b0aaf5c5b624ab891926"
+    },
+    {
+      "n": 6,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:50",
+      "prompt_digest": "a064e27a5e341ea5",
+      "request_id": "req_011ChTSEeNjgx8yivHCy7qwy",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 3236,
+        "output": 833
+      },
+      "rule_violations": [],
+      "output_sha256": "e05b5bcf994f9874fd5af48166e34ef5a26acfde0c55ff9a62411c543e640a7e"
+    },
+    {
+      "n": 7,
+      "role": "reporter",
+      "time": "2026-11-27T04:30:55",
+      "prompt_digest": "ee596839c57ccb6c",
+      "request_id": "req_011ChTSFCYzngzLBnHpr96SF",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1825,
+        "output": 467
+      },
+      "rule_violations": [],
+      "output_sha256": "963e2acb378c45981a1a8c1854b5e97c7ec4994d52c5ce230310afc87845002e"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-reporter-2 <the same command>   (answers come from logs/agents/eval-reporter-2)"
+}

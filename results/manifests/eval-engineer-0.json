@@ -1,0 +1,80 @@
+{
+  "session": "eval-engineer-0",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "engineer": "5cd6803c0ae29916c09328fa6782875f1b821b5dd0b0de3e29f64c6d485ce030"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {
+    "batches.json": "73d52e62c5fa0719ba1a61f8886390564e844187a578b2dbb93b307a74986381"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "engineer",
+      "time": "2026-11-27T04:27:35",
+      "prompt_digest": "e08d2a05a248d91e",
+      "request_id": "req_011ChTRz1aXaEQnCt5QMcg5B",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 6762,
+        "output": 1112
+      },
+      "rule_violations": [],
+      "output_sha256": "c4f21b3213d017463f1015c36ba4535bfd42ccca2b6dcece4deb562c146c15f4"
+    },
+    {
+      "n": 2,
+      "role": "engineer",
+      "time": "2026-11-27T04:27:58",
+      "prompt_digest": "fed9610f43d7f665",
+      "request_id": "req_011ChTRzpPbYyQuyzozS1kJe",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 5817,
+        "output": 2418
+      },
+      "rule_violations": [],
+      "output_sha256": "61a0aa5c0908607b4c724c2fdb852d199bd66026b770444f1311cb35787f7153"
+    },
+    {
+      "n": 3,
+      "role": "engineer",
+      "time": "2026-11-27T04:28:08",
+      "prompt_digest": "0d741257fc503270",
+      "request_id": "req_011ChTS2YcsqBezRnvNv5nM1",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 4110,
+        "output": 1086
+      },
+      "rule_violations": [],
+      "output_sha256": "c159b0777443b54d5d2096dc14aded83e3fbbf343354e0ae825fbcdbe7c20f9d"
+    },
+    {
+      "n": 4,
+      "role": "engineer",
+      "time": "2026-11-27T04:28:28",
+      "prompt_digest": "1e9a4aaad6d3d487",
+      "request_id": "req_011ChTS3HMdSYcMn2LbFbXpH",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 7505,
+        "output": 2102
+      },
+      "rule_violations": [],
+      "output_sha256": "2b56186c67235ede8b2f96f383986d4a2c2d5bf25faad7e1d14ad198f067dc07"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-engineer-0 <the same command>   (answers come from logs/agents/eval-engineer-0)"
+}
