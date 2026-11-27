@@ -99,7 +99,7 @@ def build_facts(verdicts: dict[str, str], packets: dict[str, dict], refs: dict[s
         "n_rejected": {"value": n_rej, "text": str(n_rej)},
         "n_rerun": {"value": n_rerun, "text": str(n_rerun)},
         "rejection_rate": {"value": n_rej / n_items if n_items else 0.0,
-                           "text": f"{round(100 * n_rej / n_items) if n_items else 0}%"},
+                           "text": f"{math.floor(100 * n_rej / n_items + 0.5) if n_items else 0}%"},   # 12.5 -> 13
     }
     for key, vals in refs.items():
         s = mean_ci(vals)

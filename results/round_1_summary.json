@@ -1,0 +1,173 @@
+{
+  "headline": "Best candidate this round is C14 at 3.5 chains/nm²: 134.1° (95% CI 128.9 to 139.4, n=3); its difference from the fluorinated reference (134.6° (95% CI 132.7 to 136.5, n=5)) is −0.5° (95% CI −4.7 to 3.8; not resolved), so it is not resolved as better, worse or equivalent, and 8 runs were not accepted.",
+  "caveats": [
+    "8 of 64 runs were not accepted (13%); this count includes 1 rerun.",
+    "The ranking of the 19 candidates is by mean angle only; the top candidates have overlapping confidence intervals, so their order is not resolved.",
+    "The top candidate is also not resolved against the methyl-terminated reference (130.1° (95% CI 128.7 to 131.6, n=5)): 4.0° (95% CI −0.4 to 8.4; not resolved).",
+    "The runner-up, C12 at 3.5 chains/nm², is resolved above the methyl-terminated reference (3.4° (95% CI 2.0 to 4.9; resolved)), but its difference from the fluorinated reference is not resolved (−1.0° (95% CI −2.9 to 0.9; not resolved)).",
+    "C8 at 2.5 chains/nm²: 132.9° (95% CI 109.5 to 156.3, n=2) rests on only two seeds and has a very wide interval; its comparison with the fluorinated reference is not resolved (−1.7° (95% CI −16.7 to 13.3; not resolved)).",
+    "Several candidates are resolved below the fluorinated reference, including all those at the highest grafting density, for example C16 at 4.6 chains/nm² at −5.0° (95% CI −6.9 to −3.1; resolved)."
+  ],
+  "ranking": [
+    "alk_c14_d35",
+    "alk_c12_d35",
+    "alk_c14_d25",
+    "alk_c06_d35",
+    "alk_c08_d25",
+    "alk_c10_d35",
+    "alk_c12_d25",
+    "alk_c10_d25",
+    "alk_c18_d25",
+    "alk_c08_d35",
+    "alk_c16_d25",
+    "alk_c10_d46",
+    "alk_c08_d46",
+    "alk_c14_d46",
+    "alk_c16_d35",
+    "alk_c16_d46",
+    "alk_c06_d46",
+    "alk_c18_d46",
+    "alk_c18_d35"
+  ],
+  "table": [
+    "C14 at 3.5 chains/nm²: 134.1° (95% CI 128.9 to 139.4, n=3)",
+    "C12 at 3.5 chains/nm²: 133.6° (95% CI 133.0 to 134.2, n=3)",
+    "C14 at 2.5 chains/nm²: 133.2° (95% CI 131.6 to 134.9, n=3)",
+    "C6 at 3.5 chains/nm²: 133.0° (95% CI 130.2 to 135.9, n=3)",
+    "C8 at 2.5 chains/nm²: 132.9° (95% CI 109.5 to 156.3, n=2)",
+    "C10 at 3.5 chains/nm²: 132.8° (95% CI 129.8 to 135.7, n=3)",
+    "C12 at 2.5 chains/nm²: 132.7° (95% CI 129.6 to 135.8, n=3)",
+    "C10 at 2.5 chains/nm²: 131.6° (95% CI 129.3 to 133.9, n=3)",
+    "C18 at 2.5 chains/nm²: 131.5° (95% CI 127.4 to 135.7, n=3)",
+    "C8 at 3.5 chains/nm²: 131.5° (95% CI 125.6 to 137.4, n=3)",
+    "C16 at 2.5 chains/nm²: 131.0° (95% CI 128.3 to 133.7, n=3)",
+    "C10 at 4.6 chains/nm²: 130.1° (95% CI 125.8 to 134.4, n=3)",
+    "C8 at 4.6 chains/nm²: 129.9° (95% CI 127.4 to 132.5, n=3)",
+    "C14 at 4.6 chains/nm²: 129.9° (95% CI 125.2 to 134.6, n=3)",
+    "C16 at 3.5 chains/nm²: 129.8° (95% CI 121.8 to 137.9, n=3)",
+    "C16 at 4.6 chains/nm²: 129.6° (95% CI 129.3 to 129.9, n=3)",
+    "C6 at 4.6 chains/nm²: 129.5° (95% CI 127.1 to 131.8, n=3)",
+    "C18 at 4.6 chains/nm²: 129.5° (95% CI 125.0 to 133.9, n=3)",
+    "C18 at 3.5 chains/nm²: 128.4° (95% CI 123.8 to 132.9, n=3)"
+  ],
+  "comparisons": {
+    "alk_c14_d35": {
+      "vs_f8h": "−0.5° (95% CI −4.7 to 3.8; not resolved)",
+      "vs_ch3": "4.0° (95% CI −0.4 to 8.4; not resolved)"
+    },
+    "alk_c12_d35": {
+      "vs_f8h": "−1.0° (95% CI −2.9 to 0.9; not resolved)",
+      "vs_ch3": "3.4° (95% CI 2.0 to 4.9; resolved)"
+    },
+    "alk_c14_d25": {
+      "vs_f8h": "−1.4° (95% CI −3.3 to 0.6; not resolved)",
+      "vs_ch3": "3.1° (95% CI 1.5 to 4.7; resolved)"
+    },
+    "alk_c06_d35": {
+      "vs_f8h": "−1.6° (95% CI −4.0 to 0.8; not resolved)",
+      "vs_ch3": "2.9° (95% CI 0.7 to 5.1; resolved)"
+    },
+    "alk_c08_d25": {
+      "vs_f8h": "−1.7° (95% CI −16.7 to 13.3; not resolved)",
+      "vs_ch3": "2.7° (95% CI −14.7 to 20.2; not resolved)"
+    },
+    "alk_c10_d35": {
+      "vs_f8h": "−1.8° (95% CI −4.3 to 0.6; not resolved)",
+      "vs_ch3": "2.6° (95% CI 0.3 to 5.0; resolved)"
+    },
+    "alk_c12_d25": {
+      "vs_f8h": "−1.9° (95% CI −4.4 to 0.6; not resolved)",
+      "vs_ch3": "2.6° (95% CI 0.1 to 5.0; resolved)"
+    },
+    "alk_c10_d25": {
+      "vs_f8h": "−3.0° (95% CI −5.2 to −0.9; resolved)",
+      "vs_ch3": "1.5° (95% CI −0.5 to 3.4; not resolved)"
+    },
+    "alk_c18_d25": {
+      "vs_f8h": "−3.1° (95% CI −6.3 to 0.2; not resolved)",
+      "vs_ch3": "1.4° (95% CI −1.9 to 4.8; not resolved)"
+    },
+    "alk_c08_d35": {
+      "vs_f8h": "−3.1° (95% CI −7.9 to 1.8; not resolved)",
+      "vs_ch3": "1.4° (95% CI −3.7 to 6.5; not resolved)"
+    },
+    "alk_c16_d25": {
+      "vs_f8h": "−3.6° (95% CI −5.9 to −1.3; resolved)",
+      "vs_ch3": "0.9° (95% CI −1.3 to 3.0; not resolved)"
+    },
+    "alk_c10_d46": {
+      "vs_f8h": "−4.5° (95% CI −7.9 to −1.1; resolved)",
+      "vs_ch3": "0.0° (95% CI −3.5 to 3.5; not resolved)"
+    },
+    "alk_c08_d46": {
+      "vs_f8h": "−4.7° (95% CI −6.9 to −2.4; resolved)",
+      "vs_ch3": "−0.2° (95% CI −2.2 to 1.9; not resolved)"
+    },
+    "alk_c14_d46": {
+      "vs_f8h": "−4.7° (95% CI −8.5 to −1.0; resolved)",
+      "vs_ch3": "−0.3° (95% CI −4.1 to 3.6; not resolved)"
+    },
+    "alk_c16_d35": {
+      "vs_f8h": "−4.8° (95% CI −11.8 to 2.2; not resolved)",
+      "vs_ch3": "−0.3° (95% CI −7.6 to 7.0; not resolved)"
+    },
+    "alk_c16_d46": {
+      "vs_f8h": "−5.0° (95% CI −6.9 to −3.1; resolved)",
+      "vs_ch3": "−0.5° (95% CI −2.0 to 0.9; not resolved)"
+    },
+    "alk_c06_d46": {
+      "vs_f8h": "−5.1° (95% CI −7.3 to −3.0; resolved)",
+      "vs_ch3": "−0.7° (95% CI −2.6 to 1.3; not resolved)"
+    },
+    "alk_c18_d46": {
+      "vs_f8h": "−5.1° (95% CI −8.7 to −1.6; resolved)",
+      "vs_ch3": "−0.7° (95% CI −4.3 to 3.0; not resolved)"
+    },
+    "alk_c18_d35": {
+      "vs_f8h": "−6.2° (95% CI −9.9 to −2.6; resolved)",
+      "vs_ch3": "−1.8° (95% CI −5.5 to 2.0; not resolved)"
+    }
+  },
+  "counts": {
+    "n_items": 64,
+    "n_accepted": 56,
+    "n_rejected": 8,
+    "n_rerun": 1,
+    "rejection_rate": 0.125
+  },
+  "references": {
+    "ref_f8h.summary": "134.6° (95% CI 132.7 to 136.5, n=5)",
+    "ref_ch3.summary": "130.1° (95% CI 128.7 to 131.6, n=5)"
+  },
+  "prose_template": {
+    "headline": "Best candidate this round is {alk_c14_d35.summary}; its difference from the fluorinated reference ({ref_f8h.summary}) is {alk_c14_d35.vs_f8h}, so it is not resolved as better, worse or equivalent, and {n_rejected} runs were not accepted.",
+    "caveats": [
+      "{n_rejected} of {n_items} runs were not accepted ({rejection_rate}); this count includes {n_rerun} rerun.",
+      "The ranking of the {n_candidates} candidates is by mean angle only; the top candidates have overlapping confidence intervals, so their order is not resolved.",
+      "The top candidate is also not resolved against the methyl-terminated reference ({ref_ch3.summary}): {alk_c14_d35.vs_ch3}.",
+      "The runner-up, {alk_c12_d35.label}, is resolved above the methyl-terminated reference ({alk_c12_d35.vs_ch3}), but its difference from the fluorinated reference is not resolved ({alk_c12_d35.vs_f8h}).",
+      "{alk_c08_d25.summary} rests on only two seeds and has a very wide interval; its comparison with the fluorinated reference is not resolved ({alk_c08_d25.vs_f8h}).",
+      "Several candidates are resolved below the fluorinated reference, including all those at the highest grafting density, for example {alk_c16_d46.label} at {alk_c16_d46.vs_f8h}."
+    ]
+  },
+  "numbers_source": "every number was computed in agents/reporting.py; the Reporter wrote only placeholders",
+  "meta": {
+    "round": 1,
+    "session": "report-r1",
+    "requested_model": "claude-opus-5-5",
+    "models_used": {
+      "claude-opus-5-5": 1
+    },
+    "fallback_used": false,
+    "replayed_calls": 0,
+    "usage": {
+      "input_tokens": 4888,
+      "output_tokens": 778,
+      "calls": 1
+    },
+    "prompt_version": "2",
+    "agent_code_sha": "a9201eae447dbf0b",
+    "rendered_again": "rejection-rate rounding fixed (12.5 -> 13%); prose unchanged, no new call",
+    "agent_code_sha_at_render": "6e1da36d4195cd08"
+  }
+}
