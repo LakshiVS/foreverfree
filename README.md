@@ -53,10 +53,15 @@ reach fluorinated water repellency.
   Described without the rule (all runs averaged, exploratory), the finalists sit at about 46–57°, at or
   below CH3 (about 60°) and well below F8H2 (about 77°): nothing suggests the PFAS-free monolayers repel
   oil the way the fluorinated one does.
-- **Agents:** the Scientist agent, replayed 10 times against 1,000 random selections with the same
-  budget, found the same best angle as random (133.9° vs 133.8°): no edge on a grid this flat
-  ([`results/agent_benchmark.json`](results/agent_benchmark.json)). The Prosecutor and Judge reviewed all
-  70 checked screening and finalist runs; no verdict differed from the automatic checks.
+- **Agents (evaluation package, PROTOCOL section 9, [`docs/agent-evaluation.md`](docs/agent-evaluation.md)).**
+  Each study was fixed and its set frozen before scoring; all metrics are computed by code.
+  An LLM reviewer catches 24/24 planted faults across six categories with 0/12 false alarms, against
+  1/24 for the recorded checks alone, but the Judge alone, the Prosecutor alone and both together
+  score the same, so this set cannot show value from the second agent. The Engineer chooses an
+  acceptable action for 13/13 failed runs with no unsafe action. The Reporter passes all integrity rules
+  on 18/18 summaries, and code rejects 32/32 tampered summaries. **The Scientist does worse than random
+  selection** at budgets of 3 and 5 (it follows the textbook "denser is better" prior, which this model
+  contradicts). The live round (5 off-grid coatings it proposed) is pending on the cluster.
 
 **Verification (fault-injection studies, each set fixed before scoring).**
 
@@ -123,7 +128,7 @@ flowchart LR
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r env/requirements.txt
-.venv/bin/pytest -q                                   # 60 tests, including the file lock
+.venv/bin/pytest -q                                   # tests, including the file lock
 ```
 
 On CARC Discovery, from the repo root (light commands only on the login node):
