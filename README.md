@@ -50,6 +50,9 @@ reach fluorinated water repellency.
   under its own rule**: a run counts only if its last four 0.25 ns blocks lie within 8°, and oil droplets
   fluctuate more than that (5–15° within a run, with no drift), so no CH3 or F8H2 run qualifies and the
   planned comparison cannot be made ([`results/oil_followup.json`](results/oil_followup.json)).
+  A pre-declared 2 ns extension of every run, judged on a 3 ns average (PROTOCOL 0.4.4), settled 7 of 13
+  runs but left no usable F8H2 run (one extension crashed, the other still drifted), so the comparison
+  stays inconclusive.
   Described without the rule (all runs averaged, exploratory), the finalists sit at about 46–57°, at or
   below CH3 (about 60°) and well below F8H2 (about 77°): nothing suggests the PFAS-free monolayers repel
   oil the way the fluorinated one does.
