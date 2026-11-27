@@ -1,0 +1,28 @@
+{
+  "continues": "O_f8h_s1",
+  "start_state": "/project2/anakano_429/vanithas/foreverfree/runs/O_f8h_s1/final.data",
+  "hf_scale": 0.75,
+  "extra_ns": 2.0,
+  "fields": {
+    "kspace_style": "pppm",
+    "kspace_accuracy": "1.0e-4",
+    "frozen_types": "3 4",
+    "probe_types": "9 10",
+    "liquid_types": "9 10 11 12",
+    "top_types": "5",
+    "thermo_every": 500,
+    "shake_bonds": "7 12 13",
+    "timestep": 2.0,
+    "dump_every": 1000,
+    "render_every": 25000,
+    "n_steps": 1000000,
+    "start_data": "../final.data",
+    "cross_coeffs": "# cross terms: H-F epsilon x 0.75 vs geometric mean (Song, Rossky & Maroncelli 2003)\npair_coeff      4 8 0.029906 2.7157  # HB-F\npair_coeff      4 5 0.029906 2.7157  # HB-FT\npair_coeff      2 8 0.027996 2.7157  # HC-F\npair_coeff      2 5 0.027996 2.7157  # HC-FT\npair_coeff      8 12 0.027996 2.7157  # LH2-F\npair_coeff      5 12 0.027996 2.7157  # LH2-FT\npair_coeff      8 11 0.029906 2.7157  # LH3-F\npair_coeff      5 11 0.029906 2.7157  # LH3-FT"
+  },
+  "start_offset_ns": 5.0,
+  "input_hash": "77a4a07dff2d7240",
+  "provenance": {
+    "git_commit": "f906c7477688",
+    "protocol_version": "0.4.4"
+  }
+}
