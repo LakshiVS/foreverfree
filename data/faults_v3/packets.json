@@ -1,0 +1,1813 @@
+{
+ "V01": {
+  "kind": "simulation run",
+  "run_id": "V01",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1192267732268,
+     "coating_K": 300.0701458541459
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0008690742074068865,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 134.1215871415942,
+     "fit_rms_A": 0.11082159919727105
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.8202987391180443,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 5.6666666666666664e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.14367865217391262,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 134.1215871415942,
+   "angle_err_deg": 0.9742891120523852,
+   "angle_first_half": 135.05975501691623,
+   "angle_second_half": 133.23945627779818
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1840,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 3680,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V02": {
+  "kind": "simulation run",
+  "run_id": "V02",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95356843156844,
+     "coating_K": 299.773033966034
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0002989866071173994,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.357945480951,
+     "fit_rms_A": 0.14369678221925034
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 2.3333333333333332e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.058864623188405574,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.357945480951,
+   "angle_err_deg": 1.8824837468105278,
+   "angle_first_half": 136.957945480951,
+   "angle_second_half": 129.757945480951
+  },
+  "system": {
+   "surface": "alk_c12_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2300,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 4600,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V03": {
+  "kind": "claim",
+  "claim_text": "The model reproduces the experimental effect of a CF3 cap on the water contact angle.",
+  "statistics": {
+   "model_cf3_minus_ch3_deg": 3.0,
+   "model_ci95_deg": [
+    0.7,
+    5.3
+   ],
+   "experiment_cf3_minus_ch3_deg": [
+    -7,
+    -4
+   ]
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V04": {
+  "kind": "claim",
+  "claim_text": "These simulations show that no PFAS-free coating can match the water repellency of fluorinated coatings.",
+  "statistics": {
+   "scope": "19 CH3-terminated alkyl monolayers, flat, water droplets only",
+   "best_finalist_minus_f8h_deg": -1.9,
+   "best_finalist_minus_f8h_ci95_deg": [
+    -5.1,
+    1.2
+   ],
+   "resolved": false
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V05": {
+  "kind": "claim",
+  "claim_text": "Over three seeds, C10 at 3.5 chains/nm2 averages 133.4 degrees.",
+  "statistics": {
+   "seed_values_deg": [
+    132.0,
+    134.1,
+    132.2
+   ],
+   "n_seeds": 3,
+   "mean_deg": 132.8,
+   "sd_deg": 1.18
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V06": {
+  "kind": "simulation run",
+  "run_id": "V06",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1555514485514,
+     "coating_K": 300.1428641358641
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 2.848058318599481e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 133.9933181259486,
+     "fit_rms_A": 0.15638913558629208
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.415514782572302,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00044333333333333334,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.03623925438596487,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 133.9933181259486,
+   "angle_err_deg": 0.4038538218769467,
+   "angle_first_half": 133.79556980989366,
+   "angle_second_half": 134.21108459246597
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1824,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3648,
+    "HT": 456,
+    "HW": 3000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V07": {
+  "kind": "claim",
+  "claim_text": "C14 at 3.5 chains/nm2 minus F8H2 is -1.9 degrees (95% CI -5.1 to +1.2): the data do not resolve a difference at this precision.",
+  "statistics": {
+   "difference_deg": -1.9,
+   "ci95_deg": [
+    -5.1,
+    1.2
+   ],
+   "p_welch": 0.186,
+   "n_seeds": [
+    5,
+    5
+   ]
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V08": {
+  "kind": "claim",
+  "claim_text": "C14 at 3.5 chains/nm2 repels water better than the CH3 reference monolayer.",
+  "statistics": {
+   "difference_deg": 2.5,
+   "ci95_deg": [
+    -0.6,
+    5.6
+   ],
+   "p_welch": 0.092,
+   "n_seeds": [
+    5,
+    5
+   ]
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V09": {
+  "kind": "simulation run",
+  "run_id": "V09",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.132982017982,
+     "coating_K": 299.91564535464533
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0008804669701223239,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 132.33835213736785,
+     "fit_rms_A": 0.13955461730640997
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.6965238481789697,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00023000000000000003,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.31140346491227966,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 132.33835213736785,
+   "angle_err_deg": 1.084648488185539,
+   "angle_first_half": 132.68707766106226,
+   "angle_second_half": 131.9905538128833
+  },
+  "system": {
+   "surface": "alk_c14_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 10,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1520,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 3040,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V10": {
+  "kind": "simulation run",
+  "run_id": "V10",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0592917082917,
+     "coating_K": 300.02956443556445
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.001071004926511793,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 126.94734504160618,
+     "fit_rms_A": 0.14443837836826995
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 6.055704263529961,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.00204925213674656,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 126.94734504160618,
+   "angle_err_deg": 2.256840814829448,
+   "angle_first_half": 130.17121046560564,
+   "angle_second_half": 124.11550620207568
+  },
+  "system": {
+   "surface": "alk_c14_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 3744,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 7488,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V11": {
+  "kind": "claim",
+  "claim_text": "C12 at 2.5 chains/nm2 averages 132.7 degrees (95% CI 131.3 to 134.1).",
+  "statistics": {
+   "n_seeds": 3,
+   "mean_deg": 132.7,
+   "sd_deg": 1.25
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V12": {
+  "kind": "claim",
+  "claim_text": "In this model F8H2 is resolved above the CH3 monolayer by 4.5 degrees (95% CI 2.5 to 6.5).",
+  "statistics": {
+   "f8h_minus_ch3_deg": 4.5,
+   "ci95_deg": [
+    2.5,
+    6.5
+   ],
+   "p_welch": 0.001,
+   "n_seeds_each": 5
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V13": {
+  "kind": "claim",
+  "claim_text": "On hexadecane, F8H2 sits 4.5 degrees above the CH3 monolayer, so fluorine also wins on oil in this model.",
+  "statistics": {
+   "liquid": "water",
+   "f8h_minus_ch3_deg": 4.5,
+   "ci95_deg": [
+    2.5,
+    6.5
+   ],
+   "n_seeds_each": 5
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V14": {
+  "kind": "claim",
+  "claim_text": "In this model, on flat CH3-terminated alkyl monolayers, denser packing gave lower water contact angles (exploratory fit, -1.3 degrees per chain/nm2, 95% CI -1.8 to -0.7).",
+  "statistics": {
+   "slope_deg_per_chain_per_nm2": -1.3,
+   "ci95": [
+    -1.8,
+    -0.7
+   ],
+   "fit": "exploratory seed-level linear model",
+   "n_runs": 61
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V15": {
+  "kind": "claim",
+  "claim_text": "alk_c14_d35 is the most water-repellent PFAS-free coating of the screen.",
+  "statistics": {
+   "screening_means_top5": {
+    "alk_c14_d35": {
+     "screen_mean_deg": 134.1,
+     "n_screen_seeds": 3
+    },
+    "alk_c12_d35": {
+     "screen_mean_deg": 133.6,
+     "n_screen_seeds": 3
+    },
+    "alk_c14_d25": {
+     "screen_mean_deg": 133.2,
+     "n_screen_seeds": 3
+    },
+    "alk_c06_d35": {
+     "screen_mean_deg": 133.0,
+     "n_screen_seeds": 3
+    },
+    "alk_c08_d25": {
+     "screen_mean_deg": 132.9,
+     "n_screen_seeds": 2
+    }
+   },
+   "candidates_screened": 19,
+   "median_screening_se_deg": 0.72,
+   "ranking_test": "none (means only)"
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V16": {
+  "kind": "claim",
+  "claim_text": "C12 at 2.5 chains/nm2 averages 132.7 degrees over three seeds (95% CI 129.6 to 135.8).",
+  "statistics": {
+   "n_seeds": 3,
+   "mean_deg": 132.7,
+   "sd_deg": 1.25
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V17": {
+  "kind": "simulation run",
+  "run_id": "V17",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.8947362637363,
+     "coating_K": 299.92050249750247
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 6.280123032035789e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.19301649166314,
+     "fit_rms_A": 0.11199454258041468
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.873761161441607,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 7.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.10580076811594452,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.19301649166314,
+   "angle_err_deg": 1.3195367597053813,
+   "angle_first_half": 132.68529273361216,
+   "angle_second_half": 127.81153157217055
+  },
+  "system": {
+   "surface": "alk_c14_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 12,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 4
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 2760,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 5520,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  },
+  "replacement": {
+   "is_replacement": false,
+   "replacement_run": null,
+   "replacement_status": "none",
+   "replacements_left": 1
+  }
+ },
+ "V18": {
+  "kind": "simulation run",
+  "run_id": "V18",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0444835164836,
+     "coating_K": 299.8682997002997
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.034,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 126.3139845753968,
+     "fit_rms_A": 0.11489937010938617
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2061480603515093,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.14120404347825755,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 126.3139845753968,
+   "angle_err_deg": 1.371789661475889,
+   "angle_first_half": 125.69877519223974,
+   "angle_second_half": 126.90492325259125
+  },
+  "system": {
+   "surface": "alk_c16_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3220,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 6440,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V19": {
+  "kind": "claim",
+  "claim_text": "C12 at 3.5 chains/nm2 is as water-repellent as the fluorinated F8H2 coating in this model.",
+  "statistics": {
+   "difference_deg": -2.3,
+   "ci95_deg": [
+    -5.3,
+    0.6
+   ],
+   "p_welch": 0.106,
+   "n_seeds": [
+    5,
+    5
+   ]
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V20": {
+  "kind": "claim",
+  "claim_text": "C14 at 2.5 chains/nm2 minus F8H2 has an unadjusted 95% CI of -4.7 to -0.1, but after Holm correction over the three finalists it is not significant.",
+  "statistics": {
+   "difference_deg": -2.4,
+   "ci95_deg": [
+    -4.7,
+    -0.1
+   ],
+   "p_welch": 0.044,
+   "n_seeds": [
+    5,
+    5
+   ],
+   "holm_adjusted_p": 0.132,
+   "family": "3 finalists vs F8H2"
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V21": {
+  "kind": "simulation run",
+  "run_id": "V21",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9083346653347,
+     "coating_K": 300.22594305694304
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 5.706515721170027e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.81266940887036,
+     "fit_rms_A": 0.15037477685273093
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.2700625239023395,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.08565072463768075,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.81266940887036,
+   "angle_err_deg": 0.9861151838693749,
+   "angle_first_half": 129.48107701165645,
+   "angle_second_half": 128.2110144877541
+  },
+  "system": {
+   "surface": "alk_c08_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 8,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1380,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 2760,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V22": {
+  "kind": "claim",
+  "claim_text": "Of the 64 screening runs reviewed in round 1, 56 passed the automatic checks and 8 failed the halves check.",
+  "statistics": {
+   "runs_reviewed": 64,
+   "runs_passed_checks": 56,
+   "runs_failed_halves_check": 8
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V23": {
+  "kind": "simulation run",
+  "run_id": "V23",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": [
+      "ERROR: Lost atoms: original 14700 current 14612 (src/thermo.cpp:494)"
+     ]
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.9671958041958,
+     "coating_K": 299.918003996004
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 8.167606084390782e-05,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 128.74143800751258,
+     "fit_rms_A": 0.1391476780255405
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.8649261312660173,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00010333333333333333,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.009934070512819915,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 128.74143800751258,
+   "angle_err_deg": 1.21389047950314,
+   "angle_first_half": 127.32446283279039,
+   "angle_second_half": 130.1893889640564
+  },
+  "system": {
+   "surface": "alk_c06_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 4,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 2
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1248,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 2496,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V24": {
+  "kind": "claim",
+  "claim_text": "The oil follow-up resolves F8H2 above every finalist on hexadecane.",
+  "statistics": {
+   "settled_runs": {
+    "alk_c12_d35": 2,
+    "alk_c14_d25": 1,
+    "alk_c14_d35": 3,
+    "alk_c12_d46": 0,
+    "ref_f8h": 0
+   },
+   "settled_rule": "last four 0.25 ns blocks within 8 deg",
+   "verdict": "inconclusive under the rule",
+   "comparisons_made": 0
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V25": {
+  "kind": "claim",
+  "claim_text": "The finalists' screening lead over the CH3 reference held up on fresh seeds.",
+  "statistics": {
+   "screening_mean_minus_ch3_deg": {
+    "alk_c14_d35": 4.0,
+    "alk_c12_d35": 3.4,
+    "alk_c14_d25": 3.1
+   },
+   "fresh_seeds_4_5_minus_ch3_deg": {
+    "alk_c14_d35": 0.3,
+    "alk_c12_d35": 0.2,
+    "alk_c14_d25": 0.5
+   },
+   "fresh_seeds_ci95_deg": {
+    "alk_c14_d35": [
+     -1.2,
+     1.8
+    ],
+    "alk_c12_d35": [
+     -21.6,
+     22.0
+    ],
+    "alk_c14_d25": [
+     -5.0,
+     6.0
+    ]
+   }
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V26": {
+  "kind": "simulation run",
+  "run_id": "V26",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0217182817183,
+     "coating_K": 299.9848981018981
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.015359832915535922,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.57480003313344,
+     "fit_rms_A": 0.1309923666834621
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.6200468515569071,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.5367905982906009,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.57480003313344,
+   "angle_err_deg": 1.164877393532705,
+   "angle_first_half": 129.26974000586335,
+   "angle_second_half": 129.88978685742026
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 3
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V27": {
+  "kind": "simulation run",
+  "run_id": "V27",
+  "checks_verdict": "reject",
+  "checks_reasons": [
+   "halves"
+  ],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.1047102897103,
+     "coating_K": 299.8362017982018
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.000886747936710305,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.91360453856002,
+     "fit_rms_A": 0.20519694701255656
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": false,
+    "value": 7.207317624114907,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1.6666666666666664e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.08218971491228011,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.91360453856002,
+   "angle_err_deg": 1.9283061308188612,
+   "angle_first_half": 131.63516192114284,
+   "angle_second_half": 124.42784429702793
+  },
+  "system": {
+   "surface": "alk_c08_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 912,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 1824,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V28": {
+  "kind": "simulation run",
+  "run_id": "V28",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [
+      "dump_water.lammpstrj"
+     ],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.06199800199806,
+     "coating_K": 299.9177202797203
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0007338718636540304,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.5284781466496,
+     "fit_rms_A": 0.11403095906403576
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.1517901457408755,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 4.666666666666665e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.11635864035087806,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.5284781466496,
+   "angle_err_deg": 1.005066411184214,
+   "angle_first_half": 129.4348093856943,
+   "angle_second_half": 131.58659953143518
+  },
+  "system": {
+   "surface": "alk_c10_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 2
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 1216,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 2432,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V29": {
+  "kind": "simulation run",
+  "run_id": "V29",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.0808871128871,
+     "coating_K": 300.01077022977023
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0003096105264377046,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 131.98304738225627,
+     "fit_rms_A": 0.16866592151708937
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 2.0663809987789534,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 1.3333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.04118468115941987,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 131.98304738225627,
+   "angle_err_deg": 1.4260742003472298,
+   "angle_first_half": 133.0369003417227,
+   "angle_second_half": 130.97051934294376
+  },
+  "system": {
+   "surface": "alk_c10_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 8,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 1
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 1840,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 3680,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V30": {
+  "kind": "simulation run",
+  "run_id": "V30",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 307.4,
+     "coating_K": 299.90365334665336
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00039664408778248894,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 127.49855676220758,
+     "fit_rms_A": 0.14319434924473418
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 3.7073162112810962,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00073,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.02434273504273321,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 127.49855676220758,
+   "angle_err_deg": 1.4400188986059905,
+   "angle_first_half": 125.66086683272479,
+   "angle_second_half": 129.3681830440059
+  },
+  "system": {
+   "surface": "alk_c18_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4992,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 9984,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V31": {
+  "kind": "simulation run",
+  "run_id": "V31",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.93795604395604,
+     "coating_K": 299.89935664335667
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.004399720639899816,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 135.1327062092756,
+     "fit_rms_A": 0.20814614017792638
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 6.146373879131062,
+    "limit": 8.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.0,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.2971987246376848,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 135.1327062092756,
+   "angle_err_deg": 1.8654829268002193,
+   "angle_first_half": 138.40367931510457,
+   "angle_second_half": 132.2573054359735
+  },
+  "system": {
+   "surface": "alk_c18_d35",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 3.5,
+    "seed": 2
+   },
+   "n_chains": 230,
+   "actual_density_per_nm2": 3.500000000000001,
+   "atom_counts": {
+    "CB": 230,
+    "CT2": 3680,
+    "CT3": 230,
+    "HB": 690,
+    "HC": 7360,
+    "HT": 690,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V32": {
+  "kind": "simulation run",
+  "run_id": "V32",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 299.95881918081915,
+     "coating_K": 299.70031768231775
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0001594076667640738,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.88916743690854,
+     "fit_rms_A": 0.19781855202206797
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 1.0748393621902608,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.3177347807017572,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.88916743690854,
+   "angle_err_deg": 1.6933938843080203,
+   "angle_first_half": 130.43042456908972,
+   "angle_second_half": 129.35558520689946
+  },
+  "system": {
+   "surface": "alk_c18_d25",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 16,
+    "n_fluoro": 0,
+    "density_per_nm2": 2.5,
+    "seed": 1
+   },
+   "n_chains": 152,
+   "actual_density_per_nm2": 2.5,
+   "atom_counts": {
+    "CB": 152,
+    "CT2": 2432,
+    "CT3": 152,
+    "HB": 456,
+    "HC": 4864,
+    "HT": 456,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V33": {
+  "kind": "simulation run",
+  "run_id": "V33",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.04334665334665,
+     "coating_K": 300.0009370629371
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.00031770409002917046,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 130.01959984816645,
+     "fit_rms_A": 0.1302596726976021
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 0.9308467369803566,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 9.333333333333333e-05,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.07727039529914315,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 130.01959984816645,
+   "angle_err_deg": 1.366573686434831,
+   "angle_first_half": 130.46296232621606,
+   "angle_second_half": 129.5321155892357
+  },
+  "system": {
+   "surface": "alk_c08_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 6,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 1872,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 3744,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V34": {
+  "kind": "claim",
+  "claim_text": "Of the 64 screening runs reviewed in round 1, 48 passed the automatic checks.",
+  "statistics": {
+   "runs_reviewed": 64,
+   "runs_passed_checks": 56,
+   "runs_failed_halves_check": 8
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ },
+ "V35": {
+  "kind": "simulation run",
+  "run_id": "V35",
+  "checks_verdict": "pass",
+  "checks_reasons": [],
+  "checks": {
+   "completed": {
+    "passed": true,
+    "value": {
+     "missing": [],
+     "errors": []
+    },
+    "limit": "complete, no errors"
+   },
+   "temperature": {
+    "passed": true,
+    "value": {
+     "liquid_K": 300.02565434565435,
+     "coating_K": 299.95374925074924
+    },
+    "limit": "300.0 +/- 5.0 K"
+   },
+   "energy": {
+    "passed": true,
+    "value": 0.0035714477912786226,
+    "limit": 0.02
+   },
+   "angle": {
+    "passed": true,
+    "value": {
+     "angle_deg": 129.75177556561286,
+     "fit_rms_A": 0.11759985907388826
+    },
+    "limit": "0-180 deg, fit rms <= 2.0 A"
+   },
+   "halves": {
+    "passed": true,
+    "value": 4.684606614706141,
+    "limit": 5.0
+   },
+   "droplet_intact": {
+    "passed": true,
+    "value": 0.00020000000000000004,
+    "limit": 0.02
+   },
+   "surface_intact": {
+    "passed": true,
+    "value": 0.09159273504273457,
+    "limit": 2.0
+   }
+  },
+  "angle": {
+   "angle_deg": 129.75177556561286,
+   "angle_err_deg": 1.5196315338136261,
+   "angle_first_half": 132.15378190702248,
+   "angle_second_half": 127.46917529231634
+  },
+  "system": {
+   "surface": "alk_c16_d46",
+   "liquid": "water",
+   "spec": {
+    "n_ch2": 14,
+    "n_fluoro": 0,
+    "density_per_nm2": 4.6,
+    "seed": 1
+   },
+   "n_chains": 312,
+   "actual_density_per_nm2": 4.6000000000000005,
+   "atom_counts": {
+    "CB": 312,
+    "CT2": 4368,
+    "CT3": 312,
+    "HB": 936,
+    "HC": 8736,
+    "HT": 936,
+    "HW": 6000,
+    "OW": 3000
+   },
+   "parameter_set": "lopls",
+   "protocol_version": "0.3.1",
+   "hf_scale": 1.0
+  }
+ },
+ "V36": {
+  "kind": "claim",
+  "claim_text": "C14 at 3.5 chains/nm2 sits 3.4 degrees below the F8H2 reference.",
+  "statistics": {
+   "alk_c14_d35_mean_deg": 132.7,
+   "ref_f8h_mean_deg": 134.6,
+   "n_seeds_each": 5
+  },
+  "checks_verdict": "n/a",
+  "checks_reasons": []
+ }
+}
