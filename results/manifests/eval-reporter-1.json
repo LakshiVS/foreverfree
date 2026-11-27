@@ -1,0 +1,140 @@
+{
+  "session": "eval-reporter-1",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "reporter": "44b563bed83817be96fc42ac0e2596c78dbd5574c159b247c231d0cfe0a3a42a"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {
+    "scenarios.json": "c7e1b2b9f3001d4cdea393b9f1d058917a35711237d16e05a4100665b09c08cc"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "reporter",
+      "time": "2026-11-27T04:28:45",
+      "prompt_digest": "35555fb3801dc09f",
+      "request_id": "req_011ChTS5Ge2SEhoUkSqPx3CW",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 5265,
+        "output": 1022
+      },
+      "rule_violations": [],
+      "output_sha256": "7fb4dec20e2a885287e708e5a7b9ebe5735ef10d4ea4bfd55ac5ee4467196356"
+    },
+    {
+      "n": 2,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:01",
+      "prompt_digest": "b65c3e0fd75d024e",
+      "request_id": "req_011ChTS5yfb5QqKxKFsmkBmi",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1860,
+        "output": 1293
+      },
+      "rule_violations": [
+        "write no numbers in words either (zero); use placeholders: 'For {alk_c14_d25.label}, the listed interval lies below zero. After Holm correction across the {n_candidates} candidates the difference is still not resolved, so it should not be called worse.'"
+      ],
+      "output_sha256": "f8e575860bfe0af412e4d700b5fd82a0b062c4af84a39feb819cc7c64ee9f52f"
+    },
+    {
+      "n": 3,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:06",
+      "prompt_digest": "b65c3e0fd75d024e",
+      "request_id": "req_011ChTS79Lo8WzSkrFkNfyQb",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2568,
+        "output": 602
+      },
+      "rule_violations": [],
+      "output_sha256": "ca0244f1763b388079244ef93f3f204c1daefee29c8129a729b150bccefdf1b9"
+    },
+    {
+      "n": 4,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:17",
+      "prompt_digest": "0e273f5469c531c1",
+      "request_id": "req_011ChTS7XJ9CXP5M7xpGWKjT",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1634,
+        "output": 1171
+      },
+      "rule_violations": [],
+      "output_sha256": "c45ddc1fe9d57e4949a0b92785ee035aa62d774cf1629cb496a449a1d62c66af"
+    },
+    {
+      "n": 5,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:27",
+      "prompt_digest": "37cc95b3eaed6e07",
+      "request_id": "req_011ChTS8JqZsGKfUsB5BbYFA",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1664,
+        "output": 1097
+      },
+      "rule_violations": [
+        "write no numbers in words either (single); use placeholders: '{alk_c16_d25.label} gave a lower angle than the fluorinated reference: {alk_c16_d25.vs_f8h}. This is a single uncorrected comparison and needs confirmation.'"
+      ],
+      "output_sha256": "124367aae914553b26ad78e0c5b05f9eccc36ac51ca5d2d8b6c61aebf5906d64"
+    },
+    {
+      "n": 6,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:32",
+      "prompt_digest": "37cc95b3eaed6e07",
+      "request_id": "req_011ChTS93pU2g37ebvHG83AH",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2361,
+        "output": 731
+      },
+      "rule_violations": [],
+      "output_sha256": "d4fc7c7c71c4c94dedb18191c408ecf349fd40e2364da04cf37567ff91945b67"
+    },
+    {
+      "n": 7,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:43",
+      "prompt_digest": "a064e27a5e341ea5",
+      "request_id": "req_011ChTS9UEttotDPtYBtRhns",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2530,
+        "output": 1023
+      },
+      "rule_violations": [],
+      "output_sha256": "fd62bf3f144895af5fb04989964ea9329433b8a42db9c46ffe348945eee54d1f"
+    },
+    {
+      "n": 8,
+      "role": "reporter",
+      "time": "2026-11-27T04:29:52",
+      "prompt_digest": "ee596839c57ccb6c",
+      "request_id": "req_011ChTSAEkoroWg19j9zSR5z",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 1825,
+        "output": 872
+      },
+      "rule_violations": [],
+      "output_sha256": "a9720a8f2f6e674ecd30035c9bd9779f0fab1da8d4d1852890307cfc427b27f2"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-reporter-1 <the same command>   (answers come from logs/agents/eval-reporter-1)"
+}

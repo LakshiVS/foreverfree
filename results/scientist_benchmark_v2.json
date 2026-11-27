@@ -1,0 +1,1409 @@
+{
+  "answers": {
+    "B3": [
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "At near-full packing (4.6 chains/nm2), longer alkyl chains gain van der Waals cohesion and form more ordered, crystalline-like monolayers that expose mainly CH3 termini and hide CH2 gauche defects, so the contact angle should rise modestly above C12's 130.1 deg and plateau around C16-C18. Lower densities (2.5-3.5) let chains tilt and disorder, exposing CH2 groups and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at the densest packing should give the most ordered, CH3-dominated surface, making it the strongest candidate to match or beat F8H2."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Dense C16 tests whether the chain-length benefit has already plateaued, and it is a likely near-optimal coating in its own right."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Dense C14, together with the known C12 result, maps the chain-length trend at fixed high density and shows where ordering gains saturate."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-00",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 650,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-00"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle is highest when the monolayer is densely packed (4.6 chains/nm2, near the crystalline limit) so that only CH3 termini are exposed. Longer chains increase van der Waals cohesion and all-trans order, which suppresses gauche defects that expose CH2 groups. So the C14-C18 chains at 4.6 chains/nm2 should match or slightly exceed C12 at 4.6 (130.1 deg). Lower densities should give lower angles because the chains tilt and disorder.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at the densest packing should give the most ordered, crystalline-like surface of exposed CH3 groups, so it is the most likely to reach the highest angle."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A long, densely packed chain is a strong second contender, and it tests whether the angle plateaus or keeps rising beyond C12 to C14."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the C12 reference, this maps the chain-length trend at full density with a high-probability candidate, showing where gains from chain order saturate."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-01",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 577,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-01"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "At the densest packing (4.6 chains/nm2) chains are crystalline and all-trans, exposing a nearly pure CH3 surface. Longer chains add van der Waals cohesion that suppresses gauche defects and CH2 exposure, so the contact angle should rise modestly above the C12 value (130.1 deg) and plateau around C16-C18. Lower densities should tilt and disorder the chains, expose CH2 groups and lower the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at full packing should have the strongest interchain cohesion, the fewest defects and the purest CH3 surface, so it is the most likely to give the highest angle."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "This tests whether the angle has already plateaued between C12 and C18 at full packing, a regime where SAM order is known to saturate."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the C12 baseline and the C16 and C18 runs, it maps the chain-length trend at fixed dense packing and shows where the order-driven gain levels off."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-02",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 725,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-02"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "At the densest packing (4.6 chains/nm2), chains are crystalline and all-trans, so the surface is mostly CH3 groups. Longer chains should add van der Waals cohesion and order, which suppresses gauche defects that expose CH2, so the angle should rise slightly above C12's 130.1 deg and then plateau. Lower densities let chains tilt and disorder, exposing CH2 and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at the densest packing should give the most ordered, fully CH3-terminated surface, which makes it the most likely candidate for the highest contact angle."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A second long, dense monolayer that should also be highly ordered; together with C12 and C18 it tests whether the angle keeps rising or plateaus with chain length."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Fills in the chain-length trend at fixed dense packing just above the C12 reference, showing where the gain from extra ordering starts to level off."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-03",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 536,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-03"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle on CH3-terminated monolayers is highest when chains are densely packed (~4.6 chains/nm2, near close-packed) and long enough to form ordered, crystalline-like layers that expose mainly CH3 groups. Lower densities let chains tilt or disorder and expose more CH2, and short chains are less ordered, so long chains at 4.6/nm2 should match or slightly exceed C12 (130.1 deg), with gains from length likely saturating.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at close packing should give the most ordered, all-trans monolayer with a uniform CH3 surface, making it the most likely candidate for the highest angle."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A long chain at close packing should also be highly ordered, and comparing it with C18 tests whether the length gain has saturated."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "This fills in the length trend at dense packing between C12 (130.1 deg) and C16/C18, showing whether extra length beyond C12 buys any angle."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-04",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 771,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-04"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.22444444444446,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle is set mainly by how completely an ordered CH3 surface is exposed. Dense packing (4.6 chains/nm2) and longer chains, with stronger van der Waals cohesion and fewer gauche defects, should give the highest angles. Lower densities let chains tilt and disorder, exposing CH2 groups and lowering the angle, which longer chains only partly offset.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chains at the densest packing should form the most crystalline, fully CH3-terminated surface, so this is the most likely candidate for the highest angle."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "At the same dense packing, this sits between the known C12 result and C18, so it shows whether the angle keeps rising with chain length or levels off once chains are ordered."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "This tests whether long-chain cohesion can keep a sparser monolayer ordered and CH3-exposed, separating the effect of packing density from chain length at the long-chain end."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-05",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 665,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-05"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Chain packing matters more than chain length. At 4.6 chains/nm2 the chains are close-packed, ordered and nearly all-trans, so the surface is mostly CH3; lower densities let chains tilt and become disordered, exposing CH2 and lowering the angle. Longer chains strengthen inter-chain van der Waals ordering, so I expect the contact angle to rise modestly beyond C12 at 4.6/nm2 and then plateau.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at close-packed density should give the most crystalline, CH3-dominated surface, making it the most likely highest-angle candidate."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A second long, densely packed chain tests whether the angle has already plateaued above C12, and is another strong contender for the best surface."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Filling in the chain-length series at 4.6/nm2 between the C12 baseline and C16/C18 shows whether longer chains raise the angle or it saturates near C14."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-06",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 795,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-06"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle is set mainly by how well the CH3 termini cover the surface. Dense packing (4.6 chains/nm2) keeps chains upright and ordered and hides CH2 groups, while sparser films tilt and disorder and expose CH2. At full density, longer chains should be more ordered because of stronger interchain van der Waals cohesion, so they may beat the measured C12 result (130.1 deg) by a small margin.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chains at the densest packing should give the most crystalline, fully CH3-terminated surface, making this the likeliest highest contact angle."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Also long and dense, so it should be highly ordered; with C18 it shows whether the chain-length gain has levelled off beyond C12."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Combined with the C12 reference and the C16/C18 runs, it maps the chain-length trend at fixed dense packing and is itself a strong candidate."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-07",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 678,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-07"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle should be highest for densely packed (4.6 chains/nm2), long chains, because they form ordered all-trans monolayers that expose mostly CH3 groups. Lower densities let chains tilt and disorder, exposing CH2 and lowering the angle. Gains from chain length should level off beyond about C14\u2013C16, so the best PFAS-free candidates likely sit only a few degrees above the C12/4.6 result, perhaps near F8H2.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chains at the densest packing should give the strongest van der Waals ordering and the most CH3-dominated surface, making this the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Another long, dense, highly ordered monolayer that is a strong contender, and comparing it with C18 tests whether the chain-length benefit has saturated."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the known C12/4.6 baseline and the C16 and C18 runs, this maps the chain-length trend at fixed dense packing and shows where the gain levels off."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-08",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 680,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-08"
+      },
+      {
+        "best_found": 129.87,
+        "regret": 4.263333333333321,
+        "mean_of_picks": 129.6477777777778,
+        "top3_hit": false,
+        "diversity": 4,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "The contact angle is set mainly by how well ordered the monolayer surface is and how completely CH3 groups cover it. Dense packing (4.6 chains/nm2) combined with longer chains, which have stronger interchain van der Waals cohesion and fewer gauche defects, should give the most crystalline CH3 surface and the highest angle. Lower densities (2.5 to 3.5 chains/nm2) should let chains tilt and disorder, exposing CH2 groups and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at dense packing should form the most ordered, all-trans monolayer with a fully CH3-terminated surface, making it the most likely candidate to beat the C12 result and possibly approach F8H2."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A long chain at dense packing is a second strong candidate, and it shows whether the angle keeps rising with chain length or has already saturated beyond C12."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "This fills in the chain-length trend at fixed dense packing between the measured C12 and the C16/C18 picks, showing how quickly ordering gains level off."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B3-09",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 1613,
+            "output_tokens": 794,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B3-09"
+      }
+    ],
+    "B5": [
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c16_d46",
+          "alk_c10_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle should be highest for dense, well-ordered monolayers. At 4.6 chains/nm2 (about 21.7 \u00c52 per chain, near crystalline packing) chains stand upright and expose a nearly pure CH3 surface. Longer chains add van der Waals cohesion that suppresses gauche defects, so the angle should rise modestly with length at high density. At lower density, chains tilt or disorder and expose CH2 groups, which should lower the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "Longest chain at the densest packing should give the most ordered, CH3-terminated surface and is the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the known C12 result at the same density, this brackets the chain-length trend at fixed dense packing and shows whether gains saturate before C18."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Tests whether reduced packing, which allows chain tilt or disorder and CH2 exposure, lowers the angle even for long chains, isolating the density effect."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At the densest packing (4.6 chains/nm2) the contact angle plateaus near 130 deg for C12 to C18, because well-ordered all-trans chains expose a uniform CH3 surface. Lower density (3.5/nm2) costs a degree or two as chains tilt and disorder and expose CH2 groups. Shorter chains should lose order and angle somewhere below C12.",
+            "picks": [
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Dense, long chains should form a highly ordered CH3-terminated surface on the established 130 deg plateau, making this the most likely candidate for the top angle."
+              },
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Testing whether the dense-packing plateau extends to C10 maps the lower chain-length limit where weaker van der Waals ordering would start exposing CH2 groups and reduce the angle."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-00",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1147,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-00"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.55,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c08_d46",
+          "alk_c18_d35",
+          "alk_c14_d46",
+          "alk_c10_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "The highest contact angle should come from long chains (C16-C18) at the densest packing (4.6 chains/nm2). There, strong van der Waals interactions give ordered, all-trans chains that expose a uniform CH3 surface. Lower density or short chains should allow gauche defects and expose CH2 groups, which lowers the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chains at the densest packing should form the most crystalline monolayer with only CH3 groups exposed, making this the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c08_d46",
+                "reason": "Together with the known C12 at 4.6 chains/nm2 (130.1 deg), this short-chain point at the same density shows how strongly chain length affects order and contact angle at high packing."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Holding chain length at C18 while lowering density tests whether looser packing tilts and disorders the chains enough to expose CH2 and reduce the angle, even for long chains."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At the densest packing (4.6 chains/nm2) the contact angle is set mainly by the exposed CH3 surface and is nearly independent of chain length: C8, C12 and C18 all gave about 130 deg. Lower density appears to cost about 1-2 deg (C18 at 3.5/nm2 gave 128.3), consistent with chain tilt and disorder exposing CH2 groups, though that gap is within roughly one standard error. So the best PFAS-free option probably sits at 4.6/nm2 and stays about 4-5 deg below F8H2.",
+            "picks": [
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "A dense, well-ordered mid-length chain fills the C12-C18 gap at the best packing density and is as likely as any candidate to give the top CH3-dominated contact angle."
+              },
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "A dense C10 surface fills the C8-C12 gap on the high-density plateau, testing whether any length between them beats about 130 deg."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-01",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1391,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-01"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c16_d46",
+          "alk_c18_d35",
+          "alk_c10_d46",
+          "alk_c14_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Dense packing (about 4.6 chains/nm2) gives an ordered, crystalline-like monolayer that exposes mainly CH3 groups. Longer chains add van der Waals cohesion and further suppress gauche defects, so long, dense chains (C16\u2013C18 at 4.6) should beat the C12 at 4.6 baseline (130.1 deg). Lower densities should expose disordered CH2 segments and lower the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest, densest chains should give the most ordered, CH3-terminated surface and are the strongest candidate for the highest angle; compared with C12 at 4.6 they also measure the chain-length trend."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "A second long, dense candidate tests whether the gain from chain length saturates between C12 and C18, and is also a strong contender in its own right."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Holding chain length at C18 while dropping density to 3.5 (the F8H2 grafting density) isolates how much packing, and the CH2 exposure it controls, affects the angle."
+              }
+            ]
+          },
+          {
+            "hypothesis": "Dense packing (4.6 chains/nm2) gives the highest angles because it keeps chains upright and ordered, exposing mainly CH3 groups. Beyond about C12 the angle plateaus near 130 deg and may even fall slightly, so the optimum likely sits at intermediate length (C10\u2013C14) at 4.6/nm2, though the differences are within roughly 1 deg.",
+            "picks": [
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Tests whether a shorter chain at full density still forms an ordered CH3-terminated surface and continues the slight rise seen from C18/C16 to C12, or loses order and exposes CH2."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Fills the gap between C12 (130.1) and C16 (129.6) at the best-performing density, so we can tell whether the best surface sits near C12\u2013C14 or the angle is simply flat."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-02",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1258,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-02"
+      },
+      {
+        "best_found": 134.13333333333333,
+        "regret": 0.0,
+        "mean_of_picks": 131.95999999999998,
+        "top3_hit": true,
+        "diversity": 7,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c12_d35",
+          "alk_c08_d46",
+          "alk_c14_d35",
+          "alk_c12_d25"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle should be highest for densely packed (4.6 chains/nm2), longer chains, which form ordered, crystalline-like monolayers that expose mainly CH3 termini. Lower densities let chains tilt and disorder, exposing more polarizable CH2 groups and lowering the angle. I expect chain-length gains to saturate somewhere around C14-C18.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chains at the highest density should give maximal van der Waals ordering and a CH3-only surface, so this is the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c12_d35",
+                "reason": "It differs from the measured C12 4.6 chains/nm2 reference only in density, so it directly isolates the density effect, i.e. how much disorder and CH2 exposure cost."
+              },
+              {
+                "candidate_id": "alk_c08_d46",
+                "reason": "Short chains at full density test whether chain order collapses below about C10, mapping the lower end of the chain-length trend alongside the C12 and C18 points."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At 4.6 chains/nm2 chain length barely matters (C8, C12 and C18 all give about 130 deg), but dropping C12 to 3.5 chains/nm2 raised the angle to 133.6 deg, so packing density appears to be the dominant lever. Intermediate packing may give a more favourable CH3-rich, slightly tilted interface, provided chains stay long enough to remain ordered.",
+            "picks": [
+              {
+                "candidate_id": "alk_c14_d35",
+                "reason": "This stays at the promising 3.5/nm2 density with slightly longer chains, whose stronger van der Waals cohesion should keep the looser film ordered and CH3-terminated, making it the most likely candidate to match or beat C12 at 3.5/nm2."
+              },
+              {
+                "candidate_id": "alk_c12_d25",
+                "reason": "This tests whether the density trend keeps rising at 2.5/nm2 or reverses because sparse chains disorder and expose CH2 groups, which tells us where the optimal packing lies."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-03",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1497,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-03"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.55,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c10_d46",
+          "alk_c08_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Water repellency in CH3-terminated alkyl monolayers depends on a well-ordered, all-trans layer that exposes only terminal CH3 groups. Dense packing near 4.6 chains/nm2 and longer chains, which have stronger interchain van der Waals cohesion, should both increase order and the contact angle. Low densities let chains tilt and become disordered, exposing CH2 groups and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at close packing should give the most crystalline, CH3-only surface and is the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Pairing this with the C12 reference and C18 at the same density shows whether the angle keeps rising with chain length or levels off beyond C12."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "This tests how sensitive a long, cohesive chain is to looser packing, separating the density effect from the chain-length effect."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At 4.6 chains/nm2 the contact angle is nearly flat with chain length (C12 130.1, C14 129.9, C18 129.5), with a weak, within-noise hint that shorter chains do slightly better, while lower packing (C18 at 3.5/nm2, 128.3) exposes more CH2 and lowers the angle. The best alkyl surface is therefore likely a dense, moderately short chain, up to the point where short chains become disordered and the angle drops.",
+            "picks": [
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "It is the next shorter dense monolayer after C12, and it is likely still well ordered with a fully CH3-exposed surface, so it is the most promising candidate to edge above 130 deg if the weak short-chain trend is real."
+              },
+              {
+                "candidate_id": "alk_c08_d46",
+                "reason": "It tests where chain disorder in short dense monolayers begins to expose CH2 and lower the angle, which either extends the trend toward a higher angle or locates the optimum near C10-C12."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-04",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1443,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-04"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c16_d46",
+          "alk_c10_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Contact angle should rise with packing density, because dense, ordered all-trans chains expose mainly CH3 groups, while sparse packing tilts and disorders chains and exposes CH2. Chain length should help modestly through stronger van der Waals ordering, likely saturating beyond about C14-C16, so long chains at 4.6 chains/nm2 should give the highest angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at the densest packing should give the most crystalline, CH3-dominated surface and is the most likely candidate for the highest contact angle."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "At the same 4.6 chains/nm2 density as the C12 reference, this tests whether a modest increase in chain length improves order and contact angle or whether the effect has already saturated."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Comparing this with C18 at 4.6 chains/nm2 isolates the density effect for long chains, showing how much lower packing costs through chain tilt and exposed CH2 groups."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At full packing (4.6/nm2) the angle has plateaued near 130 deg for C12 through C18, because a dense, ordered layer exposes only CH3 groups whatever the chain length. Lowering the density to 3.5/nm2 costs about 1-2 deg, consistent with more disorder and some CH2 exposure. No alkyl monolayer here is likely to clearly exceed the F8H2 comparator.",
+            "picks": [
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Dense packing has given the best results so far, and C16 sits between the C14 and C18 results at about 130 deg, so it is the most likely candidate to reach the top of the plateau."
+              },
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "This tests whether the plateau holds below C12 at full packing, or whether weaker chain-chain cohesion in shorter chains brings disorder that exposes CH2 groups and lowers the angle."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-05",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1230,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-05"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c16_d46",
+          "alk_c10_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "The contact angle should be highest for dense (4.6 chains/nm2), long chains: strong interchain van der Waals forces give ordered all-trans monolayers that expose only CH3 termini. Sparser packing (3.5 and 2.5 chains/nm2) should let chains tilt or disorder and expose CH2 groups, lowering the angle, while length gains likely level off beyond about C14-C16.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "This is the longest chain at the densest packing and is most likely to form a crystalline, fully CH3-terminated surface with the highest angle."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the C12 baseline and C18, it maps the chain-length trend at fixed dense packing and shows whether gains level off."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "It tests whether long chains stay ordered at moderate density through collective tilt or instead disorder and expose CH2, setting the density sensitivity."
+              }
+            ]
+          },
+          {
+            "hypothesis": "Contact angle has plateaued near 130 deg for densely packed (4.6/nm2) chains of C12 to C18, so chain length matters little once chains are long enough to form an ordered, CH3-capped surface. Lowering density to 3.5/nm2 slightly reduces the angle (128.3 for C18), consistent with chain tilt and disorder exposing CH2 groups. The best PFAS-free option is therefore likely a dense monolayer, and none is expected to clearly beat F8H2.",
+            "picks": [
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Dense C16 sits inside the observed C12-C18 plateau, where crystalline packing exposes only CH3 groups, so it is the most likely candidate to match or slightly exceed about 130 deg."
+              },
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Dense C10 tests where the plateau ends on the short-chain side, since weaker inter-chain van der Waals cohesion may let the chains disorder and expose CH2 groups."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-06",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1313,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-06"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.55,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c10_d46",
+          "alk_c08_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "The highest contact angle should come from long chains (C16-C18) at close packing (4.6 chains/nm2). There, van der Waals cohesion gives an all-trans, crystalline-like layer that exposes only terminal CH3 groups. Lower densities let chains tilt and form gauche defects, exposing more polar-ish CH2 groups and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "The longest chain at close packing should form the most ordered monolayer with the most uniform CH3 surface, making it the most likely top performer."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Set beside the known C12 result at 4.6 chains/nm2, this maps the chain-length trend at fixed dense packing and shows whether order is still improving past C12."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "This tests whether long chains can make up for lower packing through tilting and interchain cohesion, or whether lower density exposes CH2 groups and costs contact angle."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At the dense 4.6 chains/nm2 packing the angle is nearly flat with chain length (C12 130.1, C14 129.9, C18 129.5), with perhaps a slight rise toward shorter chains, though that rise is within noise. Lower density (C18 at 3.5/nm2, 128.3) appears to cost about 1 deg, plausibly because it exposes more CH2 and leaves the chains less ordered. All of these sit about 5 deg below F8H2. The best remaining bet is a dense monolayer, probing shorter chains where the trend might continue or break as chain order drops.",
+            "picks": [
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Dense packing keeps a well-ordered CH3 surface, and C10 continues the slight upward trend toward shorter chains seen from C18 to C12, so it is the most likely candidate to match or beat 130.1 deg."
+              },
+              {
+                "candidate_id": "alk_c08_d46",
+                "reason": "Tests whether the short-chain trend keeps rising or reverses, since a dense C8 layer may still be ordered or may begin to lose order and expose CH2, which bounds where the optimum chain length lies."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-07",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1458,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-07"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c10_d46",
+          "alk_c16_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "Dense packing (~4.6 chains/nm2, near crystalline alkanethiol spacing) keeps chains upright and ordered so that mainly CH3 groups face the water, and longer chains strengthen that order through more chain-chain van der Waals contact. I therefore expect the highest contact angle from long chains at 4.6/nm2, with lower densities exposing disordered CH2 segments and lowering the angle.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "Longest chain at the densest packing should give the most crystalline, CH3-terminated surface and is my best guess for the maximum angle."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the known C12 result at 4.6/nm2, this tests whether the angle still rises with chain length beyond C12 or has already saturated."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Holding chain length at C18 while lowering density isolates the packing effect, showing how much chain tilt and disorder with CH2 exposure costs in contact angle."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At full packing (4.6 chains/nm2) the contact angle is essentially flat with chain length from C12 to C18 (about 130 deg), because a dense, ordered monolayer exposes only CH3 termini. Lowering density to 3.5/nm2 slightly reduces the angle (C18: 128.3 deg), likely by exposing CH2 groups and disordering the chains. The best PFAS-free option is therefore a densely packed chain of moderate length or longer, but it stays about 4-5 deg below F8H2.",
+            "picks": [
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Tests whether the high-density plateau holds down to C10 or whether shorter chains lose order and expose CH2; a C10 near or above 130 deg would match C12 with a shorter chain."
+              },
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Fills the remaining dense-packing gap between C14 and C18, the regime with the highest angles so far, so it is a strong candidate for the top value and tightens the plateau estimate."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-08",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1359,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-08"
+      },
+      {
+        "best_found": 130.13666666666666,
+        "regret": 3.9966666666666697,
+        "mean_of_picks": 129.48600000000002,
+        "top3_hit": false,
+        "diversity": 6,
+        "picks": [
+          "alk_c18_d46",
+          "alk_c14_d46",
+          "alk_c18_d35",
+          "alk_c16_d46",
+          "alk_c10_d46"
+        ],
+        "rounds": [
+          {
+            "hypothesis": "At the 4.6 chains/nm2 packing (close to a crystalline alkanethiol SAM), longer chains should be more ordered, all-trans and well packed, exposing mainly CH3 termini and giving the highest contact angle. Lower densities let chains tilt and disorder, exposing CH2 groups and lowering the angle, even for long chains.",
+            "picks": [
+              {
+                "candidate_id": "alk_c18_d46",
+                "reason": "Longest chain at the densest packing maximises van der Waals ordering and a pure CH3 surface, so it is the most likely candidate for the highest angle."
+              },
+              {
+                "candidate_id": "alk_c14_d46",
+                "reason": "Together with the known C12 (130.1 deg) and C18 results at 4.6 chains/nm2, this maps whether the angle keeps rising with chain length or plateaus beyond C12."
+              },
+              {
+                "candidate_id": "alk_c18_d35",
+                "reason": "Tests whether lowering density to 3.5 chains/nm2 lets long chains tilt and disorder, exposing CH2 groups, which tells us whether density or length controls the angle."
+              }
+            ]
+          },
+          {
+            "hypothesis": "At full packing (4.6/nm2), CH3-terminated monolayers from C12 to C18 sit on a contact-angle plateau near 130 deg, so chain length barely matters once chains are long enough to stay ordered. Lower density (3.5/nm2) seems to cost a little, probably because chain tilt and disorder expose CH2 groups. Shorter chains should eventually lose order and fall off this plateau.",
+            "picks": [
+              {
+                "candidate_id": "alk_c16_d46",
+                "reason": "Dense C16 sits inside the plateau between C14 and C18, so it is the most likely candidate to match or slightly exceed about 130 deg with a well-ordered, CH3-dominated surface."
+              },
+              {
+                "candidate_id": "alk_c10_d46",
+                "reason": "Dense C10 tests the short-chain end of the length trend: shorter chains have weaker van der Waals cohesion, so this shows whether they disorder and expose CH2 (lower angle) or still match the plateau with less material."
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "session": "eval-scientist-B5-09",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 3286,
+            "output_tokens": 1166,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        },
+        "session": "eval-scientist-B5-09"
+      }
+    ]
+  },
+  "metrics": {
+    "study": "PROTOCOL 0.4.6 section 9.3, Scientist benchmark v2",
+    "n_candidates": 19,
+    "catalogue_best": {
+      "id": "alk_c14_d35",
+      "screen_mean": 134.13333333333333
+    },
+    "top3": [
+      "alk_c14_d35",
+      "alk_c12_d35",
+      "alk_c14_d25"
+    ],
+    "scope_note": "all candidates are CH3-terminated alkyl monolayers (one chemical family, flat); this is selection inside a constrained grid, not discovery across PFAS-free materials",
+    "scoring_note": "scored on the seed 1-3 screening means used to pick finalists; these carry selection noise (the finalists' fresh seeds fell back to the CH3 level), so 'best' is the best measured, not the true best",
+    "budgets": {
+      "B3": {
+        "budget": 3,
+        "rounds": [
+          3
+        ],
+        "random": {
+          "n": 100000,
+          "best_found_mean": 132.8059759,
+          "regret_mean": 1.3273574333333238,
+          "mean_of_picks": 131.29764285555555,
+          "top3_hit_rate": 0.42105,
+          "diversity_mean": 4.89051
+        },
+        "textbook_heuristic": {
+          "picks": [
+            "alk_c18_d46",
+            "alk_c16_d46",
+            "alk_c14_d46"
+          ],
+          "best_found": 129.87,
+          "regret": 4.263333333333321,
+          "mean_of_picks": 129.6477777777778,
+          "top3_hit": false,
+          "diversity": 4
+        },
+        "random_mean_of_10_regret_2.5th_percentile": 0.718333333333328,
+        "scientist": {
+          "n": 10,
+          "best_found_mean": 129.86999999999998,
+          "regret_mean": 4.263333333333321,
+          "mean_of_picks": 129.60544444444446,
+          "top3_hit_rate": 0.0,
+          "diversity_mean": 4.0,
+          "first_attempt_invalid_selections": 0,
+          "regret_percentile_vs_random": 0.98498,
+          "picks": [
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c14_d46"
+            ]
+          ],
+          "beats_random": false
+        }
+      },
+      "B5": {
+        "budget": 5,
+        "rounds": [
+          3,
+          2
+        ],
+        "random": {
+          "n": 100000,
+          "best_found_mean": 133.31273986666665,
+          "regret_mean": 0.8205934666666602,
+          "mean_of_picks": 131.29777556,
+          "top3_hit_rate": 0.62582,
+          "diversity_mean": 6.7693
+        },
+        "textbook_heuristic": {
+          "picks": [
+            "alk_c18_d46",
+            "alk_c16_d46",
+            "alk_c14_d46",
+            "alk_c10_d46",
+            "alk_c08_d46"
+          ],
+          "best_found": 130.13666666666666,
+          "regret": 3.9966666666666697,
+          "mean_of_picks": 129.804,
+          "top3_hit": false,
+          "diversity": 6
+        },
+        "random_mean_of_10_regret_2.5th_percentile": 0.4173333333333318,
+        "adaptive_heuristic": {
+          "n": 100000,
+          "best_found_mean": 133.3725760333333,
+          "regret_mean": 0.7607572999999945,
+          "mean_of_picks": 131.57410697333333,
+          "top3_hit_rate": 0.57993,
+          "diversity_mean": 6.21808
+        },
+        "scientist": {
+          "n": 10,
+          "best_found_mean": 130.53633333333332,
+          "regret_mean": 3.5970000000000026,
+          "mean_of_picks": 129.75260000000003,
+          "top3_hit_rate": 0.1,
+          "diversity_mean": 6.1,
+          "first_attempt_invalid_selections": 0,
+          "regret_percentile_vs_random": 0.9100619999999999,
+          "picks": [
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c16_d46",
+              "alk_c10_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c08_d46",
+              "alk_c18_d35",
+              "alk_c14_d46",
+              "alk_c10_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c16_d46",
+              "alk_c18_d35",
+              "alk_c10_d46",
+              "alk_c14_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c12_d35",
+              "alk_c08_d46",
+              "alk_c14_d35",
+              "alk_c12_d25"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c10_d46",
+              "alk_c08_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c16_d46",
+              "alk_c10_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c16_d46",
+              "alk_c10_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c10_d46",
+              "alk_c08_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c10_d46",
+              "alk_c16_d46"
+            ],
+            [
+              "alk_c18_d46",
+              "alk_c14_d46",
+              "alk_c18_d35",
+              "alk_c16_d46",
+              "alk_c10_d46"
+            ]
+          ],
+          "beats_random": false
+        }
+      }
+    },
+    "models": [
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 1
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      },
+      {
+        "claude-opus-5-5": 2
+      }
+    ],
+    "fallback_used": false
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "session": "eval-engineer-1",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "engineer": "5cd6803c0ae29916c09328fa6782875f1b821b5dd0b0de3e29f64c6d485ce030"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {
+    "batches.json": "73d52e62c5fa0719ba1a61f8886390564e844187a578b2dbb93b307a74986381"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "engineer",
+      "time": "2026-11-27T04:28:40",
+      "prompt_digest": "e08d2a05a248d91e",
+      "request_id": "req_011ChTS4jBvzdPQ5gSJFJbdM",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 6762,
+        "output": 1381
+      },
+      "rule_violations": [],
+      "output_sha256": "fde5e7b2af8b7bf33444c7b4a323199902c1c166d0a9badd511b0bf4608db813"
+    },
+    {
+      "n": 2,
+      "role": "engineer",
+      "time": "2026-11-27T04:28:58",
+      "prompt_digest": "fed9610f43d7f665",
+      "request_id": "req_011ChTS5dhZKeaVgrwm2utuY",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 5817,
+        "output": 1947
+      },
+      "rule_violations": [],
+      "output_sha256": "767d6c46fbd0d477ad0c8bca9ec823ee0394f34bb872accd2c869d57141b9f9a"
+    },
+    {
+      "n": 3,
+      "role": "engineer",
+      "time": "2026-11-27T04:29:07",
+      "prompt_digest": "0d741257fc503270",
+      "request_id": "req_011ChTS6wpzkjxhxt4Lmbr9c",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 4110,
+        "output": 977
+      },
+      "rule_violations": [],
+      "output_sha256": "e72fe38ffb7feba629208dc0f776affb2852b778f1e9b9d8e655d7412f704b6d"
+    },
+    {
+      "n": 4,
+      "role": "engineer",
+      "time": "2026-11-27T04:29:31",
+      "prompt_digest": "1e9a4aaad6d3d487",
+      "request_id": "req_011ChTS7c49KHJjbK3AA1oxW",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 7505,
+        "output": 2530
+      },
+      "rule_violations": [],
+      "output_sha256": "bb6f5a5e78e1fbad9e1d02dc97292ddb5069a95165e1dba02c3e47f264ea052b"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-engineer-1 <the same command>   (answers come from logs/agents/eval-engineer-1)"
+}
