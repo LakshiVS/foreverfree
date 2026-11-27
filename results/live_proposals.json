@@ -1,0 +1,53 @@
+{
+  "hypothesis": "Across the grid the dominant (though statistically weak) trend is packing density: every 4.6 chains/nm2 surface sits near 129.5-130.1 deg, while 2.5-3.5 chains/nm2 surfaces reach 131-133 deg, with short-to-medium chains (C6-C14) doing best. Chain length matters less than density, and the longest chains (C16-C18) at intermediate density are slightly worse, likely from collective tilt or disorder. My working model is that, in this force field, moderately loose packing (about 3 chains/nm2) adds nanoscale roughness and terminal-CH3 mobility that raise the apparent angle without exposing enough CH2 to pay a penalty. Below some density, exposed CH2 should start lowering the angle again, so I expect a maximum near 2.5-3.5 chains/nm2 for C6-C12 chains. Odd chain lengths, which change the CH3 terminal orientation (the odd-even effect), may shift the angle by a degree or so. Most differences are within the confidence intervals, so these proposals are aimed at bracketing the optimum and testing the density trend, not just at small gains.",
+  "proposals": [
+    {
+      "chain_length": 8,
+      "grafting_density_per_nm2": 3.0,
+      "reason": "Interpolates between the strong 2.5 and 3.5 results in the short-chain region. C8 at 2.5 (132.9 deg) has a very wide CI, so this tests whether a true local maximum sits between those densities."
+    },
+    {
+      "chain_length": 10,
+      "grafting_density_per_nm2": 2.0,
+      "reason": "Extrapolates below the grid density. If the angle keeps rising, the loose-packing/roughness explanation holds. If it drops, exposed CH2 groups are taking over and the optimum is bracketed at about 2.5-3.5."
+    },
+    {
+      "chain_length": 12,
+      "grafting_density_per_nm2": 4.0,
+      "reason": "Locates the crossover between the dense regime (about 130 deg) and the intermediate regime (about 132 deg) for the best-characterised chain length. This tells us whether the density penalty is a sharp transition or gradual."
+    },
+    {
+      "chain_length": 7,
+      "grafting_density_per_nm2": 3.5,
+      "reason": "C6 at 3.5 was the top alkyl result. An odd chain length changes the terminal CH3 orientation (odd-even effect), testing whether the end-group presentation can push a short chain past 133 deg."
+    },
+    {
+      "chain_length": 11,
+      "grafting_density_per_nm2": 3.0,
+      "reason": "An odd-chain, medium-length candidate in the predicted optimal density window. It also matches the backbone length of the F8H2 reference (C11), giving a direct like-for-like PFAS-free comparison at about 3 chains/nm2."
+    }
+  ],
+  "ids": [
+    "live_c08_d300",
+    "live_c10_d200",
+    "live_c12_d400",
+    "live_c07_d350",
+    "live_c11_d300"
+  ],
+  "meta": {
+    "session": "live-propose",
+    "requested_model": "claude-opus-5-5",
+    "models_used": {
+      "claude-opus-5-5": 1
+    },
+    "fallback_used": false,
+    "replayed_calls": 0,
+    "usage": {
+      "input_tokens": 2329,
+      "output_tokens": 1702,
+      "calls": 1
+    },
+    "prompt_version": "2",
+    "agent_code_sha": "0ebb36b57a1b29f5"
+  }
+}
