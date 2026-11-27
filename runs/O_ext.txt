@@ -1,0 +1,14 @@
+runs/O_alk_c12_d35_s1/ext
+runs/O_alk_c12_d35_s2/ext
+runs/O_alk_c12_d35_s3/ext
+runs/O_alk_c14_d25_s1/ext
+runs/O_alk_c14_d25_s2/ext
+runs/O_alk_c14_d25_s3/ext
+runs/O_alk_c14_d35_s1/ext
+runs/O_alk_c14_d35_s2/ext
+runs/O_alk_c14_d35_s3/ext
+runs/O_ch3_s1/ext
+runs/O_ch3_s2/ext
+runs/O_ch3_s3/ext
+runs/O_f8h_s1/ext
+runs/O_f8h_s2/ext

@@ -1,0 +1,28 @@
+{
+  "continues": "O_alk_c12_d35_s3",
+  "start_state": "/project2/anakano_429/vanithas/foreverfree/runs/O_alk_c12_d35_s3/final.data",
+  "hf_scale": 0.75,
+  "extra_ns": 2.0,
+  "fields": {
+    "kspace_style": "pppm",
+    "kspace_accuracy": "1.0e-4",
+    "frozen_types": "4 5",
+    "probe_types": "7 8",
+    "liquid_types": "7 8 9 10",
+    "top_types": "6",
+    "thermo_every": 500,
+    "shake_bonds": "5 6 9 10",
+    "timestep": 2.0,
+    "dump_every": 1000,
+    "render_every": 25000,
+    "n_steps": 1000000,
+    "start_data": "../final.data",
+    "cross_coeffs": "# cross terms: H-F scale 0.75 requested, but no H-F pairs in this system"
+  },
+  "start_offset_ns": 5.0,
+  "input_hash": "981171d0849a6668",
+  "provenance": {
+    "git_commit": "f906c7477688",
+    "protocol_version": "0.4.4"
+  }
+}
