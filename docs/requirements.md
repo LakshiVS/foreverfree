@@ -290,6 +290,8 @@ rule changes are in the PROTOCOL changelog.
 
 ### To-do (kept current)
 
+0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** 35 runs (finalists + F8H2 + CH3 seeds 6–12),
+   submitted after midnight Nov 27, queued → `python -m sims.analysis confirm2` → README/website.
 1. Oil extension (14 runs, job 14961189, ~1–2 am Nov 27) → oil table under 0.4.4 → README + website.
 2. **Website oil runs:** one oil droplet on each of the 16 other coatings (PROTOCOL 0.4.3, same 5 + 2 ns
    length and 0.4.4 rule), for the website oil views. Start once the extension shows the rule works;
