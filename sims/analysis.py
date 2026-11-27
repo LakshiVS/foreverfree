@@ -129,9 +129,24 @@ def figures() -> None:
     c = candidates(t) | ({CH3: t[CH3]} if CH3 in t else {})
     FIG.mkdir(parents=True, exist_ok=True)
 
-    # 1. ranking: every candidate's mean with its 95% CI, F8H2 as a reference band
-    order = sorted(c, key=lambda i: c[i]["mean"])
-    fig, ax = plt.subplots(figsize=(7.5, 0.32 * len(order) + 1.6), facecolor=SURFACE)
+    # 1. ranking: every candidate on the same footing, its screening mean (seeds 1-3 and their
+    #    replacements, the numbers the finalists were chosen on) with a 95% CI; for the three finalists,
+    #    a hollow marker one row-third lower gives the confirmatory 5-seed mean and CI (PROTOCOL 7).
+    def screen_stats(v):
+        if "runs" not in v:   # a table without run ids: its stored mean and CI
+            return v.get("screen_mean") or v["mean"], tuple(v["ci95"])
+        vals = [x for x, rid in zip(v["values"], v["runs"]) if int(rid.rsplit("_s", 1)[1]) not in (4, 5)]
+        m = float(np.mean(vals))
+        if len(vals) < 2:
+            return m, (m, m)
+        half = float(stats.t.ppf(0.975, len(vals) - 1) * np.std(vals, ddof=1) / math.sqrt(len(vals)))
+        return m, (m - half, m + half)
+    fin = json.loads((RES / "finalists.json").read_text())["finalists"] if (RES / "finalists.json").exists() else []
+    sc = {i: screen_stats(c[i]) for i in c if i != CH3}
+    if CH3 in c:   # a reference, measured with 5 seeds from the start (protocol 0.3)
+        sc[CH3] = (c[CH3]["mean"], tuple(c[CH3]["ci95"]))
+    order = sorted(c, key=lambda i: sc[i][0])
+    fig, ax = plt.subplots(figsize=(7.5, 0.32 * len(order) + 1.9), facecolor=SURFACE)
     _style(ax)
     if F8H in t:
         lo, hi = t[F8H]["ci95"]
@@ -139,14 +154,21 @@ def figures() -> None:
         ax.axvline(t[F8H]["mean"], color=ORANGE, linewidth=2)
         ax.text(lo, len(order) - 0.3, "F8H2 (fluorinated) ", color=INK2, fontsize=9, va="bottom", ha="right")
     for y, i in enumerate(order):
-        v = c[i]
-        ax.plot(v["ci95"], [y, y], color=BLUE, linewidth=2, solid_capstyle="round")
-        ax.plot(v["mean"], y, "o", markersize=7, color=BLUE, markeredgecolor=SURFACE, markeredgewidth=2)
+        m, ci = sc[i]
+        ax.plot(ci, [y, y], color=BLUE, linewidth=2, solid_capstyle="round")
+        ax.plot(m, y, "o", markersize=7, color=BLUE, markeredgecolor=SURFACE, markeredgewidth=2,
+                label="screening, seeds 1–3" if y == 0 else None)
+        if i in fin and c[i]["n"] > c[i]["n_screen"]:
+            yy = y - 0.33
+            ax.plot(c[i]["ci95"], [yy, yy], color=INK, linewidth=1.5, solid_capstyle="round")
+            ax.plot(c[i]["mean"], yy, "o", markersize=6, color=SURFACE, markeredgecolor=INK, markeredgewidth=1.6,
+                    label="finalist, all 5 seeds" if i == fin[0] else None)
     labels = [f"C{c[i]['chain_length']}, {c[i]['grafting_density_per_nm2']}/nm²" + ("  (CH3 ref.)" if i == CH3 else "")
               for i in order]
     ax.set_yticks(range(len(order)), labels, color=INK)
     ax.set_xlabel("Water contact angle (°), mean and 95% CI over seeds", color=INK2, fontsize=10)
     ax.set_title("PFAS-free alkyl monolayers vs the fluorinated reference", color=INK, fontsize=12, loc="left")
+    ax.legend(frameon=False, fontsize=9, loc="lower right", labelcolor=INK)
     fig.tight_layout()
     fig.savefig(FIG / "ranking.png", dpi=160)
     plt.close(fig)
