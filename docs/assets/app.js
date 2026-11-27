@@ -27,7 +27,10 @@ function shortOf(s) {
   if (s.id === "ref_cf3") return "CF3-cap";
   return `C${s.chain} · ${s.density}`;
 }
-const pfasFree = () => S.surfaces.filter((s) => !s.pfas && s.mean != null).sort((a, b) => b.mean - a.mean);
+// screening value (seeds 1-3 and their replacements): the one basis every candidate shares, used to pick finalists
+const scr = (s) => s.screen || (s.mean != null ? { mean: s.mean, ci: s.ci, n: s.n } : null);
+const pfasFree = () => S.surfaces.filter((s) => !s.pfas && s.mean != null && s.id !== "alk_c12_d46").sort((a, b) => scr(b).mean - scr(a).mean);
+const short3 = (id) => { const s = byId(id); return s ? shortOf(s) : id; };
 const TKEY = { ref_f8h: "f8h", ref_cf3: "cf3", alk_c12_d46: "ch3" };
 const trajName = (liquid, id) => { const n = `${liquid}_${TKEY[id] || id}`; return S.trajectories[n] ? n : null; };
 const oilIds = () => S.surfaces.filter((s) => trajName("oil", s.id)).map((s) => s.id);
@@ -40,8 +43,9 @@ const hid = (id) => id.replace(/_/g, "-");
 const unhid = (h) => S.surfaces.find((s) => hid(s.id) === h)?.id;
 function angleFor(liquid, s) {
   if (liquid === "water") return s.mean != null ? { mean: s.mean, ci: s.ci, n: s.n } : null;
-  const k = TKEY[s.id];
-  return S.oil && S.oil[k] != null ? { mean: S.oil[k] } : null;
+  // oil: the shown run's own angle and settled status; never a mean or a comparison
+  const t = S.trajectories[trajName("oil", s.id)];
+  return t && t.angle != null ? { mean: t.angle, run: t.run, settled: t.status === "settled" } : null;
 }
 
 // sequential water ramp for angles 128..135.5 (dark navy -> bright water)
@@ -72,6 +76,8 @@ function bindTips(root) {
   root.querySelectorAll("[data-tip]").forEach((el) => {
     el.addEventListener("pointermove", (e) => showTip(e, el.dataset.tip));
     el.addEventListener("pointerleave", hideTip);
+    el.addEventListener("focus", () => { const r = el.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.bottom }, el.dataset.tip); });
+    el.addEventListener("blur", hideTip);
   });
 }
 
@@ -111,9 +117,14 @@ function goBack() {
 
 // ---------- home ----------
 function home(v) {
-  const best = pfasFree()[0], F = f8h();
+  const F = f8h(), H = S.headline;
   const oilGap = S.oil.f8h - S.oil.ch3;
-  const ver = S.verification.setups.full;
+  const V = S.verification, ver = V.setups.judge || V.setups.full, chk = V.setups.checks;
+  const s2 = H.stage === "stage2" ? Object.entries(H.answers) : null;
+  const worse = s2 ? s2.filter(([, a]) => a.vs_f8h.startsWith("worse")).length : 0;
+  const waterBig = s2 ? `${worse}/${s2.length}` : `${sgn(H.diff)}°`;
+  const waterTxt = s2 ? `Finalists resolved below F8H2 on fresh seeds (pre-registered stage 2).`
+    : `Best PFAS-free finalist vs F8H2 over 5 seeds: ${H.resolved_any ? "resolved" : "not resolved"} (95% CI ${sgn(H.ci[0])} to ${sgn(H.ci[1])}).`;
   v.innerHTML = `
   <section class="hero" id="hero">
     <canvas id="heroCanvas" aria-label="Water droplets settling on a PFAS-free (left) and a fluorinated (right) coating"></canvas>
@@ -123,7 +134,7 @@ function home(v) {
       <h1>Can a coating <span class="w">without</span> PFAS repel water like one <span class="f">with</span> it?</h1>
       <div class="stats">
         <div class="stat f"><b>${f1(F.mean)}°</b><span>fluorinated F8H2</span></div>
-        <div class="stat w"><b>${f1(best.mean)}°</b><span>best PFAS-free, ${esc(shortOf(best))}/nm²</span></div>
+        <div class="stat w"><b>${s2 ? waterBig : sgn(H.diff) + "°"}</b><span>${s2 ? "finalists below F8H2" : `best finalist vs F8H2 · ${H.resolved_any ? "resolved" : "not resolved"}`}</span></div>
         <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>coatings simulated</span></div>
       </div>
       <div class="cta"><a class="btn primary" href="#explore">Explore surfaces ${arrow()}</a></div>
@@ -134,16 +145,16 @@ function home(v) {
     <h2>Results</h2>
     <div class="findings">
     <a class="finding" href="#results-water">
-      <span class="k">Water</span><span class="big num" style="color:var(--water)">${f1(F.mean - best.mean)}°</span>
-      <p>Gap between the best PFAS-free coating and the fluorinated one.</p>
+      <span class="k">Water</span><span class="big num" style="color:var(--water)">${waterBig}</span>
+      <p>${waterTxt}</p>
     </a>
     <a class="finding" href="#results-oil">
       <span class="k">Oil</span><span class="big num" style="color:var(--oil)">${sgn(oilGap)}°</span>
-      <p>Fluorine still wins on hexadecane, matching experiment.</p>
+      <p>With one literature correction, fluorine wins on hexadecane as in experiment (check runs).</p>
     </a>
     <a class="finding" href="#results-checks">
-      <span class="k">Checks</span><span class="big num" style="color:var(--fluor)">${Math.round(ver.detection_rate * S.verification.n_faults)}/${S.verification.n_faults}</span>
-      <p>Planted faults caught by the AI reviewers, with no false alarms.</p>
+      <span class="k">Checks</span><span class="big num" style="color:var(--fluor)">${Math.round(ver.detection_rate * V.n_faults)}/${V.n_faults}</span>
+      <p>Planted faults caught by an AI reviewer, no false alarms; recorded checks alone caught ${Math.round(chk.detection_rate * V.n_faults)}.</p>
     </a>
     </div>
   </section>`;
@@ -159,7 +170,7 @@ function home(v) {
     const n = Math.min(a.frames, b.frames) - 1;
     const labels = $("#heroLabels", v);
     labels.innerHTML = [["PFAS-free C12", a, "w"], ["Fluorinated F8H2", b, "f"]].map(([t, s, c]) =>
-      `<div class="hlabel ${c}"><b>${f1(s.meta.angle.deg)}°</b><span>${t}</span></div>`).join("");
+      `<div class="hlabel ${c}"><b>${f1(s.meta.angle.deg)}°</b><span>${t} · this run</span></div>`).join("");
     const els = [...labels.children];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { st.setFrame(n); st.drawAngles(true); els.forEach((e) => e.classList.add("on")); }
@@ -229,17 +240,14 @@ function skeletal(s, w = 420, h = 92) {
   return `<svg class="skeletal" viewBox="0 0 ${w} ${h}" role="img" aria-label="Structure ${esc(formulaOf(s))}">${g}</svg>`;
 }
 function statusOf(s) {
-  if (s.mean == null) return { t: "set-up failure · no result", c: "bad" };
-  if (s.finalist) return { t: "finalist · oil running", c: "run" };
-  if (s.pfas) return { t: "reference", c: "ref" };
-  return { t: "done", c: "ok" };
+  return s.finalist ? { t: "finalist", c: "run" } : null;
 }
 
 // ---------- explore: gallery of glass cards ----------
 let galleryFilter = "all";
 function explore(v) {
   const F = f8h();
-  const cands = S.surfaces.filter((s) => s.family === "alkyl").sort((a, b) => (b.mean ?? -1) - (a.mean ?? -1));
+  const cands = S.surfaces.filter((s) => s.family === "alkyl").sort((a, b) => (scr(b)?.mean ?? -1) - (scr(a)?.mean ?? -1));
   const refs = ["ref_f8h", "ref_cf3"].map(byId);
   const dens = ["all", "4.6", "3.5", "2.5"];
   v.innerHTML = `<div class="gallery-bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -247,7 +255,7 @@ function explore(v) {
     <div class="page-head"><span class="eyebrow">${cands.length} PFAS-free coatings</span><h1>Explore</h1></div>
     <div class="filters" role="group" aria-label="Packing density">
       ${dens.map((d) => `<button type="button" data-d="${d}" aria-pressed="${galleryFilter === d}">${d === "all" ? "All" : `${d} chains/nm²`}</button>`).join("")}
-      <span class="filters-note">Best water repellency first</span>
+      <span class="filters-note">Ranked by screening angle (3 seeds each)</span>
     </div>
     <div class="cards" id="cards">${cands.map((s, i) => cardHtml(s, i, F)).join("")}</div>
     <h3 class="sub-h" style="margin-top:56px">Fluorinated references</h3>
@@ -263,15 +271,15 @@ function explore(v) {
   paintCards(v);
 }
 function cardHtml(s, i, F) {
-  const st = statusOf(s), d = s.mean != null ? s.mean - F.mean : null;
+  const st = statusOf(s), sv = scr(s), d = sv ? sv.mean - F.mean : null;
   const tag = s.mean == null ? "div" : "a";
   return `<${tag} class="card-g" ${tag === "a" ? `href="#${chash(s.id)}"` : ""} data-id="${s.id}" data-d="${s.density}" style="--i:${i}">
-    <div class="pic"><img alt="" data-id="${s.id}"><span class="pill ${st.c}">${st.t}</span>
-      ${s.mean != null ? `<span class="pic-ang num">${f1(s.mean)}°</span>` : ""}</div>
+    <div class="pic"><img alt="" data-id="${s.id}">${st ? `<span class="pill ${st.c}">${st.t}</span>` : ""}
+      ${sv ? `<span class="pic-ang num">${f1(sv.mean)}°</span>` : ""}</div>
     <div class="card-body">
       <h3>${esc(titleOf(s))}</h3>
       <span class="formula">${formulaOf(s)}</span>
-      <span class="meta">${s.density} chains/nm²${d != null && s.id !== "ref_f8h" ? ` · ${sgn(d)}° vs F8H2` : ""}</span>
+      <span class="meta">${s.density} chains/nm²${d != null && s.id !== "ref_f8h" ? ` · ${sgn(d)}° vs F8H2` : ""}${sv && sv.n < 3 && s.family === "alkyl" ? ` · ${sv.n} seeds` : ""}${s.mean == null ? " · set-up failure, no result" : ""}</span>
     </div>
   </${tag}>`;
 }
@@ -303,6 +311,14 @@ function paintCards(v) {
   imgs.forEach((img) => io.observe(img));
 }
 
+const OIL_RULE = "An oil run counts as settled only if its last four 0.25 ns blocks lie within 8° of each other. Oil droplets fluctuate 5–15° within a run with no drift, so no CH3 or F8H2 run qualifies and the oil follow-up is inconclusive.";
+function oilNote(pilot, pairs) {
+  if (pilot) return `<div class="stage-note">Oil frames from the 1-ns pilot run before the oil correction.</div>`;
+  const uns = pairs.filter(([, t]) => t && S.trajectories[t].status && S.trajectories[t].status !== "settled").map(([x]) => esc(shortOf(x)));
+  return `<div class="stage-note">One oil run per surface, with that run’s own angle; no comparison with F8H2 is made.${uns.length ? `<br>Not settled under the protocol rule: ${uns.join(", ")}` : ""}
+    <button type="button" class="info" aria-label="The protocol rule" data-tip="${OIL_RULE}">i</button></div>`;
+}
+
 // ---------- coating page: this coating vs F8H2, water or oil ----------
 function chash(id, liquid = "water") { return `coat-${hid(id)}${liquid === "oil" ? "-oil" : ""}`; }
 const vhash = (id) => chash(id);
@@ -314,7 +330,7 @@ async function coating(v, h) {
   const isRef = id === "ref_f8h";
   const other = isRef ? byId("alk_c12_d46") : F;
   const myTraj = trajName(liquid, id), otherTraj = trajName(liquid, other.id);
-  const list = [...S.surfaces.filter((x) => x.family === "alkyl" && x.mean != null).sort((a, b) => b.mean - a.mean), byId("ref_f8h"), byId("ref_cf3")];
+  const list = [...S.surfaces.filter((x) => x.family === "alkyl" && x.mean != null).sort((a, b) => scr(b).mean - scr(a).mean), byId("ref_f8h"), byId("ref_cf3")];
   const k = list.findIndex((x) => x.id === id), prev = list[(k - 1 + list.length) % list.length], next = list[(k + 1) % list.length];
   const a = angleFor(liquid, s), ao = angleFor(liquid, other);
   const pilot = liquid === "oil" && [myTraj, otherTraj].some((t) => t && S.trajectories[t].pilot);
@@ -324,15 +340,15 @@ async function coating(v, h) {
   v.innerHTML = `<div class="coat">
     <header class="coat-head">
       <div class="coat-title">
-        <span class="pill ${st.c}">${st.t}</span>
+        ${st ? `<span class="pill ${st.c}">${st.t}</span>` : ""}
         <h1>${esc(titleOf(s))}</h1>
         <span class="formula big">${formulaOf(s)} <em>· ${s.density} chains/nm²</em></span>
       </div>
       ${skeletal(s)}
       <div class="coat-stats">
-        <div><b class="num">${s.mean != null ? f1(s.mean) + "°" : "–"}</b><span>water${s.n ? ` · ${s.n} seeds` : ""}</span></div>
+        <div><b class="num">${s.mean != null ? f1(s.mean) + "°" : "–"}</b><span>water${s.n ? ` · ${s.n} seeds` : ""}${s.fresh ? ` · ${f1(s.fresh.mean)}° on the ${s.fresh.n} seeds not used to pick it` : ""}</span></div>
         ${!isRef && s.mean != null ? `<div><b class="num">${sgn(s.mean - F.mean)}°</b><span>vs F8H2${s.confirm?.ref_f8h ? ` · 95% CI ${sgn(s.confirm.ref_f8h.ci[0])} to ${sgn(s.confirm.ref_f8h.ci[1])} · ${s.confirm.ref_f8h.resolved ? "resolved" : "not resolved"}` : ""}</span></div>` : ""}
-        ${rank ? `<div><b class="num">${rank}<small>/${pfasFree().length}</small></b><span>PFAS-free rank</span></div>` : ""}
+        ${rank ? `<div><b class="num">${rank}<small>/${pfasFree().length}</small></b><span>screening rank (3 seeds)</span></div>` : ""}
       </div>
     </header>
     <div class="tabs" role="tablist">
@@ -344,9 +360,9 @@ async function coating(v, h) {
         <canvas id="molCanvas" aria-label="3D view of ${esc(titleOf(s))} and ${esc(titleOf(other))} with ${liquid}"></canvas>
         <div class="stage-labels" id="stageLabels"></div>
         <div class="loading" id="loading">Loading…</div>
-        ${noOil ? `<div class="empty-oil"><b>Oil was not simulated on this coating.</b><span>${s.finalist ? "Its oil runs are on the cluster now." : "Oil runs cover the three finalists and the references."}</span>
+        ${noOil ? `<div class="empty-oil"><b>No oil run for this coating.</b><span>Oil was measured on the finalists and references only.</span>
           <a class="btn" href="#${chash("alk_c12_d46", "oil")}">See oil on C12 vs F8H2</a></div>` : ""}
-        ${pilot ? `<div class="stage-note">Oil frames come from the 1-ns pilot run before the oil correction; the angles shown are the corrected ones.</div>` : ""}
+        ${liquid === "oil" && !noOil ? oilNote(pilot, [[s, myTraj], [other, otherTraj]]) : ""}
         ${liquid === "water" && !myTraj ? `<div class="stage-note">Droplet frames for this coating are still on the cluster, so only its chains are shown.</div>` : ""}
         <div class="timeline" id="timeline" hidden>
           <button type="button" class="play" id="play" aria-label="Play">${playIcon(true)}</button>
@@ -386,6 +402,7 @@ async function coating(v, h) {
     </div>
   </div>`;
 
+  bindTips(v);
   // controls reflect the remembered state
   $("#optSurface", v).checked = VSTATE.surface;
   $("#optAngle", v).checked = VSTATE.fit && !pilot;
@@ -410,7 +427,7 @@ async function coating(v, h) {
     const show = pick.filter(([x]) => x);
     const w = Math.max(...show.map(([x]) => x.meta.box[0]), 1);
     show.forEach(([x], i) => sp.add(x, { offsetX: show.length === 2 ? (i ? 1 : -1) * (w / 2 + 6) : 0 }));
-    labelsEl.innerHTML = show.map(([, ss, aa]) => `<div class="slabel ${ss.pfas ? "f" : "w"}"><span>${esc(shortOf(ss))}</span><b class="num">${aa ? f1(aa.mean) + "°" : ""}</b></div>`).join("");
+    labelsEl.innerHTML = show.map(([, ss, aa]) => `<div class="slabel ${ss.pfas ? "f" : "w"}"><span>${esc(shortOf(ss))}${aa && aa.run ? ` · run ${esc(aa.run.split("_s").pop())}` : ""}</span><b class="num">${aa ? f1(aa.mean) + "°" : ""}</b></div>`).join("");
     sp.setImages(VSTATE.images ? 1 : 0);
     sp.setCut(VSTATE.cut / 100);
     sp.setSurface(VSTATE.surface);
@@ -482,12 +499,12 @@ function chainGlyph(chain, density, fluoro) {
 function tileHtml(s, i) {
   if (s.mean == null)
     return `<div class="tile empty" style="--i:${i}" aria-label="${esc(shortOf(s))}: no result"><span class="d">${esc(shortOf(s))}</span><span class="d">set-up failure</span></div>`;
-  const col = rampColor(s.mean), d = s.mean - f8h().mean;
+  const v = scr(s), col = rampColor(v.mean), d = v.mean - f8h().mean;
   const fg = col.dark ? "#04101e" : "var(--ink)", sub = col.dark ? "rgba(4,16,30,.7)" : "var(--muted)";
   return `<a class="tile" href="#${vhash(s.id)}" style="--i:${i};background:${col.css};color:${fg}"
-    data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>${f1(s.mean)}° <span class=m>[${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}</span><br>${sgn(d)}° vs F8H2<br><span class=m>Click to compare with F8H2 in 3D</span>">
+    data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>${f1(v.mean)}° <span class=m>screening [${f1(v.ci[0])}, ${f1(v.ci[1])}] n=${v.n}</span><br>${sgn(d)}° vs F8H2<br><span class=m>Click to compare with F8H2 in 3D</span>">
     <span class="d" style="color:${sub}">${esc(shortOf(s))}</span>
-    <span class="ang">${f1(s.mean)}°</span>
+    <span class="ang">${f1(v.mean)}°</span>
     <span class="d" style="color:${sub}">${sgn(d)}${s.finalist ? " · finalist" : ""}${s.id === "alk_c12_d46" ? " · ref" : ""}</span>
     ${chainGlyph(s.chain, s.density, 0)}
   </a>`;
@@ -535,7 +552,7 @@ function table(head, rows) {
   return `<details><summary>Table</summary><div style="overflow-x:auto"><table><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div></details>`;
 }
 function rankingSec(el) {
-  const rows = S.surfaces.filter((s) => s.mean != null && s.id !== "ref_f8h").sort((a, b) => b.mean - a.mean);
+  const rows = S.surfaces.filter((s) => s.mean != null && s.id !== "ref_f8h").map((s) => ({ ...s, ...scr(s), fresh: s.fresh })).sort((a, b) => b.mean - a.mean);
   const F = f8h(), lo = 118, hi = 146, W = 760, rh = 24, top = 30, left = 150, right = 24;
   const H = top + rows.length * rh + 34, x = (a) => left + ((a - lo) / (hi - lo)) * (W - left - right);
   const cx = (a) => Math.max(left, Math.min(W - right, x(a)));
@@ -550,19 +567,21 @@ function rankingSec(el) {
       <line x1="${cx(s.ci[0])}" x2="${cx(s.ci[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity="${clipped ? 0.5 : 0.85}"/>
       <circle cx="${x(s.mean)}" cy="${y}" r="${s.finalist ? 6 : 4.5}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>
       ${s.finalist ? `<circle cx="${x(s.mean)}" cy="${y}" r="10" fill="none" stroke="var(--mark)" stroke-width="1.5"/>` : ""}
-      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${esc(nameOf(s))}</b>, ${s.density}/nm²<br>${f1(s.mean)}° [${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}<br><span class=m>${sgn(s.mean - F.mean)}° vs F8H2${s.finalist ? " · finalist" : ""}</span>" onclick="location.hash='${vhash(s.id)}'"/>`;
+      ${s.fresh ? `<line x1="${x(s.fresh.mean)}" x2="${x(s.mean) - 10}" y1="${y}" y2="${y}" stroke="var(--mark)" stroke-dasharray="2 3"/><circle cx="${x(s.fresh.mean)}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--mark)" stroke-width="2"/>` : ""}
+      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${esc(nameOf(s))}</b>, ${s.density}/nm²<br>${f1(s.mean)}° [${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}<br><span class=m>${sgn(s.mean - F.mean)}° vs F8H2${s.finalist ? ` · finalist; ${f1(s.fresh.mean)}° on its ${s.fresh.n} fresh seeds` : ""}</span>" onclick="location.hash='${vhash(s.id)}'"/>`;
   });
-  el.innerHTML = `<header><span class="eyebrow">Water</span><h2>Every PFAS-free coating lands just below fluorinated</h2>
-    <p>Mean and 95% CI over independent seeds. Ringed: finalists getting extra seeds. Click a row to open it in 3D.</p></header>
-    <div class="legend"><span><i style="background:var(--water)"></i>PFAS-free</span><span><i style="background:var(--fluor)"></i>fluorinated</span><span><i style="border:1.5px solid var(--mark);background:none"></i>finalist</span></div>
+  el.innerHTML = `<header><span class="eyebrow">Water</span><h2>The best screened coatings came close to F8H2, then fell back on fresh seeds</h2>
+    <p>Screening mean and 95% CI (3 seeds each; the references 5). Ringed: the 3 finalists, picked by this screening value. Hollow mark: their mean on fresh seeds that played no part in picking them, back at the CH3 level (winner's curse). In the pre-registered test none is resolved from F8H2. Click a row to open it in 3D.</p></header>
+    <div class="legend"><span><i style="background:var(--water)"></i>PFAS-free</span><span><i style="background:var(--fluor)"></i>fluorinated</span><span><i style="border:1.5px solid var(--mark);background:none"></i>finalist</span><span><i style="border:2px solid var(--mark);background:var(--bg)"></i>finalist, fresh seeds</span></div>
     <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ranking of water contact angles">${g}</svg></div>
-    ${table(["Surface", "Mean °", "95% CI", "Seeds"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n]))}`;
+    <p class="note scroll-hint">Swipe the chart sideways to see all of it.</p>
+    ${table(["Surface", "Screening mean °", "95% CI", "Seeds", "Fresh seeds °"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n, s.fresh ? `${f1(s.fresh.mean)} (n=${s.fresh.n})` : ""]))}`;
 }
 function mapSec(el) {
   const t = S.trends || {};
   const pc = t["per carbon"], pd = t["per chain/nm2"];
-  el.innerHTML = `<header><span class="eyebrow">Design map</span><h2>Shorter, looser chains repel slightly better</h2>
-    <p>Same data by chain length and packing density. Trends are exploratory fits over all seeds.</p></header>
+  el.innerHTML = `<header><span class="eyebrow">Design map</span><h2>In this model, looser packing gives slightly higher angles</h2>
+    <p>Screening angles by chain length and packing density. Trends are exploratory fits over all seeds. Real monolayers usually show the opposite (denser is more water-repellent); part of this trend may come from how the surface height is defined on loose, disordered chains (see Limits on the About page).</p></header>
     ${pc && pd ? `<div class="chips">
       <div class="chip"><b class="num">${sgn2(pc.estimate)}°</b><span>per extra carbon · 95% CI ${sgn2(pc.ci95[0])} to ${sgn2(pc.ci95[1])}</span></div>
       <div class="chip"><b class="num">${sgn2(pd.estimate)}°</b><span>per chain/nm² · 95% CI ${sgn2(pd.ci95[0])} to ${sgn2(pd.ci95[1])}</span></div></div>` : ""}
@@ -593,8 +612,8 @@ function expSec(el) {
   const oil = [
     { name: "CH3", model: O.ch3, before: O.before.ch3, exp: E.oil.ch3, color: "var(--oil)" },
     { name: "F8H2", model: O.f8h, before: O.before.f8h, exp: E.oil.f8h, color: "var(--oil)" }];
-  el.innerHTML = `<header><span class="eyebrow">Model vs experiment</span><h2>Oil now matches experiment; water runs about 15° high</h2>
-    <p>Only differences between surfaces are compared, so a shared offset cancels. The oil model needed one literature correction to the fluorine–hydrocarbon attraction (×${O.hf_scale}).</p></header>
+  el.innerHTML = `<header><span class="eyebrow">Model vs experiment</span><h2>With one correction, oil follows experiment; water runs about 15° high</h2>
+    <p>Only differences between surfaces are compared, so a shared offset cancels. The oil model needed one literature correction to the fluorine–hydrocarbon attraction (×${O.hf_scale}). Oil values are the pre-registered check runs; the larger oil follow-up was inconclusive, because oil droplets fluctuate more than its settling rule allows.</p></header>
     <div class="legend"><span><i style="background:var(--water)"></i>model, PFAS-free</span><span><i style="background:var(--fluor)"></i>model, fluorinated</span><span><i style="background:var(--oil)"></i>model, oil</span><span><i style="border:1.5px solid var(--faint);background:none"></i>oil before correction</span><span><i style="border:1.5px solid var(--ink);border-radius:3px;background:none"></i>experiment</span></div>
     <div class="grid2">${panel(water, 100, 140, 10, "Water")}${panel(oil, 40, 90, 10, "Hexadecane (oil)")}</div>
     ${table(["Liquid", "Surface", "Model °", "Experiment °"], [...water.map((r) => ["water", r.name, f1(r.model), r.exp.join("–")]), ...oil.map((r) => ["oil", r.name, f1(r.model), r.exp.join("–")])])}`;
@@ -635,10 +654,10 @@ function densitySec(el) {
 }
 function checksSec(el) {
   const V = S.verification, nf = V.n_faults, nc = V.n_controls;
-  const rows = [["checks", "Automatic checks"], ["prosecutor", "+ Prosecutor agent"], ["full", "+ Prosecutor + Judge"]];
+  const rows = [["checks", "Recorded checks only"], ["judge", "+ Judge alone"], ["prosecutor", "+ Prosecutor alone"], ["full", "+ Prosecutor + Judge"]].filter(([k]) => V.setups[k]);
   const W = 760, rh = 46, l = 190, r = 60, t = 10, H = t + rows.length * rh + 30, x = (k) => l + (k / nf) * (W - l - r);
   let g = "";
-  for (let k = 0; k <= nf; k += 2) g += `<line x1="${x(k)}" x2="${x(k)}" y1="${t}" y2="${t + rows.length * rh}" stroke="var(--line)"/><text x="${x(k)}" y="${H - 8}" text-anchor="middle">${k}</text>`;
+  for (let k = 0; k <= nf; k += nf > 12 ? 4 : 2) g += `<line x1="${x(k)}" x2="${x(k)}" y1="${t}" y2="${t + rows.length * rh}" stroke="var(--line)"/><text x="${x(k)}" y="${H - 8}" text-anchor="middle">${k}</text>`;
   rows.forEach(([k, n], i) => {
     const s = V.setups[k], caught = Math.round(s.detection_rate * nf), y = t + i * rh + rh / 2;
     g += `<text class="lbl" x="${l - 12}" y="${y + 4}" text-anchor="end">${n}</text>
@@ -646,9 +665,17 @@ function checksSec(el) {
       <text class="lbl" x="${x(caught) + 8}" y="${y + 4}">${caught}/${nf}</text>
       <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${n}</b><br>faults caught ${caught}/${nf}<br>clean runs rejected ${Math.round(s.false_rejection_rate * nc)}/${nc}"/>`;
   });
-  el.innerHTML = `<header><span class="eyebrow">Checks</span><h2>AI reviewers catch what automatic checks miss</h2>
-    <p>${nf} planted faults and ${nc} clean runs, fixed before scoring. No set-up rejected a clean run.</p></header>
-    <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faults caught per set-up">${g}</svg></div>`;
+  const A = S.agents || {}, sc = A.scientist || {}, b3 = sc.B3, b5 = sc.B5;
+  el.innerHTML = `<header><span class="eyebrow">Checks and agents</span><h2>One AI reviewer catches what the recorded checks miss</h2>
+    <p>${nf} planted faults in six categories and ${nc} clean items (half of them borderline), fixed before scoring. No set-up rejected a clean item. A second agent added nothing on this set, so it cannot show which agent matters more.</p></header>
+    <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faults caught per set-up">${g}</svg></div>
+    <p class="note scroll-hint">Swipe the chart sideways to see all of it.</p>
+    <div class="chips">
+      ${b3 ? `<div class="chip"><b class="num">worse</b><span>Scientist vs random picks: regret ${f1(b3.agent_regret)}° vs ${f1(b3.random_regret)}° with ${b3.budget} picks, ${f1(b5.agent_regret)}° vs ${f1(b5.random_regret)}° with ${b5.budget}; it followed the textbook “denser is better”</span></div>` : ""}
+      ${A.engineer ? `<div class="chip"><b class="num">${A.engineer.acceptable}</b><span>Engineer: failed runs triaged correctly, ${A.engineer.unsafe} unsafe actions over ${A.engineer.repeats} repeats</span></div>` : ""}
+      ${A.reporter ? `<div class="chip"><b class="num">${A.reporter.passing}</b><span>Reporter summaries pass every integrity rule; every number is computed by code</span></div>` : ""}
+    </div>
+    <p class="note"><a href="${REPO}/blob/main/docs/agent-evaluation.md" target="_blank" rel="noopener">How the agents were evaluated ↗</a></p>`;
 }
 
 // ---------- about ----------
@@ -664,7 +691,7 @@ const STEPS = [
   ["3 · Check", "AI reviewers", [
     "Automatic checks first: temperature, settling, and the quality of the angle fit.",
     "A Prosecutor agent raises objections that must cite evidence; a Judge accepts, rejects or reruns.",
-    "In a test with 10 planted faults it caught all 10 and rejected no clean run."]],
+    "In a test with 24 planted faults, one AI reviewer caught all 24 with no false alarm; the recorded checks alone caught 1."]],
   ["4 · Compare", "Statistics", [
     "The contact angle is fitted to the droplet's shape over 1 ns of simulation.",
     "3 to 5 independent seeds per surface; Welch tests with Holm correction.",
@@ -695,6 +722,8 @@ function about(v) {
         <div><b>No substrate</b>Chains anchored on a fixed grid, like thiols on gold.</div>
         <div><b>Offset angles</b>Water angles run ~15° high; differences carry over.</div>
         <div><b>Static angle only</b>No sliding, wear or washing.</div>
+        <div><b>One chemical family</b>All candidates are CH3-ended alkyl chains; silicones and branched chains were not simulated.</div>
+        <div><b>Surface height</b>On loose, disordered coatings, angles shift by about 3° per Å of where the surface is drawn.</div>
       </div>
     </section>
     <div class="footer"><span>CSCI 596 · Scientific Computing and Visualization · USC</span><a href="${REPO}" target="_blank" rel="noopener">Code on GitHub ↗</a></div>

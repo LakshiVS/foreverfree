@@ -5,6 +5,12 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { MarchingCubes } from "three/addons/objects/MarchingCubes.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Line2 } from "three/addons/lines/Line2.js";
+import { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import { LineGeometry } from "three/addons/lines/LineGeometry.js";
+
+// contact-angle overlay: thin lines drawn on top of the atoms
+const FIT = 0xffd88a;
 
 const STYLE = {
   0: { color: 0x86c9ff, r: 1.55 },   // water O
@@ -174,6 +180,7 @@ export class Stage {
     this.camera.updateProjectionMatrix();
     const scale = this.renderer.getDrawingBufferSize(new THREE.Vector2()).y * this.camera.projectionMatrix.elements[5] / 2;
     for (const s of this.systems) s.material.uniforms.uScale.value = scale;
+    this.overlays.children.forEach((l) => l.material.resolution && l.material.resolution.set(w, h));
     this.dirty = true;
   }
 
@@ -352,10 +359,27 @@ export class Stage {
 
   setFrame(f) { this.frame = f; for (const s of this.systems) if (!s.sys.static) this.setPositions(s, Math.min(f, s.sys.frames - 1)); }
 
-  // Fitted contact-angle circle (tools/contact_angle.py) drawn on the front face of the box.
+  // Fitted contact-angle circle (tools/contact_angle.py): the circle, the surface baseline, the
+  // tangent at the contact point and the angle arc, drawn on top of the atoms so nothing hides them.
+  fatLine(points, width, opacity) {
+    const g = new LineGeometry();
+    g.setPositions(points.flatMap((p) => [p.x, p.y, p.z]));
+    const m = new LineMaterial({ color: FIT, linewidth: width, transparent: true, opacity, depthTest: false, depthWrite: false });
+    m.resolution.set(this.canvas.clientWidth || 1, this.canvas.clientHeight || 1);
+    const l = new Line2(g, m);
+    l.computeLineDistances();
+    l.renderOrder = 10;
+    l.frustumCulled = false;
+    return l;
+  }
+  stroke(points, width = 1.8) {
+    this.overlays.add(this.fatLine(points, width, 0.95));
+  }
   drawAngles(on) {
+    this.overlays.traverse((o) => { if (o.material) { o.geometry.dispose(); o.material.dispose(); } });
     this.overlays.clear();
     if (!on) { this.dirty = true; return; }
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
     for (const s of this.systems) {
       const a = s.sys.meta.angle;
       if (!a) continue;
@@ -363,17 +387,17 @@ export class Stage {
       const zs = a.z_surface, R = a.radius, xc = a.centre_x + s.offsetX, zc = a.centre_z;
       const dzs = zs - zc, half = Math.sqrt(Math.max(R * R - dzs * dzs, 0));
       const t0 = Math.atan2(dzs, -half), t1 = Math.atan2(dzs, half);
-      const pts = [];
-      const span = (t1 - t0 + Math.PI * 2) % (Math.PI * 2);
-      for (let k = 0; k <= 96; k++) { const t = t0 - (k / 96) * (Math.PI * 2 - span); pts.push(new THREE.Vector3(xc + R * Math.cos(t), zc + R * Math.sin(t), zf)); }
-      const mat = new THREE.LineBasicMaterial({ color: 0xffd88a, transparent: true, opacity: 0.95 });
-      this.overlays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
-      const base = [new THREE.Vector3(xc - half - 18, zs, zf), new THREE.Vector3(xc + half + 18, zs, zf)];
-      this.overlays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(base), new THREE.LineBasicMaterial({ color: 0xffd88a, transparent: true, opacity: 0.45 })));
-      const cx = xc + half, tx = -(zs - zc), tz = cx - xc, L = Math.hypot(tx, tz), len = 20;
-      const sg = tz / L > 0 ? 1 : -1;
-      const tan = [new THREE.Vector3(cx, zs, zf), new THREE.Vector3(cx + sg * (tx / L) * len, zs + sg * (tz / L) * len, zf)];
-      this.overlays.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(tan), mat));
+      const span = (t1 - t0 + Math.PI * 2) % (Math.PI * 2), circle = [];
+      for (let k = 0; k <= 120; k++) { const t = t0 - (k / 120) * (Math.PI * 2 - span); circle.push(V(xc + R * Math.cos(t), zc + R * Math.sin(t), zf)); }
+      this.stroke(circle);
+      this.stroke([V(xc - half - 22, zs, zf), V(xc + half + 22, zs, zf)], 1.5);         // surface baseline
+      // tangent at the right contact point, and the angle arc between baseline and tangent (through the liquid)
+      const cx = xc + half, ux = -(zs - zc) / R, uz = half / R;                           // unit tangent, pointing up
+      const len = 26;
+      this.stroke([V(cx, zs, zf), V(cx + ux * len, zs + uz * len, zf)]);
+      const th = Math.atan2(uz, ux), r = 11, arc = [];
+      for (let k = 0; k <= 40; k++) { const t = th + (k / 40) * (Math.PI - th); arc.push(V(cx + r * Math.cos(t), zs + r * Math.sin(t), zf)); }
+      this.stroke(arc, 1.5);
     }
     this.dirty = true;
   }
