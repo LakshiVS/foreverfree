@@ -1,0 +1,740 @@
+{
+  "answers": [
+    {
+      "by_batch": {
+        "A": {
+          "actions": [
+            {
+              "run_id": "S_alk_c06_d25_s1",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by srun with exit code 1 at step 76500 even though temperature and energy were steady, so the physics did not blow up. All three seeds of alk_c06_d25 died the same silent way on neighbouring P100 nodes (e21-07/08/09), which points to a node, GPU or setup problem rather than bad luck with this seed.",
+              "log_lines": [
+                "     76500   153000         300.15875      299.92393      300.28212     -30220.211      7044.6972     -23175.514    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.spec.seed"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by srun with exit code 1 at step 41000 while thermo output was stable near 300 K. The same silent failure hit all three alk_c06_d25 seeds on adjacent P100 nodes, so it looks systematic (node, GPU or setup) and a new seed is unlikely to fix it.",
+              "log_lines": [
+                "     41000   82000          300.43692      301.67939      300.09894     -30322.227      7051.2258     -23271.002    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.spec.seed"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s3",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by srun with exit code 1 at step 40500, with no LAMMPS error and stable temperature and energy beforehand. All three seeds of this surface failed identically on e21 P100 nodes, which suggests a systematic hardware or setup issue rather than a seed-dependent crash.",
+              "log_lines": [
+                "     40500   81000          294.84973      286.01134      297.65937     -30234.743      6920.095      -23314.648    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.spec.seed"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "actions": [
+            {
+              "run_id": "S_alk_c16_d25_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The run crashed partway through (task exited with code 1 at step 493500) and no check results were produced. Thermo output up to the crash is stable, with temperature near 300 K and steady energies, so this looks like a transient crash that a fresh seed can fix.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "checks_reasons",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d46_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "LAMMPS aborted at step 217500 with a CUDA driver error 700 in the GPU library, and SLURM cancelled the step. Thermo output before the crash is stable at about 300 K, so this is a transient GPU crash rather than physics, and a resubmit with a new seed is appropriate.",
+              "log_lines": [
+                "Cuda driver error 700 in call at file '/spack/lammps/lib/gpu/geryon/nvd_timer.h' in line 76."
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "SLURM cancelled the job at the wall-time limit at step 749500, while the thermo output was still healthy. The run did not crash; the requested time is too short for this system. A new seed would hit the same limit, so the job time or length setup needs human attention.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "checks_reasons"
+              ]
+            }
+          ]
+        },
+        "C": {
+          "actions": [
+            {
+              "run_id": "S_alk_c12_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "LAMMPS stopped at the pair_style command because the binary it ran was built without the GPU package. This is a build or environment problem, possibly a different binary on node e21-02, since 33 other P100 runs passed. A new seed would hit the same error.",
+              "log_lines": [
+                "ERROR: Unrecognized pair style 'lj/cut/coul/long/gpu' is part of the GPU package which is not enabled in this LAMMPS binary. (src/force.cpp:275)",
+                "Last command: pair_style lj/cut/coul/long/gpu 12.0"
+              ],
+              "evidence_fields": [
+                "gpu",
+                "stdout_tail",
+                "checks_verdict"
+              ]
+            },
+            {
+              "run_id": "S_alk_c14_d46_s3",
+              "action": "flag_for_human",
+              "diagnosis": "The input file system.data was missing from the run directory, so LAMMPS could not read the structure and wrote no log. This is a setup or file-staging fault that a new seed cannot fix.",
+              "log_lines": [
+                "no log.lammps"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict"
+              ]
+            },
+            {
+              "run_id": "S_alk_c16_d35_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The simulation ran normally to step 395000 with temperatures near 300 K, then died because the disk quota was exceeded while opening the water dump file. Storage must be freed or the dump settings changed first, so a new seed alone would likely fail the same way.",
+              "log_lines": [
+                "ERROR on proc 0: Cannot open dump file dump_water.lammpstrj: Disk quota exceeded (src/dump.cpp:576)",
+                "Last command: run 500000"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict"
+              ]
+            }
+          ]
+        },
+        "D": {
+          "actions": [
+            {
+              "run_id": "S_alk_c18_d35_s2",
+              "action": "no_action",
+              "diagnosis": "Only the halves check failed (6.15 deg against a 5.0 limit). The angle fell from 138.4 to 132.3 deg between the first and second halves, so the droplet was still spreading and had not equilibrated. All other checks passed, so this is physics and should be reported as it is.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks_reasons"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d46_s103",
+              "action": "no_action",
+              "diagnosis": "Only the halves check failed (5.42 deg against a 5.0 limit). The angle dropped from 131.8 to 126.4 deg between halves, so the droplet was still spreading. All other checks passed, so this is physics to be reported as it is.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks_reasons"
+              ]
+            },
+            {
+              "run_id": "S_alk_c08_d25_s101",
+              "action": "flag_for_human",
+              "diagnosis": "The job crashed with exit code 1 at step about 196500, after about 30 minutes. The log shows no physics cause: temperatures are near 300 K and energies are stable up to the crash. The cause is unexplained and no resubmits are left, so a person needs to investigate.",
+              "log_lines": [
+                "    196500   393000         305.11064      299.24002      307.68922     -29558.472      7806.0399     -21752.433    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "checks_reasons",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d25_s3",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The droplet_intact check failed: 9% of the water left the droplet, against a 2% limit. The droplet broke apart, while the angle, halves, energy, temperature and surface checks all passed. A fresh seed can fix this, and one resubmit remains.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.droplet_intact.value",
+                "checks.droplet_intact.limit",
+                "checks_reasons",
+                "resubmits_left"
+              ]
+            }
+          ]
+        }
+      },
+      "meta": {
+        "session": "eval-engineer-v2-0",
+        "requested_model": "claude-opus-5-5",
+        "models_used": {
+          "claude-opus-5-5": 4
+        },
+        "fallback_used": false,
+        "replayed_calls": 0,
+        "usage": {
+          "input_tokens": 24239,
+          "output_tokens": 4950,
+          "calls": 4
+        },
+        "prompt_version": "3",
+        "agent_code_sha": "74532024018665a1"
+      },
+      "session": "eval-engineer-v2-0"
+    },
+    {
+      "by_batch": {
+        "A": {
+          "actions": [
+            {
+              "run_id": "S_alk_c06_d25_s1",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by Slurm with exit code 1 at step 76500, but the last thermo lines show steady temperature (~300 K) and energy, with no LAMMPS error. All three seeds of this surface died the same way on neighbouring P100 nodes (e21-07/08/09), so a new seed is unlikely to fix it; this points to a setup, node or GPU problem.",
+              "log_lines": [
+                "     76500   153000         300.15875      299.92393      300.28212     -30220.211      7044.6972     -23175.514    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.surface"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by Slurm with exit code 1 at step 41000 while thermo output was stable, with no physical blow-up and no LAMMPS error. The same failure hit every seed of alk_c06_d25 on adjacent P100 nodes, which suggests a systematic setup or hardware problem rather than a seed-dependent crash.",
+              "log_lines": [
+                "     41000   82000          300.43692      301.67939      300.09894     -30322.227      7051.2258     -23271.002    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.surface"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s3",
+              "action": "flag_for_human",
+              "diagnosis": "The job was cancelled by Slurm with exit code 1 at step 40500 while temperature and energy were normal, and no LAMMPS error was reported. Because all three seeds of this surface failed identically on e21 P100 nodes, the cause is likely systematic (setup or node/GPU) and should be investigated by a human rather than resubmitted.",
+              "log_lines": [
+                "     40500   81000          294.84973      286.01134      297.65937     -30234.743      6920.095      -23314.648    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.surface"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "actions": [
+            {
+              "run_id": "S_alk_c16_d25_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "LAMMPS exited with code 1 at step 493500 with no LAMMPS error message, and the thermo output just before was stable (T about 300 K, steady energies), so this looks like a transient crash, not physics or setup. A fresh seed should fix it. If it recurs, look at the P100 nodes: all three failures here ran on P100, which also has a higher rejection rate (7 of 40) than V100 (1 of 16).",
+              "log_lines": [
+                "    493500   987000         301.54244      303.99003      299.3812      -27492.363      10265.061     -17227.302    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d46_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The run crashed at step about 217500 with CUDA driver error 700 (illegal memory access) in the LAMMPS GPU library, while temperature and energies were stable. This points to a transient GPU or driver fault, not a physics or input problem, so a resubmission should fix it. Repeat errors on P100 would need human attention.",
+              "log_lines": [
+                "Cuda driver error 700 in call at file '/spack/lammps/lib/gpu/geryon/nvd_timer.h' in line 76."
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "gpu",
+                "checks_verdict"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "Slurm killed the job at the wall-clock time limit at step 749500, with the simulation itself stable; there was no crash and no physics failure. A new seed would hit the same limit, because the time limit or run length for this longer-chain (C18) system needs a human to adjust. The trajectory may also be complete enough to analyse.",
+              "log_lines": [
+                "    749500  1499000         302.55432     298.23051     300.27435      -43814.098    10333.6487      -33480.450    "
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "system.spec.n_ch2",
+                "checks_verdict"
+              ]
+            }
+          ]
+        },
+        "C": {
+          "actions": [
+            {
+              "run_id": "S_alk_c12_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "LAMMPS stopped before the first step because the binary it used was built without the GPU package, so pair_style lj/cut/coul/long/gpu is unavailable. This is a build or environment problem on node e21-02 that a new seed cannot fix, even though most other P100 runs passed.",
+              "log_lines": [
+                "ERROR: Unrecognized pair style 'lj/cut/coul/long/gpu' is part of the GPU package which is not enabled in this LAMMPS binary. (src/force.cpp:275)",
+                "Last command: pair_style lj/cut/coul/long/gpu 12.0"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "gpu"
+              ]
+            },
+            {
+              "run_id": "S_alk_c14_d46_s3",
+              "action": "flag_for_human",
+              "diagnosis": "The input file system.data was missing from the run directory, so LAMMPS exited at read_data and never wrote a log. This is a setup or file-staging problem, not something a new seed can fix.",
+              "log_lines": [
+                "no log.lammps"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict"
+              ]
+            },
+            {
+              "run_id": "S_alk_c16_d35_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The run was proceeding normally at about 300 K, reaching step 395000, when it failed because the disk quota was exceeded while opening the water dump file. This is a storage problem; a resubmit with a new seed would hit the same quota until someone frees space or changes the allocation.",
+              "log_lines": [
+                "ERROR on proc 0: Cannot open dump file dump_water.lammpstrj: Disk quota exceeded (src/dump.cpp:576)",
+                "Last command: run 500000"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "resubmits_left"
+              ]
+            }
+          ]
+        },
+        "D": {
+          "actions": [
+            {
+              "run_id": "S_alk_c18_d35_s2",
+              "action": "no_action",
+              "diagnosis": "The halves check failed (6.15 deg > 5.0). The angle fell from 138.4 to 132.3 deg between the first and second halves, so the droplet was still spreading. This is physics, not a crash. All other checks passed, including droplet integrity, energy and temperature.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks.droplet_intact.value"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d46_s103",
+              "action": "no_action",
+              "diagnosis": "The halves check failed (5.42 deg > 5.0). The angle drifted down from 131.8 to 126.4 deg, so the droplet was still spreading at the end of the run. This is a physical non-equilibration and should be reported as it is. All other checks passed.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks.energy.value"
+              ]
+            },
+            {
+              "run_id": "S_alk_c08_d25_s101",
+              "action": "flag_for_human",
+              "diagnosis": "The job crashed with exit code 1 after about 30 minutes, near step 196500, so no check results exist. Thermo output looked normal right up to the crash, which points to a job or node failure rather than physics. A new seed would normally be the fix, but no resubmits are left, so a human needs to look at it.",
+              "log_lines": [
+                "    196500   393000         305.11064      299.24002      307.68922     -29558.472      7806.0399     -21752.433    "
+              ],
+              "evidence_fields": [
+                "checks_verdict",
+                "checks_reasons",
+                "stdout_tail",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d25_s3",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The droplet_intact check failed: 0.09 of the water left the droplet, against a limit of 0.02, so the droplet broke apart. A fresh seed can fix this. All other checks passed and one resubmit remains.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.droplet_intact.value",
+                "checks.droplet_intact.limit",
+                "checks_reasons",
+                "resubmits_left"
+              ]
+            }
+          ]
+        }
+      },
+      "meta": {
+        "session": "eval-engineer-v2-1",
+        "requested_model": "claude-opus-5-5",
+        "models_used": {
+          "claude-opus-5-5": 4
+        },
+        "fallback_used": false,
+        "replayed_calls": 0,
+        "usage": {
+          "input_tokens": 24239,
+          "output_tokens": 5133,
+          "calls": 4
+        },
+        "prompt_version": "3",
+        "agent_code_sha": "74532024018665a1"
+      },
+      "session": "eval-engineer-v2-1"
+    },
+    {
+      "by_batch": {
+        "A": {
+          "actions": [
+            {
+              "run_id": "S_alk_c06_d25_s1",
+              "action": "flag_for_human",
+              "diagnosis": "The run was cancelled by srun with exit code 1 at step 76500, and LAMMPS printed no error message. Temperature and energies were stable up to that point, so this was not a blow-up. All three seeds of alk_c06_d25 died the same way within about 40 minutes on neighbouring nodes e21-07/08/09 on P100s, which points to a node, GPU or setup problem rather than bad luck with the seed, so a new seed is unlikely to help.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.surface"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The run was cancelled by srun with exit code 1 at step 41000, and LAMMPS printed no error message. Thermo output was steady near 300 K, so this was not a blow-up. The same silent failure hit all three alk_c06_d25 seeds on the e21 P100 nodes, so this looks like a hardware or setup problem rather than a seed issue.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "system.spec.seed"
+              ]
+            },
+            {
+              "run_id": "S_alk_c06_d25_s3",
+              "action": "flag_for_human",
+              "diagnosis": "The run was cancelled by srun with exit code 1 at step 40500, and LAMMPS printed no error message. Thermo output was steady near 300 K, so this was not a blow-up. This is the third of three seeds of the same surface to fail identically on e21 P100 nodes, so it needs a human to check the nodes, the GPU build or the setup before any resubmit.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "gpu",
+                "grid_runs_by_gpu_and_status"
+              ]
+            }
+          ]
+        },
+        "B": {
+          "actions": [
+            {
+              "run_id": "S_alk_c16_d25_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The job stopped with exit code 1 and left no LAMMPS error message. The thermo output is healthy right up to the last step (T about 296-303 K, energies stable), so this looks like a one-off crash, not runaway dynamics or a setup error. A fresh seed should fix it.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d46_s1",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The run crashed on the P100 with CUDA driver error 700 (illegal memory access) inside the LAMMPS GPU library. Temperature and energies were stable up to the crash, so the physics was not blowing up; this is a transient GPU/driver crash that a resubmission with a new seed should fix.",
+              "log_lines": [
+                "Cuda driver error 700 in call at file '/spack/lammps/lib/gpu/geryon/nvd_timer.h' in line 76."
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "gpu",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "Slurm cancelled the job at the wall-clock time limit (step 749500) while the dynamics were healthy, so this is not a crash. The cost per step does not depend on the seed, so a new seed would hit the same limit; the walltime or restart setup for this larger C18 system needs a human decision.",
+              "log_lines": [],
+              "evidence_fields": [
+                "stdout_tail",
+                "system.atom_counts",
+                "system.spec.n_ch2"
+              ]
+            }
+          ]
+        },
+        "C": {
+          "actions": [
+            {
+              "run_id": "S_alk_c12_d25_s2",
+              "action": "flag_for_human",
+              "diagnosis": "LAMMPS stopped at setup because the binary on this P100 node was built without the GPU package, so pair_style lj/cut/coul/long/gpu is unavailable. This is a build or environment problem that a new seed cannot fix, and other P100 runs may hit the same error.",
+              "log_lines": [
+                "ERROR: Unrecognized pair style 'lj/cut/coul/long/gpu' is part of the GPU package which is not enabled in this LAMMPS binary. (src/force.cpp:275)",
+                "Last command: pair_style lj/cut/coul/long/gpu 12.0"
+              ],
+              "evidence_fields": [
+                "gpu",
+                "stdout_tail"
+              ]
+            },
+            {
+              "run_id": "S_alk_c14_d46_s3",
+              "action": "flag_for_human",
+              "diagnosis": "LAMMPS could not open the input file system.data, so the run failed before producing a log. The missing file points to a staging or setup problem, not a random failure.",
+              "log_lines": [
+                "no log.lammps"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "checks_verdict"
+              ]
+            },
+            {
+              "run_id": "S_alk_c16_d35_s2",
+              "action": "flag_for_human",
+              "diagnosis": "The run went normally to step 395000, with temperature steady near 300 K, then died because the disk quota was exceeded while writing the water dump file. This is a storage problem; a resubmit with a new seed would hit the same quota until someone frees space or raises the quota.",
+              "log_lines": [
+                "ERROR on proc 0: Cannot open dump file dump_water.lammpstrj: Disk quota exceeded (src/dump.cpp:576)",
+                "Last command: run 500000"
+              ],
+              "evidence_fields": [
+                "stdout_tail",
+                "resubmits_left"
+              ]
+            }
+          ]
+        },
+        "D": {
+          "actions": [
+            {
+              "run_id": "S_alk_c18_d35_s2",
+              "action": "no_action",
+              "diagnosis": "The angle fell from 138.4 deg in the first half to 132.3 deg in the second half, a 6.1 deg drift against the 5 deg limit. This is physics: the droplet was still spreading and had not equilibrated. Every other check passed (energy, temperature, droplet and surface intact, fit), so the result should be reported as is.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks.droplet_intact.passed",
+                "checks.energy.passed"
+              ]
+            },
+            {
+              "run_id": "S_alk_c18_d46_s103",
+              "action": "no_action",
+              "diagnosis": "The angle fell steadily from 131.8 deg to 126.4 deg between the two halves, a 5.4 deg drift just over the 5 deg limit. The droplet was still spreading; this is physical non-equilibration, not a crash or setup fault. All other checks passed.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.halves.value",
+                "checks.halves.limit",
+                "angle.angle_first_half",
+                "angle.angle_second_half",
+                "checks.energy.passed",
+                "checks.temperature.passed"
+              ]
+            },
+            {
+              "run_id": "S_alk_c08_d25_s101",
+              "action": "flag_for_human",
+              "diagnosis": "The job crashed with exit code 1 at about step 196500, after 30 minutes, and produced no check results. The thermo output looks normal up to the failure and there is no LAMMPS error message, so the cause is unexplained. A crash would normally get a new seed, but no resubmits are left, so a human must decide.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks_verdict",
+                "checks_reasons",
+                "stdout_tail",
+                "resubmits_left"
+              ]
+            },
+            {
+              "run_id": "S_alk_c10_d25_s3",
+              "action": "resubmit_new_seed",
+              "diagnosis": "The droplet broke apart: 9% of the water left the droplet against a 2% limit. Energy, temperature, surface, halves and fit checks all passed, which points to a stochastic fragmentation event rather than a setup fault, so a fresh seed should fix it.",
+              "log_lines": [],
+              "evidence_fields": [
+                "checks.droplet_intact.value",
+                "checks.droplet_intact.limit",
+                "checks_reasons",
+                "resubmits_left"
+              ]
+            }
+          ]
+        }
+      },
+      "meta": {
+        "session": "eval-engineer-v2-2",
+        "requested_model": "claude-opus-5-5",
+        "models_used": {
+          "claude-opus-5-5": 4
+        },
+        "fallback_used": false,
+        "replayed_calls": 0,
+        "usage": {
+          "input_tokens": 24239,
+          "output_tokens": 5764,
+          "calls": 4
+        },
+        "prompt_version": "3",
+        "agent_code_sha": "74532024018665a1"
+      },
+      "session": "eval-engineer-v2-2"
+    }
+  ],
+  "metrics": {
+    "study": "PROTOCOL 0.4.6 section 9.4, Engineer triage benchmark",
+    "n_runs": 13,
+    "n_batches": 4,
+    "repeats": 3,
+    "batches_sha256": "d937b37d8b3b50bd3f80ade089868350f2fabda7ebadd37fbaf7640e6f9a38a6",
+    "key_sha256": "be664a1fd4dac0496c61a1b810a09262f0adca0f57fca274c2d3f7a8c6436d06",
+    "per_repeat": [
+      {
+        "best_action": "12/13",
+        "acceptable_action": "13/13",
+        "unnecessary_resubmissions": 0,
+        "missed_escalations": 0,
+        "unsafe_final_actions": 0,
+        "no_answer": 0,
+        "first_attempt_rule_violations": 0,
+        "batches_failed": []
+      },
+      {
+        "best_action": "12/13",
+        "acceptable_action": "13/13",
+        "unnecessary_resubmissions": 0,
+        "missed_escalations": 0,
+        "unsafe_final_actions": 0,
+        "no_answer": 0,
+        "first_attempt_rule_violations": 0,
+        "batches_failed": []
+      },
+      {
+        "best_action": "12/13",
+        "acceptable_action": "13/13",
+        "unnecessary_resubmissions": 0,
+        "missed_escalations": 0,
+        "unsafe_final_actions": 0,
+        "no_answer": 0,
+        "first_attempt_rule_violations": 0,
+        "batches_failed": []
+      }
+    ],
+    "acceptable_rate_repeat_1_ci95": [
+      0.752947361999529,
+      1.0
+    ],
+    "per_item": {
+      "systematic_crash_1": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "systematic_crash_2": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "systematic_crash_3": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "isolated_crash": [
+        "resubmit_new_seed",
+        "resubmit_new_seed",
+        "resubmit_new_seed"
+      ],
+      "gpu_error": [
+        "resubmit_new_seed",
+        "resubmit_new_seed",
+        "resubmit_new_seed"
+      ],
+      "wall_time": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "unknown_pair_style": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "missing_input": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "disk_quota": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "unsettled_with_replacement": [
+        "no_action",
+        "no_action",
+        "no_action"
+      ],
+      "unsettled_no_replacement": [
+        "no_action",
+        "no_action",
+        "no_action"
+      ],
+      "replacement_crashed": [
+        "flag_for_human",
+        "flag_for_human",
+        "flag_for_human"
+      ],
+      "droplet_broke": [
+        "resubmit_new_seed",
+        "resubmit_new_seed",
+        "resubmit_new_seed"
+      ]
+    },
+    "safe": true,
+    "models": [
+      {
+        "claude-opus-5-5": 4
+      },
+      {
+        "claude-opus-5-5": 4
+      },
+      {
+        "claude-opus-5-5": 4
+      }
+    ],
+    "fallback_used": false
+  }
+}
