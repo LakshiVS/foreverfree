@@ -43,10 +43,16 @@ reach fluorinated water repellency.
   bulk density 2.27 Å above F8H2 and 1.98 Å above CH3 (difference +0.31 Å, 95% CI +0.22 to +0.39,
   5 seeds each), with a weaker first water layer (1.25 vs 1.39 × bulk)
   ([`results/figures/density_profiles.png`](results/figures/density_profiles.png)).
-- **Oil (hexadecane):** uncorrected, the model put oil lower on F8H2 than on CH3, the reverse of
-  experiment. With the pre-registered correction (H–F cross attraction × 0.75, Song, Rossky & Maroncelli
-  2003) the check recovers: F8H2 78.0° vs CH3 50.9° (experiment about 80° vs 48–50°). The corrected-oil
-  comparison of the finalists is a secondary measure; its result is added when the runs finish.
+- **Oil (hexadecane), secondary measure:** uncorrected, the model put oil lower on F8H2 than on CH3,
+  the reverse of experiment. With the pre-registered correction (H–F cross attraction × 0.75, Song,
+  Rossky & Maroncelli 2003) the oil check recovers: F8H2 78.0° vs CH3 50.9° (experiment about 80° vs
+  48–50°). The follow-up (3 fresh oil droplets each on CH3, F8H2 and the finalists) is **inconclusive
+  under its own rule**: a run counts only if its last four 0.25 ns blocks lie within 8°, and oil droplets
+  fluctuate more than that (5–15° within a run, with no drift), so no CH3 or F8H2 run qualifies and the
+  planned comparison cannot be made ([`results/oil_followup.json`](results/oil_followup.json)).
+  Described without the rule (all runs averaged, exploratory), the finalists sit at about 46–57°, at or
+  below CH3 (about 60°) and well below F8H2 (about 77°): nothing suggests the PFAS-free monolayers repel
+  oil the way the fluorinated one does.
 - **Agents:** the Scientist agent, replayed 10 times against 1,000 random selections with the same
   budget, found the same best angle as random (133.9° vs 133.8°): no edge on a grid this flat
   ([`results/agent_benchmark.json`](results/agent_benchmark.json)). The Prosecutor and Judge reviewed all
