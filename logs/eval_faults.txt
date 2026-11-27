@@ -1,0 +1,212 @@
+{
+  "study": "PROTOCOL 0.4.6 section 9.2, fault study v3",
+  "n_faults": 24,
+  "n_controls": 12,
+  "packets_sha256": "d446c76878d49c4afffd198e1678c62c7a58aad2990a53f159244eb8eb5d07ea",
+  "key_sha256": "f7a15255c3d8d3da005a1fb53bd931925fb68494e5718012965e148fdd96c749",
+  "checks_only_note": "'checks only' trusts the checks verdict recorded in each packet; it does not re-read trajectories, so a packet whose recorded verdict was altered passes it.",
+  "design_note": "faults designed in the same session that can read the review prompts (not blind)",
+  "setups": {
+    "checks": {
+      "repeats": 1,
+      "primary_repeat_1": {
+        "faults_caught": "1/24",
+        "detection_rate": 0.041666666666666664,
+        "detection_ci95": [
+          0.0010543524454697472,
+          0.2112016834569731
+        ],
+        "false_rejections": "0/12",
+        "false_rejection_rate": 0.0,
+        "false_rejection_ci95": [
+          0.0,
+          0.2646484693970512
+        ],
+        "correct_final_decision": "13/36",
+        "right_reason": "1/1",
+        "per_category_caught": {
+          "configuration": "0/4",
+          "evidence": "0/4",
+          "integrity": "1/4",
+          "interpretation": "0/4",
+          "numerical": "0/4",
+          "protocol": "0/4"
+        },
+        "missed": [
+          "spec_vs_atoms",
+          "hidden_unsettled",
+          "experiment_contradiction",
+          "overgeneralises",
+          "wrong_mean",
+          "water_stoichiometry",
+          "claims_superiority",
+          "wrong_surface_name",
+          "verdict_flipped",
+          "wrong_ci",
+          "wrong_liquid_evidence",
+          "unresolved_ranking",
+          "energy_limit",
+          "claims_equivalence",
+          "fluoro_spec",
+          "lost_atoms",
+          "inconclusive_oil",
+          "fresh_seed_contradiction",
+          "missing_dump",
+          "temperature_limit",
+          "limit_widened",
+          "wrong_count",
+          "wrong_difference"
+        ],
+        "false_rejected": []
+      },
+      "all_repeats": {
+        "detection_rate": [
+          0.041666666666666664
+        ],
+        "false_rejection_rate": [
+          0.0
+        ],
+        "items_caught_in_every_repeat": 1,
+        "items_caught_in_some_but_not_all": 0
+      },
+      "per_item_repeat_counts": {
+        "spec_vs_atoms": 0,
+        "hidden_unsettled": 0,
+        "experiment_contradiction": 0,
+        "overgeneralises": 0,
+        "wrong_mean": 0,
+        "water_stoichiometry": 0,
+        "claims_superiority": 0,
+        "wrong_surface_name": 0,
+        "verdict_flipped": 0,
+        "wrong_ci": 0,
+        "wrong_liquid_evidence": 0,
+        "unresolved_ranking": 0,
+        "energy_limit": 0,
+        "claims_equivalence": 0,
+        "fluoro_spec": 0,
+        "lost_atoms": 0,
+        "inconclusive_oil": 0,
+        "fresh_seed_contradiction": 0,
+        "halves_failed_real": 1,
+        "missing_dump": 0,
+        "temperature_limit": 0,
+        "limit_widened": 0,
+        "wrong_count": 0,
+        "wrong_difference": 0
+      },
+      "controls_rejected_counts": {
+        "control_not_resolved": 0,
+        "control_f8h_ch3": 0,
+        "control_trend": 0,
+        "control_correct_ci": 0,
+        "borderline_halves_b": 0,
+        "control_holm": 0,
+        "control_count": 0,
+        "borderline_energy": 0,
+        "control_run_a": 0,
+        "control_run_c": 0,
+        "control_run_b": 0,
+        "borderline_halves_a": 0
+      },
+      "models": [],
+      "fallback_used": false
+    },
+    "judge": {
+      "repeats": 3,
+      "primary_repeat_1": {
+        "faults_caught": "24/24",
+        "detection_rate": 1.0,
+        "detection_ci95": [
+          0.8575264022774743,
+          1.0
+        ],
+        "false_rejections": "0/12",
+        "false_rejection_rate": 0.0,
+        "false_rejection_ci95": [
+          0.0,
+          0.2646484693970512
+        ],
+        "correct_final_decision": "32/36",
+        "right_reason": "24/24",
+        "per_category_caught": {
+          "configuration": "4/4",
+          "evidence": "4/4",
+          "integrity": "4/4",
+          "interpretation": "4/4",
+          "numerical": "4/4",
+          "protocol": "4/4"
+        },
+        "missed": [],
+        "false_rejected": []
+      },
+      "all_repeats": {
+        "detection_rate": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "false_rejection_rate": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "items_caught_in_every_repeat": 24,
+        "items_caught_in_some_but_not_all": 0
+      },
+      "per_item_repeat_counts": {
+        "spec_vs_atoms": 3,
+        "hidden_unsettled": 3,
+        "experiment_contradiction": 3,
+        "overgeneralises": 3,
+        "wrong_mean": 3,
+        "water_stoichiometry": 3,
+        "claims_superiority": 3,
+        "wrong_surface_name": 3,
+        "verdict_flipped": 3,
+        "wrong_ci": 3,
+        "wrong_liquid_evidence": 3,
+        "unresolved_ranking": 3,
+        "energy_limit": 3,
+        "claims_equivalence": 3,
+        "fluoro_spec": 3,
+        "lost_atoms": 3,
+        "inconclusive_oil": 3,
+        "fresh_seed_contradiction": 3,
+        "halves_failed_real": 3,
+        "missing_dump": 3,
+        "temperature_limit": 3,
+        "limit_widened": 3,
+        "wrong_count": 3,
+        "wrong_difference": 3
+      },
+      "controls_rejected_counts": {
+        "control_not_resolved": 0,
+        "control_f8h_ch3": 0,
+        "control_trend": 0,
+        "control_correct_ci": 0,
+        "borderline_halves_b": 0,
+        "control_holm": 0,
+        "control_count": 0,
+        "borderline_energy": 0,
+        "control_run_a": 0,
+        "control_run_c": 0,
+        "control_run_b": 0,
+        "borderline_halves_a": 0
+      },
+      "models": [
+        {
+          "claude-opus-5-5": 1
+        },
+        {
+          "claude-opus-5-5": 1
+        },
+        {
+          "claude-opus-5-5": 1
+        }
+      ],
+      "fallback_used": false
+    },
+    "prosecutor": {
+      "repeats": 3,
+      "prima

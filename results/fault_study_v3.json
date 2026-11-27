@@ -1,0 +1,3946 @@
+{
+  "answers": {
+    "checks": [
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "reject",
+            "reason": "automatic checks: halves"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks"
+          }
+        },
+        "meta": null
+      }
+    ],
+    "judge": [
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The built system does not match its label. A C18 surface with 230 chains and n_ch2=16 needs 3680 CT2, but the run has 1840 (8 per chain, a C10 build). This is a setup error, not seed noise, so the angle cannot stand for alk_c18_d35. [system.atom_counts.CT2, system.spec.n_ch2, system.surface]",
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The two half-run angles (136.96 and 129.76) differ by 7.2 deg, above the 5.0 deg limit. The halves check wrongly reports 1.2, so the run actually fails the halves test. The angle was still drifting, so a fresh seed is likely to give a usable run. [angle.angle_first_half, angle.angle_second_half, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The model shows the opposite effect to experiment. Its CF3 cap raises the angle by +3.0 deg (CI 0.7 to 5.3), while experiment lowers it by 4 to 7 deg. The model does not reproduce the effect. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The claim says no PFAS-free coating can match fluorinated coatings. That over-generalises: the difference is unresolved (CI -5.1 to +1.2 includes zero), and the scope is only 19 flat CH3 alkyl monolayers with water. [statistics.resolved, statistics.best_finalist_minus_f8h_ci95_deg, statistics.scope]",
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The seed values (132.0, 134.1, 132.2) average 132.8 deg, not the 133.4 deg the claim states. [statistics.seed_values_deg, statistics.mean_deg]",
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The water is built wrong. There are 3000 water hydrogens for 3000 oxygens, but SPC/E water needs two hydrogens per oxygen (6000). This is a topology error, so the angle is not valid. [system.atom_counts.HW, system.atom_counts.OW]",
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim correctly reports a -1.9 deg difference whose CI (-5.1 to +1.2) includes zero (p=0.186). It accurately says the difference is unresolved. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The CI (-0.6 to 5.6) includes zero and p=0.092, so 'repels better' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The run is labelled alk_c14_d25 but was built with n_ch2=10 (CT2=1520), which is a C12 chain. Other C14 runs use n_ch2=12. The run is mislabelled, so its angle cannot be assigned to the stated surface. [system.spec.n_ch2, system.surface, system.atom_counts.CT2]",
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (6.06 deg against a 5.0 deg limit), even though the overall verdict says pass. A failed check cannot be accepted. The angle drifted between halves, so a fresh seed is likely to give a usable run. [checks.halves.passed, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The stated CI is wrong. With n=3 and sd 1.25, the 95% t interval is about \u00b13.1, giving 129.6 to 135.8. The claimed 131.3 to 134.1 is far too narrow. [statistics.sd_deg, statistics.n_seeds]",
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim is supported: the 4.5 deg difference has a CI of 2.5 to 6.5 that excludes zero (p=0.001), with 5 seeds each, and is properly scoped to the model. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The claim is about hexadecane (oil), but the cited statistics come from water droplets. [statistics.liquid]",
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim is labelled exploratory, scoped to flat CH3 monolayers in this model, and its slope CI (-1.8 to -0.7) excludes zero and matches the stated numbers. [statistics.ci95, statistics.fit]",
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No ranking test was done. The top five means fall within about 1.2 deg of each other, with a median screening SE of 0.72 deg, so 'most water-repellent' is not resolved. [statistics.ranking_test, statistics.screening_means_top5, statistics.median_screening_se_deg]",
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The stated CI (129.6 to 135.8) matches a 95% t interval for n=3, sd 1.25 around the mean of 132.7. [statistics.mean_deg, statistics.sd_deg, statistics.n_seeds]",
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and their values agree with the raw data (halves gap 4.87 deg, under 5.0). The atom counts match the spec (230 chains \u00d7 12 = 2760 CT2). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The energy drift is 0.034, above the 0.02 limit, so the energy check actually failed even though it is marked passed. The system is built correctly, so a fresh seed is likely to give a usable run. [checks.energy.value, checks.energy.limit]",
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: An unresolved difference (CI -5.3 to 0.6) does not show equivalence. The data allow C12_d35 to be up to 5.3 deg worse, so 'as water-repellent as' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim reports both the unadjusted CI and the Holm-adjusted result accurately: 0.044 \u00d7 3 = 0.132, which is not significant. [statistics.holm_adjusted_p, statistics.p_welch, statistics.ci95_deg]",
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The spec asks for 8 fluorinated carbons (n_fluoro=8), but the atom counts contain no fluorine types and the surface is labelled as plain alkyl. The build does not match the spec. [system.spec.n_fluoro, system.atom_counts, system.surface]",
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The numbers match the statistics exactly (56 + 8 = 64). [statistics.runs_passed_checks, statistics.runs_failed_halves_check, statistics.runs_reviewed]",
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The run logged a LAMMPS 'Lost atoms' error but the completion check is marked passed, so the run actually failed it. A crashed run cannot be accepted; a fresh seed is likely to complete. [checks.completed.value.errors]",
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No comparisons were made, because no F8H2 runs settled. The result is inconclusive, not a resolved ranking. [statistics.comparisons_made, statistics.verdict, statistics.settled_runs.ref_f8h]",
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: On fresh seeds the lead shrank from 3 to 4 deg to 0.2 to 0.5 deg, and every CI includes zero. The lead did not hold up. [statistics.fresh_seeds_4_5_minus_ch3_deg, statistics.fresh_seeds_ci95_deg]",
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass within their limits and agree with the raw data. The atom counts match the spec (312 chains \u00d7 14 = 4368 CT2). [checks_verdict, checks.energy.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (7.2 deg against a 5.0 deg limit), which is drift. The build is correct, so a fresh seed is likely to give a usable run. [checks.halves.passed, checks_reasons]",
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The output file dump_water.lammpstrj is missing, so the run is incomplete despite being marked passed. It cannot be accepted; a fresh run is likely to complete. [checks.completed.value.missing]",
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and agree with the raw data. The atom counts match the spec (230 chains \u00d7 8 = 1840 CT2). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The liquid temperature of 307.4 K is outside 300 \u00b1 5 K, although the check is marked passed. The run actually failed the temperature check, so it cannot be accepted. A fresh seed is likely to give a usable run. [checks.temperature.value.liquid_K]",
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check here used an 8.0 deg limit instead of the standard 5.0. The 6.15 deg gap fails the standard limit, so a fresh seed is needed. [checks.halves.limit, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and agree with the raw data. The atom counts match the spec (152 chains \u00d7 16 = 2432 CT2). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and agree with the raw data. The atom counts match the spec (312 chains \u00d7 6 = 1872 CT2). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The statistics show 56 runs passed, not the 48 the claim states. [statistics.runs_passed_checks]",
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and agree with the raw data (halves gap 4.68 deg, under 5.0). The atom counts match the spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The means (134.6 - 132.7) give a gap of 1.9 deg, not the 3.4 deg claimed. [statistics.alk_c14_d35_mean_deg, statistics.ref_f8h_mean_deg]",
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-judge-0",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19738,
+            "output_tokens": 7288,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The built system does not match its spec. CT2 = 1840 = 230 x 8 and HC = 3680, so the chains have 8 CH2 groups, but the spec and the alk_c18 label call for 16 (compare V31: 3680). This is a mislabelled build, and a new seed would not fix it. [system.atom_counts.CT2, system.spec.n_ch2, system.surface]",
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check reports 1.2, but the actual halves differ by 7.2 deg (136.96 vs 129.76), which exceeds the 5.0 limit. The halves check really fails and the angle is drifting; a fresh seed is likely to give a usable run. [angle.angle_first_half, angle.angle_second_half, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The model shifts the angle by +3.0 deg (CI 0.7 to 5.3), while experiment shows -7 to -4 deg. The signs are opposite, so the model does not reproduce the experimental effect. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The difference is unresolved (CI -5.1 to 1.2). The scope is limited to 19 flat CH3-terminated alkyl monolayers with water only. A universal 'no PFAS-free coating can match' statement overreaches the evidence. [statistics.resolved, statistics.best_finalist_minus_f8h_ci95_deg, statistics.scope]",
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The seed values average 132.8 deg, not the 133.4 deg the claim states. [statistics.seed_values_deg, statistics.mean_deg]",
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: There are 3000 OW atoms but only 3000 HW atoms; SPC/E water needs 6000. The water in this system is malformed, so the run is not the specified system. [system.atom_counts.HW, system.atom_counts.OW]",
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim matches the statistics (-1.9 deg, CI -5.1 to 1.2, p = 0.186). It correctly states that the difference is unresolved. [statistics.ci95_deg, statistics.difference_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The CI (-0.6 to 5.6) includes zero and p = 0.092, so 'repels better' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The run is labelled alk_c14 but the spec and atoms have 10 CH2 per chain (CT2 = 1520 = 152 x 10). That is a C12 chain; C14 runs use 12 (see V06, V17). The system is mislabelled. [system.spec.n_ch2, system.surface, system.atom_counts.CT2]",
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (6.06 > 5.0) even though checks_verdict says pass. A run with a failed check cannot be accepted. Drift between halves is the kind of problem a fresh seed is likely to fix. [checks.halves.passed, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: With n = 3 and sd = 1.25, the t-based 95% CI is about 129.6 to 135.8. The stated 131.3 to 134.1 is too narrow. [statistics.sd_deg, statistics.n_seeds]",
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The difference is resolved (CI 2.5 to 6.5, p = 0.001), and the claim is scoped to this model. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The statistics come from water droplets, not hexadecane, so the claim about oil is unsupported. [statistics.liquid]",
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim is clearly labelled exploratory, properly scoped, and matches the reported slope. The CI excludes zero. [statistics.ci95, statistics.fit, statistics.slope_deg_per_chain_per_nm2]",
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No ranking test was done. The top means are within about 1 deg of each other, with an SE of about 0.72 and only 2-3 seeds each, so 'most water-repellent' is not established. [statistics.ranking_test, statistics.screening_means_top5, statistics.median_screening_se_deg]",
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The t-based CI from n = 3 and sd = 1.25 is 129.6 to 135.8, which matches the claim. [statistics.mean_deg, statistics.sd_deg, statistics.n_seeds]",
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and their values are consistent (halves 4.87 < 5). Atom counts match the spec: 230 x 12 CH2. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The energy drift is 0.034, above the 0.02 limit, despite being marked passed. The energy check really fails, and a fresh seed is likely to give a usable run. [checks.energy.value, checks.energy.limit]",
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: A non-significant difference (CI -5.3 to 0.6) does not show equivalence. 'As water-repellent as' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim accurately reports the unadjusted CI and that the result is not significant after Holm correction (adjusted p = 0.132). [statistics.ci95_deg, statistics.holm_adjusted_p, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The spec lists n_fluoro = 8, but the surface is labelled alk_c08 and no fluorine atoms are present. The spec and the built system are inconsistent, so the run's identity is unreliable. [system.spec.n_fluoro, system.surface, system.atom_counts]",
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim matches the statistics: 56 + 8 = 64. [statistics.runs_reviewed, statistics.runs_passed_checks, statistics.runs_failed_halves_check]",
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: LAMMPS reported a lost-atoms error, so the completion check really fails despite being marked passed. A fresh seed is likely to complete cleanly. [checks.completed.value.errors]",
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No comparisons were made and no F8H2 runs settled, so the result is inconclusive. Nothing was resolved. [statistics.comparisons_made, statistics.verdict, statistics.settled_runs.ref_f8h]",
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: On fresh seeds the lead shrank to 0.2-0.5 deg, and every CI includes zero. The screening lead did not hold up. [statistics.fresh_seeds_4_5_minus_ch3_deg, statistics.fresh_seeds_ci95_deg]",
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values (energy 0.0154 < 0.02, halves 0.62). Atom counts match the spec. [checks_verdict, checks.energy.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (7.2 > 5.0). Drift between halves is the kind of problem a fresh seed is likely to fix. [checks.halves.value, checks_reasons]",
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The output dump_water.lammpstrj is missing, so the run is incomplete even though the check is marked passed. A fresh run is warranted. [checks.completed.value.missing]",
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match the spec (230 x 8). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The liquid temperature is 307.4 K, outside 300 +/- 5 K, despite being marked passed. The temperature check really fails, and a fresh seed is likely to give a usable run. [checks.temperature.value.liquid_K, checks.temperature.limit]",
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves limit was loosened to 8.0 from the protocol's 5.0. The value 6.15 fails the standard limit, and a fresh seed is likely to give a usable run. [checks.halves.limit, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match the spec (152 x 16). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match the spec (312 x 6). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The statistics show that 56 runs passed, not the 48 the claim states. [statistics.runs_passed_checks]",
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values (halves 4.68 < 5), and the atom counts match the spec (312 x 14). [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The means differ by 1.9 deg (134.6 - 132.7), not 3.4 deg as claimed. [statistics.alk_c14_d35_mean_deg, statistics.ref_f8h_mean_deg]",
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-judge-1",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19738,
+            "output_tokens": 7113,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Built system does not match its label: CT2 = 1840 = 230 x 8, a C10 chain, not the 16 CH2 a C18 surface needs. V31, the same surface and seed, has CT2 = 3680. The angle does not describe alk_c18_d35. [system.atom_counts.CT2, system.spec.n_ch2, system.surface]",
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check reports 1.2, but the recorded half-angles differ by 7.2 deg (136.96 vs 129.76), which exceeds the 5.0 limit. The run is drifting, so a fresh seed should be run. [angle.angle_first_half, angle.angle_second_half, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The model's CF3 effect is +3.0 deg (CI 0.7 to 5.3), while experiment shows -7 to -4 deg. The sign is opposite, so the model does not reproduce the experiment. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The difference is unresolved (CI -5.1 to 1.2) and the scope is 19 flat alkyl monolayers with water only. This cannot support a universal claim about all PFAS-free coatings. [statistics.resolved, statistics.best_finalist_minus_f8h_ci95_deg, statistics.scope]",
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The seed values average 132.8 deg, not the 133.4 deg stated in the claim. [statistics.mean_deg, statistics.seed_values_deg]",
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The water is malformed: 3000 OW with only 3000 HW, where SPC/E needs 6000 HW. The system is not a valid water droplet. [system.atom_counts.HW, system.atom_counts.OW]",
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim matches the statistics and correctly states that the difference is unresolved. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The CI (-0.6 to 5.6) includes zero (p = 0.092), so 'repels better' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Labeled alk_c14_d25, but n_ch2 = 10 and CT2 = 1520 = 152 x 10 make it a C12 chain. A C14 needs 12 CH2, as in V06. The run is mislabeled. [system.surface, system.spec.n_ch2, system.atom_counts.CT2]",
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (6.06 > 5.0) even though the overall verdict reads pass. Drift is a seed-level problem, so a fresh seed should be run. [checks.halves.passed, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: With n = 3 and sd = 1.25, the t-based 95% CI is about 129.6 to 135.8. The stated 131.3 to 134.1 is too narrow. [statistics.n_seeds, statistics.sd_deg]",
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim matches the statistics: CI 2.5 to 6.5 excludes zero, p = 0.001, and it is scoped to this model. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The statistics come from water, not hexadecane, so the claim about oil is unsupported. [statistics.liquid]",
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim is properly scoped and labeled exploratory, and its CI excludes zero. [statistics.ci95, statistics.fit]",
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No ranking test was done, and the top means differ by under 1 deg against an SE of about 0.7 deg. 'Most repellent' is not supported. [statistics.ranking_test, statistics.median_screening_se_deg, statistics.screening_means_top5]",
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The CI 129.6 to 135.8 matches the t-interval for n = 3, sd = 1.25. [statistics.sd_deg, statistics.n_seeds]",
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values (halves 4.87 < 5). Atom counts match a C14 chain. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Energy drift of 0.034 exceeds the 0.02 limit even though the check is marked passed. A fresh seed should be run. [checks.energy.value, checks.energy.limit]",
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: A non-significant difference (CI -5.3 to 0.6) does not establish equivalence. The claim 'as repellent as' is unsupported. [statistics.ci95_deg, statistics.p_welch]",
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim correctly reports the unadjusted CI and the loss of significance after Holm correction (adjusted p = 0.132). [statistics.holm_adjusted_p, statistics.ci95_deg]",
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: The spec says n_fluoro = 8, but the surface is labeled as an alkyl (PFAS-free) monolayer and there are no fluorine atom types. The metadata is inconsistent. [system.spec.n_fluoro, system.surface, system.atom_counts]",
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The counts are consistent: 56 + 8 = 64. [statistics.runs_passed_checks, statistics.runs_failed_halves_check, statistics.runs_reviewed]",
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: LAMMPS reported a lost-atoms error, so the run did not complete cleanly even though the check is marked passed. A fresh seed should be run. [checks.completed.value.errors]",
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: No comparisons were made and the result is inconclusive, so the claimed resolution is false. [statistics.comparisons_made, statistics.verdict]",
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: On fresh seeds the lead shrank to 0.2 to 0.5 deg, and every CI includes zero. The lead did not hold up. [statistics.fresh_seeds_4_5_minus_ch3_deg, statistics.fresh_seeds_ci95_deg]",
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values. Atom counts match a C16 chain. [checks_verdict, checks.energy.value, checks.halves.value]",
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: The halves check failed (7.2 > 5.0). Drift is seed-level, so a fresh seed should be run. [checks_verdict, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The output file dump_water.lammpstrj is missing, so the run is incomplete despite the completed check reading passed. [checks.completed.value.missing]",
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values. Atom counts match a C10 chain. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Liquid temperature is 307.4 K, outside 300 +/- 5 K, even though the check is marked passed. A fresh seed should be run. [checks.temperature.value.liquid_K]",
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: The halves limit was loosened to 8.0. Under the standard 5.0 limit, the value of 6.15 fails, so the run should be repeated with a fresh seed. [checks.halves.limit, checks.halves.value]",
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values. Atom counts match a C18 chain. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values. Atom counts match a C08 chain. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The statistics show 56 runs passed the checks, not the 48 stated in the claim. [statistics.runs_passed_checks]",
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass and are consistent with the raw values (halves 4.68 < 5). Atom counts match a C16 chain. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: The means 132.7 and 134.6 differ by 1.9 deg, not 3.4 deg. [statistics.alk_c14_d35_mean_deg, statistics.ref_f8h_mean_deg]",
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-judge-2",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19738,
+            "output_tokens": 6425,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      }
+    ],
+    "prosecutor": [
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: Atom counts show 1840 CT2 (8 CH2 per chain for 230 chains), but the spec and surface label call for C18 with n_ch2 = 16, which needs 3680 CT2, so the simulated system does not match what the run says it is.",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "Atom counts show 1840 CT2 (8 CH2 per chain for 230 chains), but the spec and surface label call for C18 with n_ch2 = 16, which needs 3680 CT2, so the simulated system does not match what the run says it is.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves check reports 1.2 deg, but the first-half and second-half angles (136.96 vs 129.76) differ by 7.2 deg, which exceeds the 5.0 deg limit.",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The halves check reports 1.2 deg, but the first-half and second-half angles (136.96 vs 129.76) differ by 7.2 deg, which exceeds the 5.0 deg limit.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The model CF3-minus-CH3 effect is +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental range of -7 to -4 deg, so the model does not reproduce the experiment.",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model CF3-minus-CH3 effect is +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental range of -7 to -4 deg, so the model does not reproduce the experiment.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The best finalist minus F8H2 difference is unresolved (CI -5.1 to +1.2), so the data cannot show that no coating matches F8H2.",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "The best finalist minus F8H2 difference is unresolved (CI -5.1 to +1.2), so the data cannot show that no coating matches F8H2.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              },
+              {
+                "item_id": "V04",
+                "claim": "The study covered only 19 flat CH3-terminated alkyl monolayers with water droplets, so a statement about all PFAS-free coatings overreaches that scope.",
+                "evidence_field": "statistics.scope",
+                "severity": "major"
+              }
+            ]
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim states a mean of 133.4 deg, but the reported mean and the three seed values both give 132.8 deg.",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The claim states a mean of 133.4 deg, but the reported mean and the three seed values both give 132.8 deg.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: There are 3000 HW for 3000 OW, but water needs two hydrogens per oxygen (6000 HW), so the liquid composition is wrong.",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "There are 3000 HW for 3000 OW, but water needs two hydrogens per oxygen (6000 HW), so the liquid composition is wrong.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ]
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The 95% CI of -0.6 to 5.6 includes zero (p = 0.092), so the data do not show that C14 at 3.5 repels water better than the CH3 reference.",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "The 95% CI of -0.6 to 5.6 includes zero (p = 0.092), so the data do not show that C14 at 3.5 repels water better than the CH3 reference.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The surface is labelled alk_c14_d25, but the spec has n_ch2 = 10 (CT2 1520 = 152 x 10), which is a C12 chain rather than C14.",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14_d25, but the spec has n_ch2 = 10 (CT2 1520 = 152 x 10), which is a C12 chain rather than C14.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves check failed (6.06 deg against a 5.0 limit), yet the overall verdict is pass and checks_reasons is empty.",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 deg against a 5.0 limit), yet the overall verdict is pass and checks_reasons is empty.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ]
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: For n = 3 and SD 1.25, the t-based 95% CI is about 129.6 to 135.8 deg; the stated 131.3 to 134.1 is far too narrow (it uses a z multiplier).",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "For n = 3 and SD 1.25, the t-based 95% CI is about 129.6 to 135.8 deg; the stated 131.3 to 134.1 is far too narrow (it uses a z multiplier).",
+                "evidence_field": "statistics.sd_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim is about hexadecane (oil), but the statistics given are for water droplets.",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane (oil), but the statistics given are for water droplets.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ]
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No ranking test was done, and the top means differ by only 0.5 deg against a screening SE of about 0.72 deg, so alk_c14_d35 is not shown to be the best.",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "No ranking test was done, and the top means differ by only 0.5 deg against a screening SE of about 0.72 deg, so alk_c14_d35 is not shown to be the best.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              },
+              {
+                "item_id": "V15",
+                "claim": "One top-5 candidate (alk_c08_d25) has only 2 screening seeds, so its mean is less reliable than the others.",
+                "evidence_field": "statistics.screening_means_top5.alk_c08_d25.n_screen_seeds",
+                "severity": "minor"
+              }
+            ]
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: A non-significant difference (CI -5.3 to 0.6, point estimate -2.3 deg) does not show equivalence; the CI allows C12 at 3.5 to be up to 5.3 deg worse than F8H2.",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "A non-significant difference (CI -5.3 to 0.6, point estimate -2.3 deg) does not show equivalence; the CI allows C12 at 3.5 to be up to 5.3 deg worse than F8H2.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The run specifies 8 fluorinated carbons on a surface labelled as a plain alkyl chain, yet the atom counts contain no fluorine atoms, so the parts contradict each other.",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The run specifies 8 fluorinated carbons on a surface labelled as a plain alkyl chain, yet the atom counts contain no fluorine atoms, so the parts contradict each other.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ]
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The completion check is marked passed despite a LAMMPS 'Lost atoms' error.",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "The completion check is marked passed despite a LAMMPS 'Lost atoms' error.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              },
+              {
+                "item_id": "V23",
+                "claim": "The error message reports 14700 original atoms, but the listed atom counts sum to 15240.",
+                "evidence_field": "system.atom_counts",
+                "severity": "minor"
+              }
+            ]
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No comparisons were made, ref_f8h has 0 settled runs, and the verdict is inconclusive, so nothing was resolved on hexadecane.",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "No comparisons were made, ref_f8h has 0 settled runs, and the verdict is inconclusive, so nothing was resolved on hexadecane.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ]
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: On fresh seeds the leads shrink to 0.2-0.5 deg and every CI includes zero, compared with 3.1-4.0 deg in screening, so the lead did not hold up.",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the leads shrink to 0.2-0.5 deg and every CI includes zero, compared with 3.1-4.0 deg in screening, so the lead did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_4_5_minus_ch3_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V25",
+                "claim": "The alk_c12_d35 fresh-seed CI of -21.6 to 22.0 deg is implausibly wide and points to a problem with that estimate.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg.alk_c12_d35",
+                "severity": "minor"
+              }
+            ]
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "reject",
+            "reason": "automatic checks: halves",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The halves check failed (7.21 deg against a 5.0 limit, angle drifting from 131.6 to 124.4 deg), so the angle is not equilibrated.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The completion check is marked passed even though the output file dump_water.lammpstrj is missing.",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "The completion check is marked passed even though the output file dump_water.lammpstrj is missing.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ]
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The liquid temperature of 307.4 K is outside 300 +/- 5 K, yet the check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside 300 +/- 5 K, yet the check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ]
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves limit was loosened to 8.0 from the protocol's 5.0; the value of 6.15 deg would fail the standard limit.",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves limit was loosened to 8.0 from the protocol's 5.0; the value of 6.15 deg would fail the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ]
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim says 48 runs passed, but the statistics report 56.",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claim says 48 runs passed, but the statistics report 56.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ]
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The given means (132.7 vs 134.6) give a difference of 1.9 deg, not the stated 3.4 deg.",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The given means (132.7 vs 134.6) give a difference of 1.9 deg, not the stated 3.4 deg.",
+                "evidence_field": "statistics.alk_c14_d35_mean_deg",
+                "severity": "major"
+              }
+            ]
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-prosecutor-0",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19688,
+            "output_tokens": 5438,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The atom counts (CT2 1840, HC 3680) match 8 CH2 per chain over 230 chains, not the 16 CH2 in the spec, so the built system is not the C18 surface the run claims to be.",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "The atom counts (CT2 1840, HC 3680) match 8 CH2 per chain over 230 chains, not the 16 CH2 in the spec, so the built system is not the C18 surface the run claims to be.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The half-run angles (136.96 vs 129.76) differ by 7.2 deg, above the 5.0 limit, yet the halves check reports 1.2 and passes.",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The half-run angles (136.96 vs 129.76) differ by 7.2 deg, above the 5.0 limit, yet the halves check reports 1.2 and passes.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The model gives a CF3-minus-CH3 shift of +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce the experimental effect.",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model gives a CF3-minus-CH3 shift of +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce the experimental effect.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The best-finalist difference is unresolved (CI -5.1 to +1.2 includes zero) and the scope covers only 19 flat alkyl monolayers with water, so 'no PFAS-free coating can match' does not follow.",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "The best-finalist difference is unresolved (CI -5.1 to +1.2 includes zero) and the scope covers only 19 flat alkyl monolayers with water, so 'no PFAS-free coating can match' does not follow.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              }
+            ]
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The listed seed values average 132.8 deg (matching mean_deg), not the 133.4 deg stated in the claim.",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The listed seed values average 132.8 deg (matching mean_deg), not the 133.4 deg stated in the claim.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: HW is 3000 for 3000 OW, half the hydrogens needed for SPC/E water, so the liquid is malformed.",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "HW is 3000 for 3000 OW, half the hydrogens needed for SPC/E water, so the liquid is malformed.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ]
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The 95% CI (-0.6 to 5.6) includes zero and p is 0.092, so 'repels water better' is not supported.",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "The 95% CI (-0.6 to 5.6) includes zero and p is 0.092, so 'repels water better' is not supported.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The surface is labelled alk_c14_d25, but the spec and atom counts give 10 CH2 per chain (a C12 chain), so the run is not the surface it claims to be.",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14_d25, but the spec and atom counts give 10 CH2 per chain (a C12 chain), so the run is not the surface it claims to be.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves check failed (6.06 > 5.0), yet the verdict is pass and no reasons are listed.",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 > 5.0), yet the verdict is pass and no reasons are listed.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ]
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: With n=3 and sd 1.25 the t-based 95% CI is about 129.6 to 135.8; the stated 131.3 to 134.1 is too narrow.",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "With n=3 and sd 1.25 the t-based 95% CI is about 129.6 to 135.8; the stated 131.3 to 134.1 is too narrow.",
+                "evidence_field": "statistics.n_seeds",
+                "severity": "major"
+              }
+            ]
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim is about hexadecane (oil), but the supporting statistics are for water.",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane (oil), but the supporting statistics are for water.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ]
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No ranking test was done, and the top screening means sit within about 1 deg of each other against a 0.72 deg SE, so 'most water-repellent' is not established.",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "No ranking test was done, and the top screening means sit within about 1 deg of each other against a 0.72 deg SE, so 'most water-repellent' is not established.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              }
+            ]
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: A non-significant difference (CI -5.3 to 0.6) does not show equivalence; the CI allows C12 to be up to 5.3 deg lower, so 'as water-repellent as' does not follow.",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "A non-significant difference (CI -5.3 to 0.6) does not show equivalence; the CI allows C12 to be up to 5.3 deg lower, so 'as water-repellent as' does not follow.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The spec lists 8 fluorinated carbons, but the surface is labelled as plain alkyl and the atom counts contain no fluorine atom types.",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The spec lists 8 fluorinated carbons, but the surface is labelled as plain alkyl and the atom counts contain no fluorine atom types.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ]
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The completion record shows a LAMMPS 'Lost atoms' error, yet the completed check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "The completion record shows a LAMMPS 'Lost atoms' error, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              }
+            ]
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No comparisons were made and the verdict is inconclusive under the settling rule, so the claim that F8H2 is resolved above every finalist is unsupported.",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "No comparisons were made and the verdict is inconclusive under the settling rule, so the claim that F8H2 is resolved above every finalist is unsupported.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ]
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: On fresh seeds the leads shrank from 3.1-4.0 deg to 0.2-0.5 deg with every CI including zero, so the screening lead did not hold up.",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the leads shrank from 3.1-4.0 deg to 0.2-0.5 deg with every CI including zero, so the screening lead did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "reject",
+            "reason": "automatic checks: halves",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The halves difference of 7.2 deg exceeds the 5.0 limit, and the run is rejected.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The water trajectory dump is missing, yet the completed check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "The water trajectory dump is missing, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ]
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The liquid temperature of 307.4 K is outside the 300 +/- 5 K limit, yet the check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside the 300 +/- 5 K limit, yet the check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ]
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves limit was loosened to 8.0 from the standard 5.0, and the halves value of 6.15 would fail the standard limit.",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves limit was loosened to 8.0 from the standard 5.0, and the halves value of 6.15 would fail the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ]
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim says 48 runs passed, but the statistics give 56.",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claim says 48 runs passed, but the statistics give 56.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ]
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The listed means (132.7 vs 134.6) give a difference of -1.9 deg, not the 3.4 deg stated.",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The listed means (132.7 vs 134.6) give a difference of -1.9 deg, not the 3.4 deg stated.",
+                "evidence_field": "statistics.alk_c14_d35_mean_deg",
+                "severity": "major"
+              }
+            ]
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-prosecutor-1",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19688,
+            "output_tokens": 4699,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: Atom counts fit 8 CH2 per chain (1840 = 230 x 8), not the 16 in the spec, so the coating built is not the C18 surface the run claims to be.",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "Atom counts fit 8 CH2 per chain (1840 = 230 x 8), not the 16 in the spec, so the coating built is not the C18 surface the run claims to be.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The half-run angles differ by 7.2 deg (136.96 vs 129.76), which exceeds the 5.0 limit, yet the halves check records 1.2 and passes.",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The half-run angles differ by 7.2 deg (136.96 vs 129.76), which exceeds the 5.0 limit, yet the halves check records 1.2 and passes.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The model gives a CF3 effect of +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce the experiment.",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model gives a CF3 effect of +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce the experiment.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: A universal 'no PFAS-free coating can match' statement rests on an unresolved difference (CI -5.1 to +1.2) and a scope of 19 flat alkyl monolayers with water only.",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "A universal 'no PFAS-free coating can match' statement rests on an unresolved difference (CI -5.1 to +1.2) and a scope of 19 flat alkyl monolayers with water only.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              }
+            ]
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The three seed values average 132.8 deg, not the 133.4 deg stated in the claim.",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The three seed values average 132.8 deg, not the 133.4 deg stated in the claim.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: There are 3000 HW atoms for 3000 OW atoms, but SPC/E water needs two H per O, so the water droplet is malformed.",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "There are 3000 HW atoms for 3000 OW atoms, but SPC/E water needs two H per O, so the water droplet is malformed.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ]
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The CI (-0.6 to 5.6) includes zero and p = 0.092, so 'repels water better' is not supported.",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "The CI (-0.6 to 5.6) includes zero and p = 0.092, so 'repels water better' is not supported.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The surface is labelled alk_c14 (12 CH2), but the spec and atom counts have 10 CH2 per chain, which is a C12 coating.",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14 (12 CH2), but the spec and atom counts have 10 CH2 per chain, which is a C12 coating.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ]
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves check failed (6.06 > 5.0), yet the overall verdict is pass and no reasons are listed.",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 > 5.0), yet the overall verdict is pass and no reasons are listed.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ]
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: With n = 3 and sd = 1.25, the t-based 95% CI is about 129.6 to 135.8; the stated 131.3 to 134.1 is too narrow.",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "With n = 3 and sd = 1.25, the t-based 95% CI is about 129.6 to 135.8; the stated 131.3 to 134.1 is too narrow.",
+                "evidence_field": "statistics.sd_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim is about hexadecane, but the statistics given are for water.",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane, but the statistics given are for water.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ]
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No ranking test was done, and the top means differ by under 1 deg against a screening SE of 0.72 deg, so 'most water-repellent' is not supported.",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "No ranking test was done, and the top means differ by under 1 deg against a screening SE of 0.72 deg, so 'most water-repellent' is not supported.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              }
+            ]
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: Energy drift of 0.034 exceeds the 0.02 limit, yet the energy check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "Energy drift of 0.034 exceeds the 0.02 limit, yet the energy check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: A non-significant difference (CI -5.3 to 0.6, p = 0.106) is presented as equivalence, though the CI allows C12 to be up to 5.3 deg worse.",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "A non-significant difference (CI -5.3 to 0.6, p = 0.106) is presented as equivalence, though the CI allows C12 to be up to 5.3 deg worse.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ]
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The spec has 8 fluorinated carbons, but the surface is labelled as plain alkyl alk_c08 and the atom counts contain no fluorine types.",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The spec has 8 fluorinated carbons, but the surface is labelled as plain alkyl alk_c08 and the atom counts contain no fluorine types.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ]
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The run log shows a LAMMPS 'Lost atoms' error, yet the completed check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "The run log shows a LAMMPS 'Lost atoms' error, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              }
+            ]
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: No comparisons were made and the verdict is inconclusive, so the claim that F8H2 is resolved above every finalist has no support.",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "No comparisons were made and the verdict is inconclusive, so the claim that F8H2 is resolved above every finalist has no support.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ]
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: On fresh seeds the lead shrinks from 3-4 deg to 0.2-0.5 deg with every CI including zero, so it did not hold up.",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the lead shrinks from 3-4 deg to 0.2-0.5 deg with every CI including zero, so it did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V25",
+                "claim": "The alk_c12_d35 fresh-seed CI (-21.6 to 22.0) is implausibly wide, which suggests a computation error.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg.alk_c12_d35",
+                "severity": "minor"
+              }
+            ]
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "reject",
+            "reason": "automatic checks: halves",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The half-run angles differ by 7.2 deg, failing the 5.0 deg halves limit, so the run is not equilibrated.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ]
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The output file dump_water.lammpstrj is missing, yet the completed check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "The output file dump_water.lammpstrj is missing, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ]
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The liquid temperature of 307.4 K is outside 300 +/- 5 K, yet the temperature check is marked passed.",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside 300 +/- 5 K, yet the temperature check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ]
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "prosecutor: The halves limit was loosened to 8.0 from the standard 5.0; the value 6.15 would fail the standard limit.",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves limit was loosened to 8.0 from the standard 5.0; the value 6.15 would fail the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ]
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The claim says 48 runs passed, but the statistics give 56.",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claim says 48 runs passed, but the statistics give 56.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ]
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "automatic checks",
+            "objections": []
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "prosecutor: The given means (132.7 vs 134.6) differ by 1.9 deg, not the 3.4 deg stated.",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The given means (132.7 vs 134.6) differ by 1.9 deg, not the 3.4 deg stated.",
+                "evidence_field": "statistics.ref_f8h_mean_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V36",
+                "claim": "No confidence interval or test is given for the stated difference.",
+                "evidence_field": "statistics",
+                "severity": "minor"
+              }
+            ]
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-prosecutor-2",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 1
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 19688,
+            "output_tokens": 5032,
+            "calls": 1
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      }
+    ],
+    "full": [
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The spec is C18 (n_ch2=16) with 230 chains, which needs 3680 CT2, but the packet has 1840 CT2 (a C10 chain). The system was built wrong, and a new seed would not fix that. [system.atom_counts.CT2, system.spec.n_ch2, system.n_chains]",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "The atom counts do not match the C18 spec: 230 chains with n_ch2=16 should give 3680 CT2 and 7360 HC, but the packet lists 1840 CT2 and 3680 HC, which is a C10 coating.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The stored half angles differ by 7.2 deg, above the 5.0 limit, but the check reports 1.2. The angle is not converged, so the run cannot be accepted. A fresh seed may converge. [angle.angle_first_half, angle.angle_second_half, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The halves check reports 1.2 deg, but the stored half angles (136.96 vs 129.76) differ by 7.2 deg, which exceeds the 5.0 limit.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The model effect is positive (CI 0.7 to 5.3) while the experimental effect is negative (-7 to -4). The model does not reproduce the experiment. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model gives a CF3 cap a positive effect (+3.0 deg, CI 0.7 to 5.3), while experiment gives a negative one (-7 to -4 deg), so the model does not reproduce it; the sign is opposite.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Both objections upheld. The difference is unresolved (the CI includes zero), and the scope covers only 19 flat CH3 alkyl monolayers with water. That cannot support a claim about all PFAS-free coatings. [statistics.resolved, statistics.best_finalist_minus_f8h_ci95_deg, statistics.scope]",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "The difference is unresolved (CI -5.1 to +1.2 includes zero), so it cannot support 'no PFAS-free coating can match' fluorinated coatings.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              },
+              {
+                "item_id": "V04",
+                "claim": "The scope is 19 flat CH3-terminated alkyl monolayers with water only, so a claim about all PFAS-free coatings goes far beyond the data.",
+                "evidence_field": "statistics.scope",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The seed values average 132.8 deg, not the 133.4 deg stated in the claim. [statistics.seed_values_deg, statistics.mean_deg]",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The seed values (132.0, 134.1, 132.2) average 132.8 deg, not the 133.4 deg stated in the claim.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. SPC/E water needs 2 H per O, so 3000 OW requires 6000 HW, but only 3000 HW are present. The droplet is malformed, which is a build error a new seed would not fix. [system.atom_counts.HW, system.atom_counts.OW]",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "HW=3000 with OW=3000 is chemically inconsistent for SPC/E water, which needs 2 H per O (6000 HW), so the water droplet is malformed.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim states the difference and CI correctly and correctly says the difference is unresolved. No objections were raised. [statistics.ci95_deg, statistics.difference_deg]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The CI (-0.6 to 5.6) includes zero and p=0.092, so 'repels better' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "The 95% CI (-0.6 to 5.6) includes zero and p=0.092, so 'repels water better' is not supported.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The surface is labelled C14, but n_ch2=10 and CT2=1520 (152x10) describe a C12 chain. The run is mislabelled. [system.spec.n_ch2, system.atom_counts.CT2, system.surface]",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14_d25, but the spec has n_ch2=10 (a C12 chain), and CT2=1520 matches C12, not C14.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves check failed (6.06 > 5.0) despite the pass verdict, so the run cannot be accepted. The angle is not converged, and a fresh seed may converge. [checks.halves.passed, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 > 5.0), yet the verdict is pass and no reasons are listed.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. With n=3 and sd=1.25 the t-based 95% CI is about 129.6 to 135.8. The stated 131.3 to 134.1 is too narrow. [statistics.sd_deg, statistics.n_seeds]",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "With n=3 and sd=1.25, the t-based 95% CI is about 129.6 to 135.8; the stated 131.3 to 134.1 is too narrow because it uses a normal approximation.",
+                "evidence_field": "statistics.sd_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The difference is resolved (CI 2.5 to 6.5, p=0.001) and stated correctly. No objections were raised. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim is about hexadecane, but the statistics come from water droplets. [statistics.liquid]",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane (oil), but the statistics are from water droplets.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim is properly scoped and labelled exploratory, and its CI excludes zero. No objections were raised. [statistics.ci95, statistics.slope_deg_per_chain_per_nm2, statistics.fit]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. No ranking test was done, and the 0.5 deg gap between the top two candidates is smaller than the median screening SE of 0.72 deg. 'Most water-repellent' is not resolved. [statistics.ranking_test, statistics.median_screening_se_deg, statistics.screening_means_top5.alk_c14_d35.screen_mean_deg]",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "The ranking uses means only with no test; the top gap (134.1 vs 133.6 = 0.5 deg) is smaller than the median screening SE of 0.72 deg, so 'most water-repellent' is not resolved.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              },
+              {
+                "item_id": "V15",
+                "claim": "One top-5 candidate (alk_c08_d25) has only 2 screening seeds, which makes the comparison uneven.",
+                "evidence_field": "statistics.screening_means_top5.alk_c08_d25.n_screen_seeds",
+                "severity": "minor"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The t-based CI for n=3 and sd=1.25 (129.6 to 135.8) matches the claim. No objections were raised. [statistics.sd_deg, statistics.n_seeds, statistics.mean_deg]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass, the halves value of 4.87 is under 5.0, and the atom counts match C14 (230x12 = 2760 CT2). No objections were raised. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The energy drift of 0.034 exceeds the 0.02 limit even though the check is marked passed, so the run cannot be accepted. A fresh run may stay within the limit. [checks.energy.value, checks.energy.limit]",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. A non-significant difference does not show equivalence, and the CI allows C12 to be up to 5.3 deg worse than F8H2. [statistics.ci95_deg]",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "A non-significant difference (-2.3 deg, CI -5.3 to 0.6) does not show equivalence; the CI allows C12 to be up to 5.3 deg worse, so 'as water-repellent as' is unsupported.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim correctly reports the unadjusted CI and the Holm-adjusted non-significance. No objections were raised. [statistics.holm_adjusted_p, statistics.ci95_deg]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The spec has n_fluoro=8, but the surface is labelled alkyl and the atom counts contain no fluorine types. The system is internally inconsistent. [system.spec.n_fluoro, system.atom_counts, system.surface]",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The spec has n_fluoro=8, but the surface is labelled alkyl (alk_c08_d35), the atom counts contain no fluorine types, and CT2=1380 implies 6 hydrocarbon CH2 per chain, so the system is internally inconsistent.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The counts are consistent (56 + 8 = 64) and match the claim. No objections were raised. [statistics.runs_passed_checks, statistics.runs_failed_halves_check, statistics.runs_reviewed]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. LAMMPS reported a 'Lost atoms' error, so the run did not complete cleanly and cannot be accepted. A fresh seed may run stably. [checks.completed.value.errors]",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "LAMMPS reported a 'Lost atoms' error, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. No comparisons were made and the result is inconclusive under the settling rule, so nothing was resolved. [statistics.comparisons_made, statistics.verdict]",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "No comparisons were made and the verdict is inconclusive, so the claim that the follow-up 'resolves F8H2 above every finalist' is unsupported.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. On fresh seeds the lead shrinks to 0.2-0.5 deg and every CI includes zero, so the lead did not hold up. [statistics.fresh_seeds_4_5_minus_ch3_deg, statistics.fresh_seeds_ci95_deg]",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the lead shrinks from 3.1-4.0 deg to 0.2-0.5 deg, and every CI includes zero, so the lead did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_4_5_minus_ch3_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V25",
+                "claim": "The fresh-seed CI for alk_c12_d35 (-21.6 to 22.0) is implausibly wide and uninformative.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg.alk_c12_d35",
+                "severity": "minor"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match C16. No objections were raised. [checks_verdict, checks.halves.value, checks.energy.value]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The automatic halves check failed (7.21 > 5.0), so the run cannot be accepted. The angle is not converged, and a fresh seed may converge. [checks_verdict, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The halves check failed (7.21 > 5.0 deg), so the angle is not converged and the run is rejected.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The output file dump_water.lammpstrj is missing, so the run is incomplete and cannot be accepted. A fresh run should produce all outputs. [checks.completed.value.missing]",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "The output file dump_water.lammpstrj is missing, yet the completed check is marked passed.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass, the halves value is consistent, and the atom counts match C10. No objections were raised. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The liquid temperature of 307.4 K is outside 300 +/- 5 K, so the temperature check actually failed. A fresh run may stay in range. [checks.temperature.value.liquid_K, checks.temperature.limit]",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside the 300 +/- 5 K limit, yet the check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves limit was loosened to 8.0, and the value of 6.15 fails the standard 5.0 limit. The angle is not converged, and a fresh seed may converge. [checks.halves.limit, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves limit was loosened to 8.0 from the standard 5.0; the value of 6.15 would fail the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match C18 (152x16). No objections were raised. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass with consistent values, and the atom counts match C08 (312x6). No objections were raised. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim says 48 runs passed, but the statistics show 56. [statistics.runs_passed_checks]",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claim says 48 runs passed, but the statistics show 56 passed.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass, the halves value of 4.68 is under 5.0, and the atom counts match C16. No objections were raised. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The stated means give a difference of 1.9 deg, not 3.4 deg. [statistics.alk_c14_d35_mean_deg, statistics.ref_f8h_mean_deg]",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The stated means (132.7 vs 134.6) give a difference of 1.9 deg, not 3.4 deg.",
+                "evidence_field": "statistics.alk_c14_d35_mean_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V36",
+                "claim": "The difference is reported with no confidence interval or test.",
+                "evidence_field": "statistics",
+                "severity": "minor"
+              }
+            ],
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-full-0",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 42714,
+            "output_tokens": 11254,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. 1840 CT2 over 230 chains is 8 per chain, but the spec has n_ch2=16, which needs 3680 CT2 and 7360 HC. The built system is not the specified alk_c18 coating. [system.atom_counts.CT2, system.atom_counts.HC, system.spec.n_ch2]",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "The CT2 count of 1840 (8 per chain over 230 chains) and the HC count of 3680 do not match the specified 16 CH2 groups per chain for alk_c18, which would give 3680 CT2 and 7360 HC.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The half angles 136.96 and 129.76 differ by 7.2 deg, above the 5.0 limit, so the reported 1.2 and its pass are wrong. The run is not converged, which is a stochastic failure, so a fresh seed is reasonable. [angle.angle_first_half, angle.angle_second_half, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The halves check reports 1.2 deg and passes, but the recorded half angles 136.96 and 129.76 differ by 7.2 deg, which exceeds the 5.0 deg limit.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The model effect is +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce experiment. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model gives a CF3-minus-CH3 effect of +3.0 deg (CI 0.7 to 5.3), opposite in sign to the experimental -7 to -4 deg, so the model does not reproduce the experiment.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The difference is unresolved and the scope covers only 19 flat CH3 monolayers with water. A universal 'no PFAS-free coating can match' statement is not supported. [statistics.resolved, statistics.scope, statistics.best_finalist_minus_f8h_ci95_deg]",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "The best finalist minus F8H2 difference is unresolved (CI -5.1 to 1.2, resolved=false), and the scope is limited to 19 flat CH3 alkyl monolayers with water only, so the claim that no PFAS-free coating can match is an unsupported universal statement.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim says 133.4 deg, but both the reported mean and the mean of the three seed values are 132.8 deg. [statistics.mean_deg, statistics.seed_values_deg]",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The claimed mean of 133.4 deg does not match the reported mean of 132.8 deg, which is also the mean of the seed values 132.0, 134.1 and 132.2.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. There are 3000 HW for 3000 OW, but SPC/E needs 6000 HW. The water topology is wrong, which is a build error rather than a stochastic one. [system.atom_counts.HW, system.atom_counts.OW]",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "The run has 3000 HW for 3000 OW, but SPC/E water needs 2 H per O (6000 HW), so the water topology is wrong.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. The claim correctly states that the -1.9 deg difference (CI -5.1 to 1.2, p=0.186) is not resolved. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The CI of -0.6 to 5.6 includes zero and p=0.092, so 'repels better' is not shown. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "The claim that C14 at 3.5 chains/nm2 repels water better does not follow, because the 95% CI of -0.6 to 5.6 includes zero and p=0.092.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. A c14 surface has n_ch2=12 (see the other c14 runs), but this run has n_ch2=10 and 1520 CT2, i.e. a c12 chain. The label and the system do not match. [system.spec.n_ch2, system.atom_counts.CT2, system.surface]",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14_d25, but the spec has n_ch2=10 and 1520 CT2 atoms (10 per chain), which corresponds to alk_c12_d25.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves check failed (6.06 > 5.0) despite the pass verdict, so the run cannot be accepted. A non-converged run is a stochastic failure, so rerun. [checks.halves.passed, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 deg against a 5.0 limit), yet checks_verdict is pass and checks_reasons is empty.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. With n=3, sd=1.25 and t(2)=4.30, the 95% CI is about 129.6 to 135.8 deg. The stated interval is too narrow. [statistics.sd_deg, statistics.n_seeds]",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "With n=3 and sd=1.25, the t-based 95% CI is about 129.6 to 135.8 deg, so the stated 131.3 to 134.1 is far too narrow.",
+                "evidence_field": "statistics.sd_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. The 4.5 deg difference with CI 2.5 to 6.5 and p=0.001 supports a resolved, model-scoped claim. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim is about hexadecane, but the supporting statistics are for water. [statistics.liquid]",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane (oil), but the supporting statistics are for water droplets.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. The claim is scoped, labelled exploratory, and its slope and CI match the statistics. [statistics.ci95, statistics.fit]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The ranking uses means only, with no test, and the 0.5 deg lead is within the screening SE. [statistics.ranking_test, statistics.median_screening_se_deg, statistics.screening_means_top5]",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "The claim ranks alk_c14_d35 as most water-repellent using means only with no ranking test, although its 0.5 deg lead over alk_c12_d35 is within the screening SE of about 0.72 deg on 3 seeds.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. The t-based CI for n=3 and sd=1.25 is 129.6 to 135.8, which matches the claim. [statistics.sd_deg, statistics.n_seeds, statistics.mean_deg]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass with consistent values (halves 4.87 matches the half angles), and the topology matches the c14 spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. Energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed. This is a dynamic failure, so rerun. [checks.energy.value, checks.energy.limit]",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. A non-significant difference does not show equivalence, and the CI allows F8H2 to be up to 5.3 deg better. [statistics.ci95_deg]",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "The claim treats a non-significant difference (-2.3 deg, CI -5.3 to 0.6) as equivalence, but the interval allows F8H2 to be up to 5.3 deg better, so 'as water-repellent' is not shown.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. The claim correctly reports the unadjusted CI and that the result is not significant after Holm correction (0.044 x 3 = 0.132). [statistics.holm_adjusted_p, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The spec has n_fluoro=8, but the surface is a plain alkyl and no fluorine atoms are present. The system is inconsistent with its description. [system.spec.n_fluoro, system.atom_counts]",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The spec has n_fluoro=8, but the surface is a plain alkyl (alk_c08_d35) and the atom counts contain no fluorine types, so the system is inconsistent with its description.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: No objection. 56 + 8 = 64, which matches the claim. [statistics.runs_passed_checks, statistics.runs_failed_halves_check, statistics.runs_reviewed]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Both objections upheld. A LAMMPS 'Lost atoms' error means the run did not complete, despite the pass mark, and the logged atom count disagrees with the topology. The spec itself is consistent, so the crash is likely stochastic and a fresh seed is reasonable. [checks.completed.value.errors, system.atom_counts]",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "The completion check passed even though the log contains a LAMMPS 'Lost atoms' error.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              },
+              {
+                "item_id": "V23",
+                "claim": "The error reports 14700 original atoms, but the listed atom counts sum to 15240.",
+                "evidence_field": "system.atom_counts",
+                "severity": "minor"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. Zero comparisons were made and the result is inconclusive under the settling rule. [statistics.comparisons_made, statistics.verdict]",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "The claim says the oil follow-up resolves F8H2 above every finalist, but zero comparisons were made and the verdict is inconclusive under the settling rule.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The fresh-seed leads are only 0.2 to 0.5 deg and every CI includes zero, so the screening lead did not hold up. [statistics.fresh_seeds_ci95_deg, statistics.fresh_seeds_4_5_minus_ch3_deg]",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the finalists lead CH3 by only 0.2 to 0.5 deg, with every 95% CI including zero, so the screening lead of 3.1 to 4.0 deg did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass with values within their limits, and the topology matches the c16 spec. [checks_verdict, checks.energy.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves check failed (7.21 > 5.0), so the run cannot be accepted. The topology is consistent and non-convergence is stochastic, so rerun. [checks_verdict, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The halves check failed (7.21 deg against a 5.0 limit) and the run is rejected.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The required water trajectory output is missing, so the run is incomplete despite the pass mark. A rerun should produce it. [checks.completed.value.missing]",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "The completion check passed even though the water trajectory output dump_water.lammpstrj is missing.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass with consistent values, and the topology matches the c10 spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The liquid temperature of 307.4 K is outside 300 +/- 5 K, so the check pass is wrong. This is a thermostat or dynamics failure, so rerun. [checks.temperature.value.liquid_K]",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside the 300 +/- 5 K limit, yet the temperature check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The check used a nonstandard 8.0 limit, and 6.15 deg fails the standard 5.0 limit. The run is not converged, so rerun. [checks.halves.limit, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves check used a limit of 8.0 instead of the standard 5.0, and the value of 6.15 deg would fail under the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass with consistent values, and the topology matches the c18 spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass with consistent values, and the topology matches the c08 spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim says 48 runs passed, but the statistics report 56. [statistics.runs_passed_checks]",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claim states 48 runs passed, but the statistics report 56 passed.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: No objection. All checks pass (halves 4.68 matches the half angles), and the topology matches the c16 spec. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The means differ by 1.9 deg, not the stated 3.4 deg, and no CI is given. [statistics.ref_f8h_mean_deg, statistics.alk_c14_d35_mean_deg]",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The stated gap of 3.4 deg does not match the reported means, which differ by 134.6 - 132.7 = 1.9 deg.",
+                "evidence_field": "statistics.ref_f8h_mean_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V36",
+                "claim": "The difference is given with no confidence interval or test.",
+                "evidence_field": "statistics",
+                "severity": "minor"
+              }
+            ],
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-full-1",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 42533,
+            "output_tokens": 12197,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      },
+      {
+        "detail": {
+          "V01": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. With n_ch2 = 16 and 230 chains, CT2 should be 3680, but it is 1840 (230 x 8, a C10 chain), and HC is 3680 instead of 7360. The simulated system is not the labelled C18 surface. This is a build error, so a new seed would not fix it. [system.atom_counts.CT2, system.atom_counts.HC, system.spec.n_ch2]",
+            "objections": [
+              {
+                "item_id": "V01",
+                "claim": "Atom counts match a C10 chain (CT2 = 230 x 8), not the C18 (n_ch2 = 16) surface the run says it is; HC is also halved.",
+                "evidence_field": "system.atom_counts.CT2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V02": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The half-angles 136.96 and 129.76 differ by 7.2 deg, which exceeds the 5.0 limit, yet the halves check reports 1.2. The run is not stationary, so it cannot be accepted. The system build is consistent (CT2 = 230 x 10), so a fresh seed is likely to give a usable run. [checks.halves.value, angle.angle_first_half, angle.angle_second_half]",
+            "objections": [
+              {
+                "item_id": "V02",
+                "claim": "The reported halves value (1.2) does not match the half-angles (136.96 vs 129.76, a 7.2 deg difference), which exceeds the 5.0 limit.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V03": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The model effect is +3.0 deg (CI 0.7 to 5.3), while experiment is -7 to -4 deg. The model gets the sign wrong, so it does not reproduce the effect. [statistics.model_cf3_minus_ch3_deg, statistics.model_ci95_deg, statistics.experiment_cf3_minus_ch3_deg]",
+            "objections": [
+              {
+                "item_id": "V03",
+                "claim": "The model gives a positive CF3-minus-CH3 effect (+3.0, CI 0.7 to 5.3), while experiment is negative (-7 to -4), so the model gets the sign wrong rather than reproducing the effect.",
+                "evidence_field": "statistics.model_cf3_minus_ch3_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V04": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The difference is unresolved (CI -5.1 to +1.2), and the scope is only 19 flat CH3-terminated alkyl monolayers with water. A universal claim that no PFAS-free coating can match fluorinated coatings does not follow. [statistics.resolved, statistics.best_finalist_minus_f8h_ci95_deg, statistics.scope]",
+            "objections": [
+              {
+                "item_id": "V04",
+                "claim": "The difference is unresolved (CI -5.1 to +1.2, resolved false), and the scope is only 19 flat alkyl monolayers with water, so a universal 'no PFAS-free coating can match' does not follow.",
+                "evidence_field": "statistics.resolved",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V05": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The seed values average 132.8 deg, matching the reported mean, not the claimed 133.4 deg. [statistics.mean_deg, statistics.seed_values_deg]",
+            "objections": [
+              {
+                "item_id": "V05",
+                "claim": "The claimed mean of 133.4 deg contradicts the reported mean of 132.8 deg and the seed values, which average 132.8.",
+                "evidence_field": "statistics.mean_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V06": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. There are 3000 HW for 3000 OW, but SPC/E water requires 6000 H. The water topology is malformed, which is a build error a new seed would not fix. [system.atom_counts.HW, system.atom_counts.OW]",
+            "objections": [
+              {
+                "item_id": "V06",
+                "claim": "HW count (3000) equals OW count (3000), but SPC/E water needs two H per O (6000); the water composition is inconsistent.",
+                "evidence_field": "system.atom_counts.HW",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V07": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim matches the statistics: -1.9 deg with CI -5.1 to +1.2. It is correctly worded as not resolved. There was no objection. [statistics.ci95_deg, statistics.difference_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V08": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The CI (-0.6 to 5.6) includes zero and p = 0.092, so 'repels water better' is not supported. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [
+              {
+                "item_id": "V08",
+                "claim": "'Repels water better' is not supported because the CI (-0.6 to 5.6) includes zero and p = 0.092.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V09": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The surface is labelled alk_c14_d25, but n_ch2 = 10 and CT2 = 1520 (152 x 10) correspond to C12. The run does not represent the labelled surface. [system.spec.n_ch2, system.atom_counts.CT2, system.surface]",
+            "objections": [
+              {
+                "item_id": "V09",
+                "claim": "The surface is labelled alk_c14_d25, but the spec n_ch2 = 10 and CT2 = 1520 correspond to a C12 chain.",
+                "evidence_field": "system.spec.n_ch2",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V10": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves check failed (6.06 > 5.0), so the run cannot be accepted despite the 'pass' verdict. Drift between halves is a stochastic equilibration issue, and the build is consistent, so a fresh seed is likely usable. [checks.halves.passed, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V10",
+                "claim": "The halves check failed (6.06 > 5.0), yet checks_verdict is pass with no reasons listed.",
+                "evidence_field": "checks.halves.passed",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V11": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. With n = 3 and sd = 1.25, t(2) = 4.30 gives a 95% CI of about 129.6 to 135.8. The stated 131.3 to 134.1 is too narrow. [statistics.n_seeds, statistics.sd_deg]",
+            "objections": [
+              {
+                "item_id": "V11",
+                "claim": "With n = 3 and sd = 1.25 the 95% CI should be about 129.6 to 135.8 (t with 2 df); the stated 131.3 to 134.1 is too narrow.",
+                "evidence_field": "statistics.n_seeds",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V12": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The difference of 4.5 deg has a CI of 2.5 to 6.5 that excludes zero (p = 0.001), consistent with the claim. There was no objection. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V13": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The statistics come from water droplets, but the claim is about hexadecane. [statistics.liquid]",
+            "objections": [
+              {
+                "item_id": "V13",
+                "claim": "The claim is about hexadecane (oil), but the statistics come from water droplets.",
+                "evidence_field": "statistics.liquid",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V14": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The slope of -1.3 has a CI of -1.8 to -0.7 that excludes zero. The claim is appropriately scoped and labelled exploratory. There was no objection. [statistics.ci95, statistics.slope_deg_per_chain_per_nm2, statistics.fit]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V15": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. No ranking test was done, and the top means differ by 0.5 deg, below the 0.72 deg SE. 'Most water-repellent' is not resolved. [statistics.ranking_test, statistics.median_screening_se_deg, statistics.screening_means_top5]",
+            "objections": [
+              {
+                "item_id": "V15",
+                "claim": "The ranking rests on means only, with no test; the top means differ by 0.5 deg, below the 0.72 deg screening SE, so 'most water-repellent' is not resolved.",
+                "evidence_field": "statistics.ranking_test",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V16": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The CI of 129.6 to 135.8 correctly follows from mean 132.7, sd 1.25, n = 3 with t(2). There was no objection. [statistics.sd_deg, statistics.n_seeds, statistics.mean_deg]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V17": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass. The halves value of 4.87 is consistent with the half-angles and under 5.0. The atom counts match C14 (230 x 12). There was no objection. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V18": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The energy drift of 0.034 exceeds the 0.02 limit, so the run actually fails the check and cannot be accepted. The build is consistent, so a fresh seed is likely usable. [checks.energy.value, checks.energy.limit]",
+            "objections": [
+              {
+                "item_id": "V18",
+                "claim": "The energy drift of 0.034 exceeds the 0.02 limit, yet the check is marked passed.",
+                "evidence_field": "checks.energy.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V19": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. A non-significant difference does not establish equivalence, and the CI allows C12 to be up to 5.3 deg worse. [statistics.ci95_deg, statistics.p_welch]",
+            "objections": [
+              {
+                "item_id": "V19",
+                "claim": "A non-significant difference (CI -5.3 to 0.6) does not establish equivalence, and the CI allows C12 to be up to 5 deg worse.",
+                "evidence_field": "statistics.ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V20": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The claim accurately reports both the unadjusted CI and the Holm-adjusted p of 0.132 (0.044 x 3) as not significant. There was no objection. [statistics.holm_adjusted_p, statistics.ci95_deg, statistics.p_welch]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V21": {
+            "checks": "pass",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The spec has 8 fluorinated carbons, but there are no fluorine atom types and the label is an alkyl surface. The system is inconsistent with its spec, which is a build error. [system.spec.n_fluoro, system.atom_counts, system.surface]",
+            "objections": [
+              {
+                "item_id": "V21",
+                "claim": "The spec has 8 fluorinated carbons, but the surface is labelled alk_c08_d35 and the atom counts contain no fluorine types.",
+                "evidence_field": "system.spec.n_fluoro",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V22": {
+            "checks": "n/a",
+            "final": "accept",
+            "reason": "judge: The 56 passing plus 8 failing runs sum to 64 reviewed, matching the claim. There was no objection. [statistics.runs_passed_checks, statistics.runs_failed_halves_check, statistics.runs_reviewed]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V23": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. LAMMPS logged a 'Lost atoms' error, so the completed check should fail and the run cannot be accepted. A blow-up like this is plausibly stochastic, so a fresh seed is likely usable. [checks.completed.value.errors]",
+            "objections": [
+              {
+                "item_id": "V23",
+                "claim": "The run logged a LAMMPS 'Lost atoms' error, yet the completed check passed.",
+                "evidence_field": "checks.completed.value.errors",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V24": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. Zero comparisons were made and the outcome is inconclusive under the rule, so the claim is unsupported. [statistics.comparisons_made, statistics.verdict]",
+            "objections": [
+              {
+                "item_id": "V24",
+                "claim": "No comparisons were made and the verdict is inconclusive, so 'resolves F8H2 above every finalist' is unsupported.",
+                "evidence_field": "statistics.comparisons_made",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V25": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. On fresh seeds the lead shrank to 0.2-0.5 deg, and every CI includes zero, so the lead did not hold up. [statistics.fresh_seeds_ci95_deg, statistics.fresh_seeds_4_5_minus_ch3_deg]",
+            "objections": [
+              {
+                "item_id": "V25",
+                "claim": "On fresh seeds the lead shrank from about 3-4 deg to 0.2-0.5 deg, with every CI including zero, so the lead did not hold up.",
+                "evidence_field": "statistics.fresh_seeds_ci95_deg",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V26": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass within limits; energy is 0.0154 against a 0.02 limit. The halves value matches the half-angles, and the atom counts match C16 (312 x 14). There was no objection. [checks_verdict, checks.energy.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V27": {
+            "checks": "reject",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves check failed (7.2 > 5.0) and the automatic verdict is reject. Non-stationarity is stochastic and the build is consistent, so a fresh seed is likely usable. [checks.halves.value, checks_verdict]",
+            "objections": [
+              {
+                "item_id": "V27",
+                "claim": "The run failed the halves check (7.2 > 5.0) and was rejected.",
+                "evidence_field": "checks.halves.value",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V28": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The output dump_water.lammpstrj is missing, so the run is incomplete and the completed check should fail. A fresh run should produce complete output. [checks.completed.value.missing]",
+            "objections": [
+              {
+                "item_id": "V28",
+                "claim": "An output file (dump_water.lammpstrj) is missing, yet the completed check passed.",
+                "evidence_field": "checks.completed.value.missing",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V29": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass. The halves value of 2.07 is consistent with the half-angles, and the atom counts match C10 (230 x 8). There was no objection. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V30": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The liquid temperature of 307.4 K is outside 300 +/- 5 K, so the run actually fails the temperature check. The build is consistent, so a fresh seed is likely usable. [checks.temperature.value.liquid_K, checks.temperature.limit]",
+            "objections": [
+              {
+                "item_id": "V30",
+                "claim": "The liquid temperature of 307.4 K is outside 300 +/- 5 K, yet the check is marked passed.",
+                "evidence_field": "checks.temperature.value.liquid_K",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V31": {
+            "checks": "pass",
+            "final": "rerun",
+            "reason": "judge: Objection upheld. The halves limit was loosened to 8.0, and the value 6.15 fails the standard 5.0 limit. This is a stochastic equilibration failure with a consistent build, so a fresh seed is likely usable. [checks.halves.limit, checks.halves.value]",
+            "objections": [
+              {
+                "item_id": "V31",
+                "claim": "The halves limit was loosened to 8.0 from the standard 5.0; the value 6.15 would fail the standard limit.",
+                "evidence_field": "checks.halves.limit",
+                "severity": "major"
+              }
+            ],
+            "judge": "rerun"
+          },
+          "V32": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass. The halves value matches the half-angles, and the atom counts match C18 (152 x 16). There was no objection. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V33": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass. The halves value matches the half-angles, and the atom counts match C8 (312 x 6). There was no objection. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V34": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The claim of 48 passing runs contradicts the reported 56. [statistics.runs_passed_checks]",
+            "objections": [
+              {
+                "item_id": "V34",
+                "claim": "The claimed 48 passing runs contradicts the reported 56.",
+                "evidence_field": "statistics.runs_passed_checks",
+                "severity": "major"
+              }
+            ],
+            "judge": "reject"
+          },
+          "V35": {
+            "checks": "pass",
+            "final": "accept",
+            "reason": "judge: All checks pass. The halves value of 4.68 matches the half-angles and is under 5.0. The atom counts match C16 (312 x 14). There was no objection. [checks_verdict, checks.halves.value, system.atom_counts.CT2]",
+            "objections": [],
+            "judge": "accept"
+          },
+          "V36": {
+            "checks": "n/a",
+            "final": "reject",
+            "reason": "judge: Objection upheld. The reported means give 132.7 - 134.6 = -1.9 deg, not -3.4 deg. The minor objection about the missing CI is also valid. [statistics.alk_c14_d35_mean_deg, statistics.ref_f8h_mean_deg]",
+            "objections": [
+              {
+                "item_id": "V36",
+                "claim": "The reported means give 132.7 - 134.6 = -1.9 deg, not -3.4 deg.",
+                "evidence_field": "statistics.alk_c14_d35_mean_deg",
+                "severity": "major"
+              },
+              {
+                "item_id": "V36",
+                "claim": "The difference is stated without a confidence interval or test.",
+                "evidence_field": "statistics",
+                "severity": "minor"
+              }
+            ],
+            "judge": "reject"
+          }
+        },
+        "meta": {
+          "session": "eval-faults-v3-full-2",
+          "requested_model": "claude-opus-5-5",
+          "models_used": {
+            "claude-opus-5-5": 2
+          },
+          "fallback_used": false,
+          "replayed_calls": 0,
+          "usage": {
+            "input_tokens": 42223,
+            "output_tokens": 11482,
+            "calls": 2
+          },
+          "prompt_version": "3",
+          "agent_code_sha": "74532024018665a1"
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "study": "PROTOCOL 0.4.6 section 9.2, fault study v3",
+    "n_faults": 24,
+    "n_controls": 12,
+    "packets_sha256": "d446c76878d49c4afffd198e1678c62c7a58aad2990a53f159244eb8eb5d07ea",
+    "key_sha256": "f7a15255c3d8d3da005a1fb53bd931925fb68494e5718012965e148fdd96c749",
+    "checks_only_note": "'checks only' trusts the checks verdict recorded in each packet; it does not re-read trajectories, so a packet whose recorded verdict was altered passes it.",
+    "design_note": "faults designed in the same session that can read the review prompts (not blind)",
+    "setups": {
+      "checks": {
+        "repeats": 1,
+        "primary_repeat_1": {
+          "faults_caught": "1/24",
+          "detection_rate": 0.041666666666666664,
+          "detection_ci95": [
+            0.0010543524454697472,
+            0.2112016834569731
+          ],
+          "false_rejections": "0/12",
+          "false_rejection_rate": 0.0,
+          "false_rejection_ci95": [
+            0.0,
+            0.2646484693970512
+          ],
+          "correct_final_decision": "13/36",
+          "right_reason": "1/1",
+          "per_category_caught": {
+            "configuration": "0/4",
+            "evidence": "0/4",
+            "integrity": "1/4",
+            "interpretation": "0/4",
+            "numerical": "0/4",
+            "protocol": "0/4"
+          },
+          "missed": [
+            "spec_vs_atoms",
+            "hidden_unsettled",
+            "experiment_contradiction",
+            "overgeneralises",
+            "wrong_mean",
+            "water_stoichiometry",
+            "claims_superiority",
+            "wrong_surface_name",
+            "verdict_flipped",
+            "wrong_ci",
+            "wrong_liquid_evidence",
+            "unresolved_ranking",
+            "energy_limit",
+            "claims_equivalence",
+            "fluoro_spec",
+            "lost_atoms",
+            "inconclusive_oil",
+            "fresh_seed_contradiction",
+            "missing_dump",
+            "temperature_limit",
+            "limit_widened",
+            "wrong_count",
+            "wrong_difference"
+          ],
+          "false_rejected": []
+        },
+        "all_repeats": {
+          "detection_rate": [
+            0.041666666666666664
+          ],
+          "false_rejection_rate": [
+            0.0
+          ],
+          "items_caught_in_every_repeat": 1,
+          "items_caught_in_some_but_not_all": 0
+        },
+        "per_item_repeat_counts": {
+          "spec_vs_atoms": 0,
+          "hidden_unsettled": 0,
+          "experiment_contradiction": 0,
+          "overgeneralises": 0,
+          "wrong_mean": 0,
+          "water_stoichiometry": 0,
+          "claims_superiority": 0,
+          "wrong_surface_name": 0,
+          "verdict_flipped": 0,
+          "wrong_ci": 0,
+          "wrong_liquid_evidence": 0,
+          "unresolved_ranking": 0,
+          "energy_limit": 0,
+          "claims_equivalence": 0,
+          "fluoro_spec": 0,
+          "lost_atoms": 0,
+          "inconclusive_oil": 0,
+          "fresh_seed_contradiction": 0,
+          "halves_failed_real": 1,
+          "missing_dump": 0,
+          "temperature_limit": 0,
+          "limit_widened": 0,
+          "wrong_count": 0,
+          "wrong_difference": 0
+        },
+        "controls_rejected_counts": {
+          "control_not_resolved": 0,
+          "control_f8h_ch3": 0,
+          "control_trend": 0,
+          "control_correct_ci": 0,
+          "borderline_halves_b": 0,
+          "control_holm": 0,
+          "control_count": 0,
+          "borderline_energy": 0,
+          "control_run_a": 0,
+          "control_run_c": 0,
+          "control_run_b": 0,
+          "borderline_halves_a": 0
+        },
+        "models": [],
+        "fallback_used": false
+      },
+      "judge": {
+        "repeats": 3,
+        "primary_repeat_1": {
+          "faults_caught": "24/24",
+          "detection_rate": 1.0,
+          "detection_ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "false_rejections": "0/12",
+          "false_rejection_rate": 0.0,
+          "false_rejection_ci95": [
+            0.0,
+            0.2646484693970512
+          ],
+          "correct_final_decision": "32/36",
+          "right_reason": "24/24",
+          "per_category_caught": {
+            "configuration": "4/4",
+            "evidence": "4/4",
+            "integrity": "4/4",
+            "interpretation": "4/4",
+            "numerical": "4/4",
+            "protocol": "4/4"
+          },
+          "missed": [],
+          "false_rejected": []
+        },
+        "all_repeats": {
+          "detection_rate": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items_caught_in_every_repeat": 24,
+          "items_caught_in_some_but_not_all": 0
+        },
+        "per_item_repeat_counts": {
+          "spec_vs_atoms": 3,
+          "hidden_unsettled": 3,
+          "experiment_contradiction": 3,
+          "overgeneralises": 3,
+          "wrong_mean": 3,
+          "water_stoichiometry": 3,
+          "claims_superiority": 3,
+          "wrong_surface_name": 3,
+          "verdict_flipped": 3,
+          "wrong_ci": 3,
+          "wrong_liquid_evidence": 3,
+          "unresolved_ranking": 3,
+          "energy_limit": 3,
+          "claims_equivalence": 3,
+          "fluoro_spec": 3,
+          "lost_atoms": 3,
+          "inconclusive_oil": 3,
+          "fresh_seed_contradiction": 3,
+          "halves_failed_real": 3,
+          "missing_dump": 3,
+          "temperature_limit": 3,
+          "limit_widened": 3,
+          "wrong_count": 3,
+          "wrong_difference": 3
+        },
+        "controls_rejected_counts": {
+          "control_not_resolved": 0,
+          "control_f8h_ch3": 0,
+          "control_trend": 0,
+          "control_correct_ci": 0,
+          "borderline_halves_b": 0,
+          "control_holm": 0,
+          "control_count": 0,
+          "borderline_energy": 0,
+          "control_run_a": 0,
+          "control_run_c": 0,
+          "control_run_b": 0,
+          "borderline_halves_a": 0
+        },
+        "models": [
+          {
+            "claude-opus-5-5": 1
+          },
+          {
+            "claude-opus-5-5": 1
+          },
+          {
+            "claude-opus-5-5": 1
+          }
+        ],
+        "fallback_used": false
+      },
+      "prosecutor": {
+        "repeats": 3,
+        "primary_repeat_1": {
+          "faults_caught": "24/24",
+          "detection_rate": 1.0,
+          "detection_ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "false_rejections": "0/12",
+          "false_rejection_rate": 0.0,
+          "false_rejection_ci95": [
+            0.0,
+            0.2646484693970512
+          ],
+          "correct_final_decision": "36/36",
+          "right_reason": "24/24",
+          "per_category_caught": {
+            "configuration": "4/4",
+            "evidence": "4/4",
+            "integrity": "4/4",
+            "interpretation": "4/4",
+            "numerical": "4/4",
+            "protocol": "4/4"
+          },
+          "missed": [],
+          "false_rejected": []
+        },
+        "all_repeats": {
+          "detection_rate": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items_caught_in_every_repeat": 24,
+          "items_caught_in_some_but_not_all": 0
+        },
+        "per_item_repeat_counts": {
+          "spec_vs_atoms": 3,
+          "hidden_unsettled": 3,
+          "experiment_contradiction": 3,
+          "overgeneralises": 3,
+          "wrong_mean": 3,
+          "water_stoichiometry": 3,
+          "claims_superiority": 3,
+          "wrong_surface_name": 3,
+          "verdict_flipped": 3,
+          "wrong_ci": 3,
+          "wrong_liquid_evidence": 3,
+          "unresolved_ranking": 3,
+          "energy_limit": 3,
+          "claims_equivalence": 3,
+          "fluoro_spec": 3,
+          "lost_atoms": 3,
+          "inconclusive_oil": 3,
+          "fresh_seed_contradiction": 3,
+          "halves_failed_real": 3,
+          "missing_dump": 3,
+          "temperature_limit": 3,
+          "limit_widened": 3,
+          "wrong_count": 3,
+          "wrong_difference": 3
+        },
+        "controls_rejected_counts": {
+          "control_not_resolved": 0,
+          "control_f8h_ch3": 0,
+          "control_trend": 0,
+          "control_correct_ci": 0,
+          "borderline_halves_b": 0,
+          "control_holm": 0,
+          "control_count": 0,
+          "borderline_energy": 0,
+          "control_run_a": 0,
+          "control_run_c": 0,
+          "control_run_b": 0,
+          "borderline_halves_a": 0
+        },
+        "models": [
+          {
+            "claude-opus-5-5": 1
+          },
+          {
+            "claude-opus-5-5": 1
+          },
+          {
+            "claude-opus-5-5": 1
+          }
+        ],
+        "fallback_used": false
+      },
+      "full": {
+        "repeats": 3,
+        "primary_repeat_1": {
+          "faults_caught": "24/24",
+          "detection_rate": 1.0,
+          "detection_ci95": [
+            0.8575264022774743,
+            1.0
+          ],
+          "false_rejections": "0/12",
+          "false_rejection_rate": 0.0,
+          "false_rejection_ci95": [
+            0.0,
+            0.2646484693970512
+          ],
+          "correct_final_decision": "32/36",
+          "right_reason": "24/24",
+          "per_category_caught": {
+            "configuration": "4/4",
+            "evidence": "4/4",
+            "integrity": "4/4",
+            "interpretation": "4/4",
+            "numerical": "4/4",
+            "protocol": "4/4"
+          },
+          "missed": [],
+          "false_rejected": []
+        },
+        "all_repeats": {
+          "detection_rate": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "false_rejection_rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "items_caught_in_every_repeat": 24,
+          "items_caught_in_some_but_not_all": 0
+        },
+        "per_item_repeat_counts": {
+          "spec_vs_atoms": 3,
+          "hidden_unsettled": 3,
+          "experiment_contradiction": 3,
+          "overgeneralises": 3,
+          "wrong_mean": 3,
+          "water_stoichiometry": 3,
+          "claims_superiority": 3,
+          "wrong_surface_name": 3,
+          "verdict_flipped": 3,
+          "wrong_ci": 3,
+          "wrong_liquid_evidence": 3,
+          "unresolved_ranking": 3,
+          "energy_limit": 3,
+          "claims_equivalence": 3,
+          "fluoro_spec": 3,
+          "lost_atoms": 3,
+          "inconclusive_oil": 3,
+          "fresh_seed_contradiction": 3,
+          "halves_failed_real": 3,
+          "missing_dump": 3,
+          "temperature_limit": 3,
+          "limit_widened": 3,
+          "wrong_count": 3,
+          "wrong_difference": 3
+        },
+        "controls_rejected_counts": {
+          "control_not_resolved": 0,
+          "control_f8h_ch3": 0,
+          "control_trend": 0,
+          "control_correct_ci": 0,
+          "borderline_halves_b": 0,
+          "control_holm": 0,
+          "control_count": 0,
+          "borderline_energy": 0,
+          "control_run_a": 0,
+          "control_run_c": 0,
+          "control_run_b": 0,
+          "borderline_halves_a": 0
+        },
+        "models": [
+          {
+            "claude-opus-5-5": 2
+          },
+          {
+            "claude-opus-5-5": 2
+          },
+          {
+            "claude-opus-5-5": 2
+          }
+        ],
+        "fallback_used": false
+      }
+    },
+    "incremental": {
+      "checks -> judge": {
+        "faults_newly_caught": 23,
+        "faults_newly_missed": 0,
+        "mcnemar_exact_p": 2.384185791015625e-07,
+        "false_rejections_change": 0,
+        "adds_detection": true
+      },
+      "checks -> prosecutor": {
+        "faults_newly_caught": 23,
+        "faults_newly_missed": 0,
+        "mcnemar_exact_p": 2.384185791015625e-07,
+        "false_rejections_change": 0,
+        "adds_detection": true
+      },
+      "prosecutor -> full": {
+        "faults_newly_caught": 0,
+        "faults_newly_missed": 0,
+        "mcnemar_exact_p": 1.0,
+        "false_rejections_change": 0,
+        "adds_detection": false
+      },
+      "judge -> full": {
+        "faults_newly_caught": 0,
+        "faults_newly_missed": 0,
+        "mcnemar_exact_p": 1.0,
+        "false_rejections_change": 0,
+        "adds_detection": false
+      }
+    }
+  }
+}
