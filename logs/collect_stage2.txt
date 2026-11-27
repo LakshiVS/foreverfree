@@ -1,0 +1,36 @@
+2 crashed runs recorded from sacct
+S_alk_c14_d35_s6         passed       130.0  
+S_alk_c14_d35_s7         passed      132.54  
+S_alk_c14_d35_s8         rejected    130.12  halves
+S_alk_c14_d35_s9         passed      131.79  
+S_alk_c14_d35_s10        passed      128.47  
+S_alk_c14_d35_s11        passed      128.56  
+S_alk_c14_d35_s12        passed      130.98  
+S_alk_c12_d35_s6         rejected    131.83  halves
+S_alk_c12_d35_s7         passed      134.79  
+S_alk_c12_d35_s8         rejected    130.36  halves
+S_alk_c12_d35_s9         passed      133.31  
+S_alk_c12_d35_s10        passed      132.13  
+S_alk_c12_d35_s11        passed      131.72  
+S_alk_c12_d35_s12        passed      130.12  
+S_alk_c14_d25_s6         rejected            crashed: Slurm FAILED exit 1:0 after 00:20:47, no LAMMPS error
+S_alk_c14_d25_s7         passed      130.75  
+S_alk_c14_d25_s8         passed      131.95  
+S_alk_c14_d25_s9         rejected            crashed: Slurm FAILED exit 1:0 after 01:02:37, no LAMMPS error
+S_alk_c14_d25_s10        passed       135.3  
+S_alk_c14_d25_s11        passed      130.69  
+S_alk_c14_d25_s12        passed      131.41  
+B_ch3_s6                 passed      133.31  
+B_ch3_s7                 passed       130.0  
+B_ch3_s8                 passed      128.94  
+B_ch3_s9                 passed      131.15  
+B_ch3_s10                passed      129.27  
+B_ch3_s11                passed      128.72  
+B_ch3_s12                passed      131.93  
+B_f8h_s6                 passed      132.85  
+B_f8h_s7                 passed      133.78  
+B_f8h_s8                 passed      135.28  
+B_f8h_s9                 passed       135.5  
+B_f8h_s10                passed      134.44  
+B_f8h_s11                rejected    134.84  halves
+B_f8h_s12                passed       133.7  

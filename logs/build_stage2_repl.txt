@@ -1,0 +1,8 @@
+S_alk_c14_d35_s108: 19120 atoms, precheck PASS
+S_alk_c12_d35_s106: 17740 atoms, precheck PASS
+S_alk_c12_d35_s108: 17740 atoms, precheck PASS
+S_alk_c14_d25_s106: 15688 atoms, precheck PASS
+S_alk_c14_d25_s109: 15688 atoms, precheck PASS
+5 replacement runs; python -m tools.slurm submit runs/S_stage2_repl.txt
+B_f8h_s111: 17050 atoms, shift +23.4 A, precheck PASS
+1 runs; sbatch --array=0-0 sims/slurm/aa_array.slurm runs/B_list.txt
