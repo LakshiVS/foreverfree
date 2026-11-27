@@ -111,14 +111,14 @@ def engineer(packets: dict[str, dict], llm: LLM | None = None) -> dict:
     return out
 
 
-def report(round_no: int, packets: dict[str, dict], llm: LLM | None = None) -> dict:
+def report(round_no: int, packets: dict[str, dict], llm: LLM | None = None, scope: str = "exploratory") -> dict:
     """Round summary: facts and ranking from code, prose from the Reporter, numbers checked twice."""
     from agents import reporting
     from agents.review import REVIEWS
     verdicts = reporting.round_verdicts(round_no, REVIEWS)
     if not verdicts:
         raise SystemExit(f"no reviews for round {round_no} in {REVIEWS}")
-    f = reporting.build_facts(verdicts, packets, reporting.load_refs(), reporting.load_labels())
+    f = reporting.build_facts(verdicts, packets, reporting.load_refs(), reporting.load_labels(), scope=scope)
     llm = llm or LLM(session=f"report-r{round_no}")
     user = reporting.facts_prompt(f) + "\n\nWrite the headline and caveats for this round."
     prose = llm.ask("reporter", roles.REPORTER, user, roles.RoundProse,
@@ -147,6 +147,7 @@ def main(argv=None):
     r = sub.add_parser("report")
     r.add_argument("--round", type=int, required=True)
     r.add_argument("--packets", type=Path, required=True, help="the evidence packets reviewed in this round")
+    r.add_argument("--scope", choices=["screening", "exploratory", "confirmatory"], default="exploratory")
     a = ap.parse_args(argv)
     if a.cmd == "propose":
         propose(a.k)
@@ -159,7 +160,7 @@ def main(argv=None):
             return
         engineer(packets)
     else:
-        report(a.round, json.loads(a.packets.read_text()))
+        report(a.round, json.loads(a.packets.read_text()), scope=a.scope)
 
 
 if __name__ == "__main__":

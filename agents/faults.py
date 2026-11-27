@@ -359,6 +359,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build")
     sub.add_parser("heldout-build")
+    sub.add_parser("v3-build", help="PROTOCOL 0.4.6 section 9.2 set (agents/evaluation.py)")
     s = sub.add_parser("score")
     s.add_argument("--repeats", type=int, default=3)
     s.add_argument("--set", choices=list(SETS), default="original")
@@ -370,6 +371,9 @@ def main(argv=None):
         build()
     elif a.cmd == "heldout-build":
         heldout_build()
+    elif a.cmd == "v3-build":
+        from agents.evaluation import build_faults
+        build_faults()
     else:
         out = score(a.repeats, a.set, a.modes, a.out) if a.cmd == "score" else rescore()
         for m, v in out["setups"].items():

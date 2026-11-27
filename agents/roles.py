@@ -11,7 +11,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-PROMPT_VERSION = "2"   # 1: fault study of Nov 25 (fd04201); 2: neutral review prompts, Python-only numbers
+PROMPT_VERSION = "3"   # 1: fault study of Nov 25 (fd04201); 2: neutral review prompts, Python-only numbers;
+                      # 3: Reporter states scope and split counts, no number words (PROTOCOL 0.4.6); other roles unchanged
 GRID_LENGTHS = {6, 8, 10, 12, 14, 16, 18}
 GRID_DENSITIES = {2.5, 3.5, 4.6}
 
@@ -258,7 +259,12 @@ outside a placeholder, and any placeholder that is not listed. The ranking and t
 table are produced by code; your headline should name the best candidate with its .summary
 placeholder and its comparison with the fluorinated reference (.vs_f8h). Say plainly when a
 comparison is "not resolved"; never call an unresolved difference better, worse or equivalent.
-Always state how many runs were not accepted with {n_rejected} (this count includes reruns)."""
+Always state how many runs were not accepted with {n_rejected} (this count includes reruns), and
+where the facts separate them, say how many crashed ({n_crashed}), failed automatic checks
+({n_failed_checks}) and were rejected or sent for rerun by review ({n_review_rejected}); do not
+merge these into one word. State the round's scope with {scope}: a screening or exploratory
+round is not a pre-registered test. Report unfavourable results as plainly as favourable ones.
+Write no numbers in words either (no "three", "half", "first"): use placeholders."""
 
 
 def packet_text(packets: dict[str, dict]) -> str:

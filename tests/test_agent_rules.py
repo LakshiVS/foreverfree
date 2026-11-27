@@ -56,8 +56,10 @@ def test_reporter_cannot_write_its_own_numbers(tmp_path, monkeypatch):
 
 def test_reporter_placeholders_render_and_verify():
     f = facts()
-    head = "Best was {live_c13_d42.summary}; versus F8H2 {live_c13_d42.vs_f8h}; {n_rejected} runs not accepted."
-    assert not reporting.check_prose([head, "{live_c15_d30.label} has one accepted seed."], f)
+    head = "Best was {live_c13_d42.summary}; versus F8H2 {live_c13_d42.vs_f8h}; {n_rejected} runs not accepted ({scope})."
+    assert not reporting.check_prose([head, "{live_c15_d30.label} rests on {live_c15_d30.summary}."], f)
+    assert reporting.check_prose([head, "{live_c15_d30.label} has one accepted seed."], f)   # number words (0.4.6)
+    assert reporting.check_prose(["{n_rejected} runs not accepted."], f)                     # scope missing (0.4.6)
     assert reporting.check_prose(["{made_up.value} and {n_rejected}"], f)             # unknown placeholder
     assert reporting.check_prose(["{live_c13_d42.summary}"], f)                         # rejected count missing
     s = reporting.summary(head, [], f, {})

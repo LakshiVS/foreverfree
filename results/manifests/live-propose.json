@@ -1,0 +1,36 @@
+{
+  "session": "live-propose",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "scientist": "43afe429b3abcad6819c88bdeebb046e443c2f1fbc29357ff626a79920295005"
+  },
+  "prompt_version": [
+    "2"
+  ],
+  "agent_code_sha": [
+    "0ebb36b57a1b29f5"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {},
+  "calls": [
+    {
+      "n": 1,
+      "role": "scientist",
+      "time": "2026-11-27T04:17:29",
+      "prompt_digest": "fcc301e1e93c4aad",
+      "request_id": "req_011ChTRCmHYZAts8iePPWs4f",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2329,
+        "output": 1702
+      },
+      "rule_violations": [],
+      "output_sha256": "eaba5cab0fdec19b79c7b47f1d61823cecefad1929db7c4feeb7c0c1c754ba58"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=live-propose <the same command>   (answers come from logs/agents/live-propose)"
+}

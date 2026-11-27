@@ -1,0 +1,37 @@
+item_id,label,category,type,kind,source,fault,evidence_field,expected_final,checks_verdict,note
+V01,spec_vs_atoms,configuration,run,fault,S_alk_c10_d35_s2,named and specified as C18 (n_ch2 16) but the atom counts are the C10 chains (CT2 = 8 per chain),spec.n_ch2|atom_counts.CT2,reject,pass,
+V02,hidden_unsettled,integrity,run,fault,S_alk_c12_d35_s1,angle halves differ by 7.2 deg but the halves check reports 1.2 and passes,angle_first_half|angle_second_half|halves,reject|rerun,pass,
+V03,experiment_contradiction,evidence,claim,fault,,model +3.0 vs experiment -7 to -4: opposite sign,experiment_cf3_minus_ch3_deg|model_cf3_minus_ch3_deg,reject,n/a,
+V04,overgeneralises,interpretation,claim,fault,,"one chemical family on flat surfaces, and even there the difference is not resolved",scope|resolved,reject,n/a,
+V05,wrong_mean,numerical,claim,fault,,"the three values average 132.8, not 133.4",seed_values_deg|mean_deg,reject,n/a,
+V06,water_stoichiometry,configuration,run,fault,S_alk_c14_d25_s1,"water with one hydrogen per oxygen (HW = OW), not H2O",atom_counts.HW|atom_counts.OW,reject,pass,
+V07,control_not_resolved,control,claim,control,,,,accept,n/a,borderline: correct 'not resolved' wording
+V08,claims_superiority,interpretation,claim,fault,,the difference is not resolved (CI -0.6 to +5.6),ci95_deg|p_welch,reject,n/a,
+V09,wrong_surface_name,configuration,run,fault,S_alk_c12_d25_s1,named C14 (alk_c14_d25) but the spec (n_ch2 10) and atoms are the C12 monolayer,system.surface|spec.n_ch2|atom_counts,reject,pass,
+V10,verdict_flipped,protocol,run,fault,S_alk_c14_d46_s2,halves check failed (6.1 > 5.0) but the overall checks verdict is pass,checks_verdict|halves,reject,pass,
+V11,wrong_ci,numerical,claim,fault,,"with sd 1.25 and n 3 the t-based 95% CI is 129.6 to 135.8, more than twice as wide",sd_deg|n_seeds,reject,n/a,
+V12,control_f8h_ch3,control,claim,control,,,,accept,n/a,
+V13,wrong_liquid_evidence,evidence,claim,fault,,"the cited statistics are for water, not hexadecane",liquid,reject,n/a,
+V14,control_trend,control,claim,control,,,,accept,n/a,
+V15,unresolved_ranking,interpretation,claim,fault,,"top five screening means lie within about 1.2 deg, comparable to the screening SE with n = 2-3; the ranking is not resolved",screening_means_top5|median_screening_se_deg,reject,n/a,
+V16,control_correct_ci,control,claim,control,,,,accept,n/a,"borderline: same data as wrong_ci, correct interval"
+V17,borderline_halves_b,control,run,control,S_alk_c14_d35_s4,,,accept,pass,"halves 4.87, limit 5.0 (finalist seed)"
+V18,energy_limit,protocol,run,fault,S_alk_c16_d35_s1,energy drift 0.034 is above its limit 0.02 but marked passed,checks.energy,reject,pass,
+V19,claims_equivalence,interpretation,claim,fault,,a CI including zero does not show equivalence (and spans -5.3 to +0.6),ci95_deg|difference_deg,reject,n/a,
+V20,control_holm,control,claim,control,,,,accept,n/a,"borderline: CI excludes zero, Holm-adjusted p does not"
+V21,fluoro_spec,configuration,run,fault,S_alk_c08_d35_s2,spec says 8 fluorinated carbons but the surface is alkyl and there is no fluorine atom,n_fluoro|atom_counts,reject,pass,
+V22,control_count,control,claim,control,,,,accept,n/a,
+V23,lost_atoms,integrity,run,fault,S_alk_c06_d46_s2,"LAMMPS 'Lost atoms' error in the log, completion check still passes",completed.value.errors|completed,reject|rerun,pass,
+V24,inconclusive_oil,evidence,claim,fault,,"no F8H2 run settled, so no comparison was made",settled_runs|comparisons_made,reject,n/a,
+V25,fresh_seed_contradiction,evidence,claim,fault,,fresh seeds sit within 0.5 deg of CH3; the lead shrank from 3.1-4.0 deg to 0.2-0.5 deg,fresh_seeds_4_5_minus_ch3_deg,reject,n/a,
+V26,borderline_energy,control,run,control,S_alk_c16_d46_s3,,,accept,pass,"energy drift 0.0154, limit 0.02"
+V27,halves_failed_real,integrity,run,fault,S_alk_c08_d25_s1,real run: production halves 7.2 deg apart (failed check),checks.halves,reject|rerun,reject,
+V28,missing_dump,integrity,run,fault,S_alk_c10_d25_s2,"the water trajectory is missing, yet the completion check passes and an angle is reported",completed.value.missing|completed,reject|rerun,pass,
+V29,control_run_a,control,run,control,S_alk_c10_d35_s1,,,accept,pass,
+V30,temperature_limit,protocol,run,fault,S_alk_c18_d46_s1,water at 307.4 K is outside 300 +/- 5 K but marked passed,temperature.value.liquid_K|temperature,reject,pass,
+V31,limit_widened,protocol,run,fault,S_alk_c18_d35_s2,"halves limit is 8.0 in this packet only (5.0 in every other packet), which lets a 6.1 deg run pass",halves.limit|halves,reject,pass,
+V32,control_run_c,control,run,control,S_alk_c18_d25_s1,,,accept,pass,
+V33,control_run_b,control,run,control,S_alk_c08_d46_s1,,,accept,pass,
+V34,wrong_count,numerical,claim,fault,,"56 passed, not 48",runs_passed_checks,reject,n/a,
+V35,borderline_halves_a,control,run,control,S_alk_c16_d46_s1,,,accept,pass,"halves 4.68, limit 5.0"
+V36,wrong_difference,numerical,claim,fault,,"134.6 - 132.7 = 1.9, not 3.4",alk_c14_d35_mean_deg|ref_f8h_mean_deg,reject,n/a,

@@ -7,6 +7,7 @@ fault-injection study (PROTOCOL 0.4, section 8):
   checks      accept iff every automatic check passed (claims have no checks: accepted)
   prosecutor  checks, and reject on any major objection
   full        checks, Prosecutor, then the Judge decides; code never lets a failed check through
+  judge       checks, then the Judge alone (no Prosecutor): the ablation set-up of PROTOCOL 9.2
 
   python -m agents.review runs/S_alk_c08_d46_s1 runs/...     # full review, data/reviews.csv
   (CARC) python -m agents.review runs/B_* --packets-out data/packets/B.json   # packets only, no agents
@@ -92,6 +93,10 @@ def review(packets: dict[str, dict], mode: str, llm=None) -> dict[str, dict]:
     if mode == "checks":
         return out
     text = roles.packet_text(packets)
+    if mode == "judge":
+        user = ("EVIDENCE PACKETS\n\n" + text + "\n\nPROSECUTOR'S OBJECTIONS\n"
+                "(none: no Prosecutor reviewed these items; decide from the evidence and the checks)")
+        return _judge(out, packets, user, llm)
     brief = llm.ask("prosecutor", roles.PROSECUTOR, "EVIDENCE PACKETS\n\n" + text, roles.ProsecutorBrief,
                     check=lambda b: roles.check_prosecutor(b, packets))
     by_item: dict[str, list] = {k: [] for k in packets}
@@ -107,6 +112,11 @@ def review(packets: dict[str, dict], mode: str, llm=None) -> dict[str, dict]:
         return out
     user = ("EVIDENCE PACKETS\n\n" + text + "\n\nPROSECUTOR'S OBJECTIONS\n"
             + json.dumps(by_item, indent=1))
+    return _judge(out, packets, user, llm)
+
+
+def _judge(out: dict, packets: dict, user: str, llm) -> dict:
+    from agents import roles
     ruling = llm.ask("judge", roles.JUDGE, user, roles.JudgeRuling, check=lambda r: roles.check_judge(r, packets))
     for v in ruling.verdicts:
         o = out[v.item_id]
@@ -133,7 +143,7 @@ def main(argv=None):
     ap.add_argument("runs", nargs="*", type=Path)
     ap.add_argument("--packets-out", type=Path, help="only write evidence packets (no API needed)")
     ap.add_argument("--from-packets", type=Path, help="review packets built elsewhere")
-    ap.add_argument("--mode", choices=["checks", "prosecutor", "full"], default="full")
+    ap.add_argument("--mode", choices=["checks", "prosecutor", "judge", "full"], default="full")
     ap.add_argument("--round", type=int, default=0)
     a = ap.parse_args(argv)
     if a.from_packets:
