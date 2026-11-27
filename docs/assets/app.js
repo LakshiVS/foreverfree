@@ -1,0 +1,743 @@
+// ForeverFree site: hash router + pages. Every number comes from assets/data/site.json,
+// written by `python -m tools.site_export results` (or `carc`, which also exports droplets).
+import { Stage, loadSystem, buildStructure, snapshot } from "./mol.js";
+
+const DATA = "assets/data";
+const REPO = "https://github.com/LakshiVS/foreverfree";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const f1 = (x) => (x == null ? "–" : Number(x).toFixed(1));
+const sgn2 = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2);
+const sgn = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(1);
+
+let S = null;               // site data
+let stage = null;           // active 3D stage
+const cache = new Map();    // loaded trajectories
+
+// ---------- data helpers ----------
+const byId = (id) => S.surfaces.find((s) => s.id === id);
+const f8h = () => S.references.f8h;
+function nameOf(s) {
+  if (s.id === "ref_f8h") return "F8H2 fluorotelomer";
+  if (s.id === "ref_cf3") return "CF3-capped C12";
+  return `C${s.chain} alkyl`;
+}
+function shortOf(s) {
+  if (s.id === "ref_f8h") return "F8H2";
+  if (s.id === "ref_cf3") return "CF3-cap";
+  return `C${s.chain} · ${s.density}`;
+}
+const pfasFree = () => S.surfaces.filter((s) => !s.pfas && s.mean != null).sort((a, b) => b.mean - a.mean);
+const TKEY = { ref_f8h: "f8h", ref_cf3: "cf3", alk_c12_d46: "ch3" };
+const trajName = (liquid, id) => { const n = `${liquid}_${TKEY[id] || id}`; return S.trajectories[n] ? n : null; };
+const oilIds = () => S.surfaces.filter((s) => trajName("oil", s.id)).map((s) => s.id);
+function getTraj(name) {
+  if (!cache.has(name)) cache.set(name, loadSystem(`${DATA}/traj`, name));
+  return cache.get(name);
+}
+// hashes allow letters, digits and hyphens only
+const hid = (id) => id.replace(/_/g, "-");
+const unhid = (h) => S.surfaces.find((s) => hid(s.id) === h)?.id;
+function angleFor(liquid, s) {
+  if (liquid === "water") return s.mean != null ? { mean: s.mean, ci: s.ci, n: s.n } : null;
+  const k = TKEY[s.id];
+  return S.oil && S.oil[k] != null ? { mean: S.oil[k] } : null;
+}
+
+// sequential water ramp for angles 128..135.5 (dark navy -> bright water)
+const RAMP = [[20, 36, 64], [32, 78, 128], [62, 132, 196], [124, 196, 255], [196, 232, 255]];
+function rampColor(v, lo = 128, hi = 135.5) {
+  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo))) * (RAMP.length - 1);
+  const i = Math.min(Math.floor(t), RAMP.length - 2), w = t - i;
+  const c = RAMP[i].map((a, k) => Math.round(a + (RAMP[i + 1][k] - a) * w));
+  return { css: `rgb(${c})`, dark: (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 150 };
+}
+const rampCss = () => `linear-gradient(90deg, ${RAMP.map((c) => `rgb(${c})`).join(",")})`;
+
+// ---------- tooltip ----------
+const tip = document.createElement("div");
+tip.className = "tip";
+document.body.appendChild(tip);
+function showTip(e, html) {
+  tip.innerHTML = html;
+  tip.classList.add("on");
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = `${x}px`; tip.style.top = `${y}px`;
+}
+const hideTip = () => tip.classList.remove("on");
+function bindTips(root) {
+  root.querySelectorAll("[data-tip]").forEach((el) => {
+    el.addEventListener("pointermove", (e) => showTip(e, el.dataset.tip));
+    el.addEventListener("pointerleave", hideTip);
+  });
+}
+
+// ---------- router ----------
+const routes = { home, about, explore, results };
+let depth = 0;   // pages visited inside the site, for the back button
+let lastPage = null;
+function route() {
+  hideTip();
+  if (stage) { stage.dispose(); stage = null; }
+  const h = (location.hash || "#home").slice(1);
+  const main = $("#main");
+  // old links (#view-a-vs-b[-oil]) open the coating page of the first surface
+  const legacy = h.startsWith("view-") ? `coat-${h.slice(5).split("-vs-")[0].replace(/-oil$/, "")}${h.endsWith("-oil") ? "-oil" : ""}` : null;
+  const hh = legacy || h;
+  const page = hh.startsWith("coat-") ? "coat" : routes[hh] ? hh : "home";
+  const fn = page === "coat" ? (el) => coating(el, hh.slice(5)) : routes[page];
+  const samePage = page === "coat" && lastPage === "coat";
+  lastPage = page;
+  main.innerHTML = "";
+  const v = document.createElement("div");
+  v.className = samePage ? "view" : "view enter";
+  main.appendChild(v);
+  fn(v);
+  document.querySelectorAll(".nav-links a").forEach((a) => {
+    const target = a.getAttribute("href").slice(1);
+    if (target === page || (page === "coat" && target === "explore")) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  $("#back").hidden = page === "home";
+  if (!samePage) window.scrollTo(0, 0);
+}
+function goBack() {
+  if (depth > 1) { depth -= 2; history.back(); }
+  else location.hash = "#home";
+}
+
+// ---------- home ----------
+function home(v) {
+  const best = pfasFree()[0], F = f8h();
+  const oilGap = S.oil.f8h - S.oil.ch3;
+  const ver = S.verification.setups.full;
+  v.innerHTML = `
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas" aria-label="Water droplets settling on a PFAS-free (left) and a fluorinated (right) coating"></canvas>
+    <div class="hero-labels" id="heroLabels"></div>
+    <div class="hero-copy reveal">
+      <span class="eyebrow">All-atom molecular dynamics</span>
+      <h1>Can a coating <span class="w">without</span> PFAS repel water like one <span class="f">with</span> it?</h1>
+      <div class="stats">
+        <div class="stat f"><b>${f1(F.mean)}°</b><span>fluorinated F8H2</span></div>
+        <div class="stat w"><b>${f1(best.mean)}°</b><span>best PFAS-free, ${esc(shortOf(best))}/nm²</span></div>
+        <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>coatings simulated</span></div>
+      </div>
+      <div class="cta"><a class="btn primary" href="#explore">Explore surfaces ${arrow()}</a></div>
+    </div>
+    <div class="hero-tag">Real simulation frames · left PFAS-free C12 · right fluorinated F8H2</div>
+  </section>
+  <section class="findings-wrap">
+    <h2>Results</h2>
+    <div class="findings">
+    <a class="finding" href="#results-water">
+      <span class="k">Water</span><span class="big num" style="color:var(--water)">${f1(F.mean - best.mean)}°</span>
+      <p>Gap between the best PFAS-free coating and the fluorinated one.</p>
+    </a>
+    <a class="finding" href="#results-oil">
+      <span class="k">Oil</span><span class="big num" style="color:var(--oil)">${sgn(oilGap)}°</span>
+      <p>Fluorine still wins on hexadecane, matching experiment.</p>
+    </a>
+    <a class="finding" href="#results-checks">
+      <span class="k">Checks</span><span class="big num" style="color:var(--fluor)">${Math.round(ver.detection_rate * S.verification.n_faults)}/${S.verification.n_faults}</span>
+      <p>Planted faults caught by the AI reviewers, with no false alarms.</p>
+    </a>
+    </div>
+  </section>`;
+  const st = (stage = new Stage($("#heroCanvas", v), { controls: false, images: 1 }));
+  Promise.all([getTraj("water_ch3"), getTraj("water_f8h")]).then(([a, b]) => {
+    if (stage !== st) return;
+    const ox = a.meta.box[0] / 2 + 8;
+    st.add(a, { offsetX: -ox });
+    st.add(b, { offsetX: ox });
+    st.shift = innerWidth > 900 ? 0.24 : 0;
+    st.frameView("persp");
+    const base = st.camera.position.clone(), target = st.target.clone();
+    const n = Math.min(a.frames, b.frames) - 1;
+    const labels = $("#heroLabels", v);
+    labels.innerHTML = [["PFAS-free C12", a, "w"], ["Fluorinated F8H2", b, "f"]].map(([t, s, c]) =>
+      `<div class="hlabel ${c}"><b>${f1(s.meta.angle.deg)}°</b><span>${t}</span></div>`).join("");
+    const els = [...labels.children];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { st.setFrame(n); st.drawAngles(true); els.forEach((e) => e.classList.add("on")); }
+    // pointer parallax
+    let px = 0, py = 0, tx = 0, ty = 0;
+    $("#hero", v).addEventListener("pointermove", (e) => { tx = (e.clientX / innerWidth - 0.5) * 2; ty = (e.clientY / innerHeight - 0.5) * 2; });
+    const SETTLE = 6500, HOLD = 9000, CYCLE = SETTLE + HOLD;
+    let t0 = performance.now(), shown = false;
+    st.onTick = (t) => {
+      px += (tx - px) * 0.04; py += (ty - py) * 0.04;
+      st.camera.position.set(base.x + px * 22, base.y - py * 14, base.z);
+      st.camera.lookAt(target);
+      st.dirty = true;
+      if (reduce) return placeHero();
+      const el = (t - t0) % CYCLE;
+      if (el < SETTLE) {
+        if (shown) { st.drawAngles(false); els.forEach((e) => e.classList.remove("on")); shown = false; }
+        const k = el / SETTLE, ease = 1 - Math.pow(1 - k, 2.2);
+        st.setFrame(ease * n);
+      } else {
+        st.setFrame(n - 6 + ((el - SETTLE) / 1500) % 6);
+        if (!shown) { st.drawAngles(true); els.forEach((e) => e.classList.add("on")); shown = true; }
+      }
+      placeHero();
+    };
+    function placeHero() {
+      st.systems.forEach((s, i) => {
+        const m = s.sys.meta.angle, p = st.project(s.offsetX + m.centre_x, m.centre_z + m.radius + 16, 0);
+        els[i].style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
+      });
+    }
+  }).catch(() => {});
+}
+const arrow = () => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`;
+
+// ---------- names, formulas, skeletal structures ----------
+const ALKYL = { 6: "Hexyl", 8: "Octyl", 10: "Decyl", 12: "Dodecyl", 14: "Tetradecyl", 16: "Hexadecyl", 18: "Octadecyl" };
+const SUB = "₀₁₂₃₄₅₆₇₈₉";
+const sub = (n) => String(n).split("").map((d) => SUB[+d]).join("");
+function titleOf(s) {
+  if (s.id === "ref_f8h") return "Fluorotelomer F8H2";
+  if (s.id === "ref_cf3") return "CF₃-capped dodecyl";
+  return `${ALKYL[s.chain] || `C${s.chain}`} · C${s.chain}`;
+}
+function formulaOf(s) {
+  if (s.id === "ref_f8h") return `CF₃(CF₂)${sub(s.n_fluoro - 1)}(CH₂)${sub(s.chain - s.n_fluoro)}–`;
+  if (s.id === "ref_cf3") return `CF₃(CH₂)${sub(s.chain - 1)}–`;
+  return `CH₃(CH₂)${sub(s.chain - 1)}–`;
+}
+// skeletal (zig-zag) formula; fluorinated carbons drawn with their F atoms
+function skeletal(s, w = 420, h = 92) {
+  const n = s.chain, nf = s.n_fluoro, step = Math.min(30, (w - 70) / (n - 1)), x0 = 34, yU = 34, yD = 58;
+  const pts = [...Array(n)].map((_, k) => [x0 + k * step, k % 2 ? yU : yD]);
+  let g = `<polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="#9aa7bd" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  // bond to the surface on the left
+  g += `<line x1="${x0 - 22}" y1="${yD}" x2="${x0}" y2="${yD}" stroke="#5d6b86" stroke-width="2" stroke-dasharray="3 3"/>`;
+  pts.forEach(([x, y], k) => {
+    if (k >= n - nf) {
+      const up = y === yU, d = up ? -14 : 14;
+      const fl = (dx, dy) => `<line x1="${x}" y1="${y}" x2="${x + dx}" y2="${y + dy}" stroke="#a6e36b" stroke-width="1.6"/><text x="${x + dx * 1.45}" y="${y + dy * 1.45 + 4}" fill="#a6e36b" font-size="10" text-anchor="middle" font-family="IBM Plex Mono">F</text>`;
+      g += fl(-6, d) + fl(6, d);
+      if (k === n - 1) g += fl(13, 0);
+    }
+  });
+  const [lx, ly] = pts[n - 1];
+  if (!nf) g += `<text x="${lx + 8}" y="${ly + 4}" fill="#d3dbea" font-size="11" font-family="IBM Plex Mono">CH₃</text>`;
+  return `<svg class="skeletal" viewBox="0 0 ${w} ${h}" role="img" aria-label="Structure ${esc(formulaOf(s))}">${g}</svg>`;
+}
+function statusOf(s) {
+  if (s.mean == null) return { t: "set-up failure · no result", c: "bad" };
+  if (s.finalist) return { t: "finalist · oil running", c: "run" };
+  if (s.pfas) return { t: "reference", c: "ref" };
+  return { t: "done", c: "ok" };
+}
+
+// ---------- explore: gallery of glass cards ----------
+let galleryFilter = "all";
+function explore(v) {
+  const F = f8h();
+  const cands = S.surfaces.filter((s) => s.family === "alkyl").sort((a, b) => (b.mean ?? -1) - (a.mean ?? -1));
+  const refs = ["ref_f8h", "ref_cf3"].map(byId);
+  const dens = ["all", "4.6", "3.5", "2.5"];
+  v.innerHTML = `<div class="gallery-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="page gallery-page">
+    <div class="page-head"><span class="eyebrow">${cands.length} PFAS-free coatings</span><h1>Explore</h1></div>
+    <div class="filters" role="group" aria-label="Packing density">
+      ${dens.map((d) => `<button type="button" data-d="${d}" aria-pressed="${galleryFilter === d}">${d === "all" ? "All" : `${d} chains/nm²`}</button>`).join("")}
+      <span class="filters-note">Best water repellency first</span>
+    </div>
+    <div class="cards" id="cards">${cands.map((s, i) => cardHtml(s, i, F)).join("")}</div>
+    <h3 class="sub-h" style="margin-top:56px">Fluorinated references</h3>
+    <div class="cards">${refs.map((s, i) => cardHtml(s, i, F)).join("")}</div>
+  </div>`;
+  const apply = () => v.querySelectorAll("#cards .card-g").forEach((c) => (c.hidden = galleryFilter !== "all" && c.dataset.d !== galleryFilter));
+  v.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
+    galleryFilter = b.dataset.d;
+    v.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    apply();
+  }));
+  apply();
+  paintCards(v);
+}
+function cardHtml(s, i, F) {
+  const st = statusOf(s), d = s.mean != null ? s.mean - F.mean : null;
+  const tag = s.mean == null ? "div" : "a";
+  return `<${tag} class="card-g" ${tag === "a" ? `href="#${chash(s.id)}"` : ""} data-id="${s.id}" data-d="${s.density}" style="--i:${i}">
+    <div class="pic"><img alt="" data-id="${s.id}"><span class="pill ${st.c}">${st.t}</span>
+      ${s.mean != null ? `<span class="pic-ang num">${f1(s.mean)}°</span>` : ""}</div>
+    <div class="card-body">
+      <h3>${esc(titleOf(s))}</h3>
+      <span class="formula">${formulaOf(s)}</span>
+      <span class="meta">${s.density} chains/nm²${d != null && s.id !== "ref_f8h" ? ` · ${sgn(d)}° vs F8H2` : ""}</span>
+    </div>
+  </${tag}>`;
+}
+// card pictures: the settled droplet where its frame is exported, else the starting chains
+const picCache = new Map();
+function paintCards(v) {
+  const imgs = [...v.querySelectorAll(".pic img")];
+  const queue = [];
+  let busy = false;
+  const next = async () => {
+    if (busy || !queue.length) return;
+    busy = true;
+    const img = queue.shift(), id = img.dataset.id;
+    try {
+      if (!picCache.has(id)) {
+        const s = byId(id), t = trajName("water", id);
+        const sys = t ? await loadSystem(`${DATA}/thumb`, t).catch(() => null) : null;
+        picCache.set(id, snapshot(sys || buildStructure(s.chain, s.density, s.n_fluoro)));
+      }
+      img.src = picCache.get(id);
+      img.classList.add("on");
+    } catch {}
+    busy = false;
+    requestAnimationFrame(next);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); next(); }
+  }), { rootMargin: "200px" });
+  imgs.forEach((img) => io.observe(img));
+}
+
+// ---------- coating page: this coating vs F8H2, water or oil ----------
+function chash(id, liquid = "water") { return `coat-${hid(id)}${liquid === "oil" ? "-oil" : ""}`; }
+const vhash = (id) => chash(id);
+const VSTATE = { mode: "both", fit: true, images: true, surface: false, spin: false, cut: 100 };
+async function coating(v, h) {
+  const liquid = h.endsWith("-oil") ? "oil" : "water";
+  const id = unhid(liquid === "oil" ? h.slice(0, -4) : h) || "alk_c12_d46";
+  const s = byId(id), F = byId("ref_f8h");
+  const isRef = id === "ref_f8h";
+  const other = isRef ? byId("alk_c12_d46") : F;
+  const myTraj = trajName(liquid, id), otherTraj = trajName(liquid, other.id);
+  const list = [...S.surfaces.filter((x) => x.family === "alkyl" && x.mean != null).sort((a, b) => b.mean - a.mean), byId("ref_f8h"), byId("ref_cf3")];
+  const k = list.findIndex((x) => x.id === id), prev = list[(k - 1 + list.length) % list.length], next = list[(k + 1) % list.length];
+  const a = angleFor(liquid, s), ao = angleFor(liquid, other);
+  const pilot = liquid === "oil" && [myTraj, otherTraj].some((t) => t && S.trajectories[t].pilot);
+  const noOil = liquid === "oil" && !myTraj && !["alk_c12_d46", "ref_f8h"].includes(id);
+  const st = statusOf(s), rank = pfasFree().findIndex((x) => x.id === id) + 1;
+
+  v.innerHTML = `<div class="coat">
+    <header class="coat-head">
+      <div class="coat-title">
+        <span class="pill ${st.c}">${st.t}</span>
+        <h1>${esc(titleOf(s))}</h1>
+        <span class="formula big">${formulaOf(s)} <em>· ${s.density} chains/nm²</em></span>
+      </div>
+      ${skeletal(s)}
+      <div class="coat-stats">
+        <div><b class="num">${s.mean != null ? f1(s.mean) + "°" : "–"}</b><span>water${s.n ? ` · ${s.n} seeds` : ""}</span></div>
+        ${!isRef && s.mean != null ? `<div><b class="num">${sgn(s.mean - F.mean)}°</b><span>vs F8H2${s.confirm?.ref_f8h ? ` · 95% CI ${sgn(s.confirm.ref_f8h.ci[0])} to ${sgn(s.confirm.ref_f8h.ci[1])} · ${s.confirm.ref_f8h.resolved ? "resolved" : "not resolved"}` : ""}</span></div>` : ""}
+        ${rank ? `<div><b class="num">${rank}<small>/${pfasFree().length}</small></b><span>PFAS-free rank</span></div>` : ""}
+      </div>
+    </header>
+    <div class="tabs" role="tablist">
+      <a role="tab" href="#${chash(id, "water")}" aria-selected="${liquid === "water"}" class="w">Water</a>
+      <a role="tab" href="#${chash(id, "oil")}" aria-selected="${liquid === "oil"}" class="o">Oil</a>
+    </div>
+    <div class="coat-main">
+      <div class="stage" id="stageBox">
+        <canvas id="molCanvas" aria-label="3D view of ${esc(titleOf(s))} and ${esc(titleOf(other))} with ${liquid}"></canvas>
+        <div class="stage-labels" id="stageLabels"></div>
+        <div class="loading" id="loading">Loading…</div>
+        ${noOil ? `<div class="empty-oil"><b>Oil was not simulated on this coating.</b><span>${s.finalist ? "Its oil runs are on the cluster now." : "Oil runs cover the three finalists and the references."}</span>
+          <a class="btn" href="#${chash("alk_c12_d46", "oil")}">See oil on C12 vs F8H2</a></div>` : ""}
+        ${pilot ? `<div class="stage-note">Oil frames come from the 1-ns pilot run before the oil correction; the angles shown are the corrected ones.</div>` : ""}
+        ${liquid === "water" && !myTraj ? `<div class="stage-note">Droplet frames for this coating are still on the cluster, so only its chains are shown.</div>` : ""}
+        <div class="timeline" id="timeline" hidden>
+          <button type="button" class="play" id="play" aria-label="Play">${playIcon(true)}</button>
+          <div class="tl"><span class="phase" id="phase">settling</span><input type="range" id="time" min="0" max="1000" value="1000" aria-label="Simulation time"></div>
+          <span class="t num" id="tlabel"></span>
+        </div>
+      </div>
+      <aside class="ctrl">
+        <div class="ctrl-group">
+          <span class="ctrl-k">Show</span>
+          <div class="seg3" role="group" aria-label="Surfaces">
+            <button type="button" data-m="both">Side by side</button>
+            <button type="button" data-m="mine">${esc(shortOf(s))}</button>
+            <button type="button" data-m="other">${esc(shortOf(other))}</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label class="toggle" for="optSurface">Liquid as smooth surface <input type="checkbox" id="optSurface"></label>
+          <label class="toggle" for="optAngle">Contact-angle fit <input type="checkbox" id="optAngle"></label>
+          <label class="toggle" for="optImages">Periodic copies <input type="checkbox" id="optImages"></label>
+          <label class="toggle" for="optSpin">Turntable <input type="checkbox" id="optSpin"></label>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-k">Cutaway</span>
+          <input type="range" id="cut" min="0" max="100" value="${VSTATE.cut}" aria-label="Cutaway depth">
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-k">Camera</span>
+          <div class="cams"><button type="button" class="btn sm" id="camSide">Side (angle)</button><button type="button" class="btn sm" id="camPersp">Three-quarter</button></div>
+        </div>
+        <div class="legend3">
+          <span><i style="background:#86c9ff"></i>water O</span>${liquid === "oil" ? `<span><i style="background:#f0b35a"></i>oil C</span>` : ""}
+          <span><i style="background:#8592ab"></i>chain C</span><span><i style="background:#a6e36b"></i>F</span>
+        </div>
+        <div class="stepper"><a href="#${chash(prev.id, liquid)}">← ${esc(shortOf(prev))}</a><a href="#${chash(next.id, liquid)}">${esc(shortOf(next))} →</a></div>
+      </aside>
+    </div>
+  </div>`;
+
+  // controls reflect the remembered state
+  $("#optSurface", v).checked = VSTATE.surface;
+  $("#optAngle", v).checked = VSTATE.fit && !pilot;
+  $("#optImages", v).checked = VSTATE.images;
+  $("#optSpin", v).checked = VSTATE.spin;
+  const segBtns = [...v.querySelectorAll(".seg3 button")];
+  const setSeg = () => segBtns.forEach((b) => b.setAttribute("aria-pressed", b.dataset.m === VSTATE.mode));
+  setSeg();
+
+  const sp = (stage = new Stage($("#molCanvas", v), { images: VSTATE.images ? 1 : 0 }));
+  const load = (sid, t) => t ? getTraj(t) : liquid === "water" ? Promise.resolve(buildStructure(byId(sid).chain, byId(sid).density, byId(sid).n_fluoro)) : Promise.resolve(null);
+  let sysMine = null, sysOther = null;
+  try { [sysMine, sysOther] = await Promise.all([load(id, myTraj), load(other.id, otherTraj)]); } catch {}
+  if (stage !== sp) return;
+  if (noOil) { sysMine = null; sysOther = null; }
+  const labelsEl = $("#stageLabels", v);
+  let frac = 1, playing = false, last = 0, view = "side";
+  const timeEl = $("#time", v), tl = $("#tlabel", v), playBtn = $("#play", v), phase = $("#phase", v);
+  function build() {
+    sp.clear();
+    const pick = VSTATE.mode === "mine" ? [[sysMine, s, a]] : VSTATE.mode === "other" ? [[sysOther, other, ao]] : [[sysMine, s, a], [sysOther, other, ao]];
+    const show = pick.filter(([x]) => x);
+    const w = Math.max(...show.map(([x]) => x.meta.box[0]), 1);
+    show.forEach(([x], i) => sp.add(x, { offsetX: show.length === 2 ? (i ? 1 : -1) * (w / 2 + 6) : 0 }));
+    labelsEl.innerHTML = show.map(([, ss, aa]) => `<div class="slabel ${ss.pfas ? "f" : "w"}"><span>${esc(shortOf(ss))}</span><b class="num">${aa ? f1(aa.mean) + "°" : ""}</b></div>`).join("");
+    sp.setImages(VSTATE.images ? 1 : 0);
+    sp.setCut(VSTATE.cut / 100);
+    sp.setSurface(VSTATE.surface);
+    sp.drawAngles($("#optAngle", v).checked);
+    sp.frameView(sp.systems.every((e) => e.sys.static) ? "persp" : view);
+    apply();
+    const tlSys = timeline();
+    $("#timeline", v).hidden = !tlSys;
+    $("#loading", v).hidden = true;
+  }
+  const timeline = () => sp.systems.map((e) => e.sys).filter((x) => !x.static && x.frames > 2).sort((p, q) => q.frames - p.frames)[0];
+  function apply() {
+    for (const e of sp.systems) if (!e.sys.static) sp.setPositions(e, frac * (e.sys.frames - 1));
+    const t = timeline();
+    if (!t) return;
+    const ps = t.meta.times_ps[Math.round(frac * (t.frames - 1))];
+    tl.textContent = `${Math.round(ps)} ps`;
+    phase.textContent = ps < t.meta.t_equil_ps ? "settling" : "measuring the angle";
+  }
+  build();
+  const lab = () => [...labelsEl.children];
+  sp.onTick = (t) => {
+    if (playing) {
+      frac += ((t - last) / 1000) / 8;
+      if (frac >= 1) { frac = 1; playing = false; playBtn.innerHTML = playIcon(true); }
+      apply(); timeEl.value = frac * 1000;
+    }
+    last = t;
+    const L = lab();
+    sp.systems.forEach((e, i) => {
+      if (!L[i]) return;
+      const m = e.sys.meta, top = m.angle ? m.angle.centre_z + m.angle.radius + 10 : 34;
+      const p = sp.project(e.offsetX + (m.angle ? m.angle.centre_x : 0), top, 0);
+      L[i].style.transform = `translate(${p.x}px, ${p.y}px) translate(-50%, -100%)`;
+    });
+  };
+  playBtn.addEventListener("click", () => {
+    if (!playing && frac >= 1) frac = 0;
+    playing = !playing; playBtn.innerHTML = playIcon(!playing);
+    playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+  });
+  timeEl.addEventListener("input", () => { playing = false; playBtn.innerHTML = playIcon(true); frac = timeEl.value / 1000; apply(); });
+  segBtns.forEach((b) => b.addEventListener("click", () => { VSTATE.mode = b.dataset.m; setSeg(); build(); }));
+  $("#optSurface", v).addEventListener("change", (e) => { VSTATE.surface = e.target.checked; sp.setSurface(VSTATE.surface); });
+  $("#optAngle", v).addEventListener("change", (e) => { VSTATE.fit = e.target.checked; sp.drawAngles(VSTATE.fit); });
+  $("#optImages", v).addEventListener("change", (e) => { VSTATE.images = e.target.checked; sp.setImages(VSTATE.images ? 1 : 0); sp.setCut(VSTATE.cut / 100); sp.drawAngles($("#optAngle", v).checked); });
+  const spin = (on) => { sp.controls.autoRotate = on; sp.controls.autoRotateSpeed = 0.8; };
+  spin(VSTATE.spin);
+  $("#optSpin", v).addEventListener("change", (e) => { VSTATE.spin = e.target.checked; spin(VSTATE.spin); });
+  $("#cut", v).addEventListener("input", (e) => { VSTATE.cut = +e.target.value; sp.setCut(VSTATE.cut / 100); });
+  $("#camSide", v).addEventListener("click", () => { view = "side"; sp.frameView("side"); });
+  $("#camPersp", v).addEventListener("click", () => { view = "persp"; sp.frameView("persp"); });
+}
+const playIcon = (play) => play
+  ? `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>`
+  : `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>`;
+
+// ---------- design-map tiles (Results page) ----------
+function chainGlyph(chain, density, fluoro) {
+  const n = Math.round(density * 1.4), h = 4 + chain * 1.1;
+  let p = "";
+  for (let i = 0; i < n; i++) {
+    const x = 3 + (i * 24) / Math.max(1, n - 1);
+    p += `<line x1="${x}" y1="24" x2="${x}" y2="${24 - h}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
+    if (fluoro) p += `<line x1="${x}" y1="${24 - h}" x2="${x}" y2="${24 - h + Math.min(h, fluoro * 1.1 + 1)}" stroke="var(--fluor)" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
+  return `<svg class="glyph" viewBox="0 0 30 24" aria-hidden="true">${p}</svg>`;
+}
+function tileHtml(s, i) {
+  if (s.mean == null)
+    return `<div class="tile empty" style="--i:${i}" aria-label="${esc(shortOf(s))}: no result"><span class="d">${esc(shortOf(s))}</span><span class="d">set-up failure</span></div>`;
+  const col = rampColor(s.mean), d = s.mean - f8h().mean;
+  const fg = col.dark ? "#04101e" : "var(--ink)", sub = col.dark ? "rgba(4,16,30,.7)" : "var(--muted)";
+  return `<a class="tile" href="#${vhash(s.id)}" style="--i:${i};background:${col.css};color:${fg}"
+    data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>${f1(s.mean)}° <span class=m>[${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}</span><br>${sgn(d)}° vs F8H2<br><span class=m>Click to compare with F8H2 in 3D</span>">
+    <span class="d" style="color:${sub}">${esc(shortOf(s))}</span>
+    <span class="ang">${f1(s.mean)}°</span>
+    <span class="d" style="color:${sub}">${sgn(d)}${s.finalist ? " · finalist" : ""}${s.id === "alk_c12_d46" ? " · ref" : ""}</span>
+    ${chainGlyph(s.chain, s.density, 0)}
+  </a>`;
+}
+function matrixHtml() {
+  const chains = [6, 8, 10, 12, 14, 16, 18], dens = [4.6, 3.5, 2.5];
+  let h = `<div class="matrix"><div class="axis-corner">chains/nm² ↓ · carbons →</div>${chains.map((c) => `<div class="axis-t">C${c}</div>`).join("")}`;
+  let i = 0;
+  for (const d of dens) {
+    h += `<div class="axis-l">${d}</div>`;
+    for (const c of chains) {
+      const s = S.surfaces.find((x) => x.family === "alkyl" && x.chain === c && x.density === d);
+      h += s ? tileHtml(s, i++) : `<div></div>`;
+    }
+  }
+  return h + `</div>`;
+}
+function scaleHtml() {
+  const lo = 128, hi = 135.5, F = f8h().mean;
+  return `<div class="scale"><span>${lo}°</span><span class="bar" style="background:${rampCss()}">
+    <span class="tick" style="left:calc(${((F - lo) / (hi - lo)) * 100}% - 1px)" title="F8H2"></span></span><span>${hi}°</span>
+    <span style="color:var(--fluor)">▏F8H2 ${f1(F)}°</span></div>`;
+}
+// ---------- results ----------
+function results(v) {
+  v.innerHTML = `<div class="page">
+    <div class="page-head"><span class="eyebrow">Results</span><h1>What the simulations show</h1></div>
+    <section class="rsec" id="results-water"></section>
+    <section class="rsec" id="results-map"></section>
+    <section class="rsec" id="results-oil"></section>
+    <section class="rsec" id="results-why"></section>
+    <section class="rsec" id="results-checks"></section>
+  </div>`;
+  rankingSec($("#results-water", v));
+  mapSec($("#results-map", v));
+  expSec($("#results-oil", v));
+  densitySec($("#results-why", v));
+  checksSec($("#results-checks", v));
+  bindTips(v);
+  let want = null;
+  try { want = sessionStorage.getItem("ff-anchor"); sessionStorage.removeItem("ff-anchor"); } catch {}
+  if (want) requestAnimationFrame(() => $(`#${want}`, v)?.scrollIntoView({ behavior: "smooth" }));
+}
+function table(head, rows) {
+  return `<details><summary>Table</summary><div style="overflow-x:auto"><table><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div></details>`;
+}
+function rankingSec(el) {
+  const rows = S.surfaces.filter((s) => s.mean != null && s.id !== "ref_f8h").sort((a, b) => b.mean - a.mean);
+  const F = f8h(), lo = 118, hi = 146, W = 760, rh = 24, top = 30, left = 150, right = 24;
+  const H = top + rows.length * rh + 34, x = (a) => left + ((a - lo) / (hi - lo)) * (W - left - right);
+  const cx = (a) => Math.max(left, Math.min(W - right, x(a)));
+  let g = `<rect x="${x(F.ci[0])}" y="${top - 8}" width="${x(F.ci[1]) - x(F.ci[0])}" height="${rows.length * rh + 8}" fill="var(--fluor)" opacity=".1" rx="4"/>
+    <line x1="${x(F.mean)}" x2="${x(F.mean)}" y1="${top - 12}" y2="${top + rows.length * rh}" stroke="var(--fluor)" stroke-width="2"/>
+    <text x="${x(F.mean)}" y="${top - 16}" text-anchor="middle" style="fill:var(--fluor)">F8H2 ${f1(F.mean)}°</text>`;
+  for (let t = 120; t <= 145; t += 5) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 4}" y2="${top + rows.length * rh}" stroke="var(--line)"/><text x="${x(t)}" y="${H - 10}" text-anchor="middle">${t}°</text>`;
+  rows.forEach((s, i) => {
+    const y = top + i * rh + rh / 2, c = s.pfas ? "var(--fluor)" : "var(--water)";
+    const clipped = s.ci[0] < lo || s.ci[1] > hi;
+    g += `<text class="lbl" x="${left - 12}" y="${y + 4}" text-anchor="end">${esc(s.pfas ? nameOf(s) : `C${s.chain} · ${s.density}/nm²`)}${s.id === "alk_c12_d46" ? " (ref)" : ""}</text>
+      <line x1="${cx(s.ci[0])}" x2="${cx(s.ci[1])}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" stroke-linecap="round" opacity="${clipped ? 0.5 : 0.85}"/>
+      <circle cx="${x(s.mean)}" cy="${y}" r="${s.finalist ? 6 : 4.5}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>
+      ${s.finalist ? `<circle cx="${x(s.mean)}" cy="${y}" r="10" fill="none" stroke="var(--mark)" stroke-width="1.5"/>` : ""}
+      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${esc(nameOf(s))}</b>, ${s.density}/nm²<br>${f1(s.mean)}° [${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}<br><span class=m>${sgn(s.mean - F.mean)}° vs F8H2${s.finalist ? " · finalist" : ""}</span>" onclick="location.hash='${vhash(s.id)}'"/>`;
+  });
+  el.innerHTML = `<header><span class="eyebrow">Water</span><h2>Every PFAS-free coating lands just below fluorinated</h2>
+    <p>Mean and 95% CI over independent seeds. Ringed: finalists getting extra seeds. Click a row to open it in 3D.</p></header>
+    <div class="legend"><span><i style="background:var(--water)"></i>PFAS-free</span><span><i style="background:var(--fluor)"></i>fluorinated</span><span><i style="border:1.5px solid var(--mark);background:none"></i>finalist</span></div>
+    <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ranking of water contact angles">${g}</svg></div>
+    ${table(["Surface", "Mean °", "95% CI", "Seeds"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n]))}`;
+}
+function mapSec(el) {
+  const t = S.trends || {};
+  const pc = t["per carbon"], pd = t["per chain/nm2"];
+  el.innerHTML = `<header><span class="eyebrow">Design map</span><h2>Shorter, looser chains repel slightly better</h2>
+    <p>Same data by chain length and packing density. Trends are exploratory fits over all seeds.</p></header>
+    ${pc && pd ? `<div class="chips">
+      <div class="chip"><b class="num">${sgn2(pc.estimate)}°</b><span>per extra carbon · 95% CI ${sgn2(pc.ci95[0])} to ${sgn2(pc.ci95[1])}</span></div>
+      <div class="chip"><b class="num">${sgn2(pd.estimate)}°</b><span>per chain/nm² · 95% CI ${sgn2(pd.ci95[0])} to ${sgn2(pd.ci95[1])}</span></div></div>` : ""}
+    <div class="matrix-wrap">${matrixHtml()}</div>${scaleHtml()}`;
+}
+function expSec(el) {
+  const E = S.experiment, R = S.references, O = S.oil;
+  const panel = (rows, lo, hi, step, label) => {
+    const W = 520, rh = 44, top = 18, left = 96, right = 34, H = top + rows.length * rh + 30;
+    const x = (a) => left + ((a - lo) / (hi - lo)) * (W - left - right);
+    let g = "";
+    for (let t = lo; t <= hi; t += step) g += `<line x1="${x(t)}" x2="${x(t)}" y1="${top - 6}" y2="${top + rows.length * rh}" stroke="var(--line)"/><text x="${x(t)}" y="${H - 8}" text-anchor="middle">${t}°</text>`;
+    rows.forEach((r, i) => {
+      const y = top + i * rh + rh / 2;
+      g += `<text class="lbl" x="${left - 12}" y="${y + 4}" text-anchor="end">${r.name}</text>
+        <rect x="${(x(r.exp[0]) + x(r.exp[1])) / 2 - Math.max(x(r.exp[1]) - x(r.exp[0]) + 6, 14) / 2}" y="${y - 9}" width="${Math.max(x(r.exp[1]) - x(r.exp[0]) + 6, 14)}" height="18" rx="5" fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".7"/>`;
+      if (r.before != null) g += `<line x1="${x(r.before)}" x2="${x(r.model)}" y1="${y}" y2="${y}" stroke="var(--faint)" stroke-dasharray="3 3"/><circle cx="${x(r.before)}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--faint)" stroke-width="2"/>`;
+      if (r.ci) g += `<line x1="${x(r.ci[0])}" x2="${x(r.ci[1])}" y1="${y}" y2="${y}" stroke="${r.color}" stroke-width="2"/>`;
+      g += `<circle cx="${x(r.model)}" cy="${y}" r="6" fill="${r.color}" stroke="var(--bg)" stroke-width="2"/>
+        <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${r.name}</b><br>model ${f1(r.model)}°${r.before != null ? ` <span class=m>(before correction ${f1(r.before)}°)</span>` : ""}<br>experiment ${r.exp[0]}${r.exp[1] !== r.exp[0] ? "–" + r.exp[1] : ""}°"/>`;
+    });
+    return `<div class="card"><h3>${label}</h3><div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${g}</svg></div></div>`;
+  };
+  const water = [
+    { name: "CH3", model: R.ch3.mean, ci: R.ch3.ci, exp: E.water.ch3, color: "var(--water)" },
+    { name: "CF3-cap", model: R.cf3.mean, ci: R.cf3.ci, exp: E.water.cf3, color: "var(--fluor)" },
+    { name: "F8H2", model: R.f8h.mean, ci: R.f8h.ci, exp: E.water.f8h, color: "var(--fluor)" }];
+  const oil = [
+    { name: "CH3", model: O.ch3, before: O.before.ch3, exp: E.oil.ch3, color: "var(--oil)" },
+    { name: "F8H2", model: O.f8h, before: O.before.f8h, exp: E.oil.f8h, color: "var(--oil)" }];
+  el.innerHTML = `<header><span class="eyebrow">Model vs experiment</span><h2>Oil now matches experiment; water runs about 15° high</h2>
+    <p>Only differences between surfaces are compared, so a shared offset cancels. The oil model needed one literature correction to the fluorine–hydrocarbon attraction (×${O.hf_scale}).</p></header>
+    <div class="legend"><span><i style="background:var(--water)"></i>model, PFAS-free</span><span><i style="background:var(--fluor)"></i>model, fluorinated</span><span><i style="background:var(--oil)"></i>model, oil</span><span><i style="border:1.5px solid var(--faint);background:none"></i>oil before correction</span><span><i style="border:1.5px solid var(--ink);border-radius:3px;background:none"></i>experiment</span></div>
+    <div class="grid2">${panel(water, 100, 140, 10, "Water")}${panel(oil, 40, 90, 10, "Hexadecane (oil)")}</div>
+    ${table(["Liquid", "Surface", "Model °", "Experiment °"], [...water.map((r) => ["water", r.name, f1(r.model), r.exp.join("–")]), ...oil.map((r) => ["oil", r.name, f1(r.model), r.exp.join("–")])])}`;
+}
+function densitySec(el) {
+  const D = S.density;
+  if (!D || !D.z) { el.hidden = true; return; }
+  const W = 760, H = 300, l = 48, r = 20, t = 16, b = 36;
+  const zlo = D.z[0], zhi = D.z[D.z.length - 1], ymax = 1.6;
+  const x = (z) => l + ((z - zlo) / (zhi - zlo)) * (W - l - r), y = (v) => t + (1 - v / ymax) * (H - t - b);
+  const lines = [["ch3", "var(--water)", "", "CH3 (PFAS-free)"], ["f8h", "var(--fluor)", "", "F8H2"], ["cf3", "var(--fluor)", "5 4", "CF3-cap"]];
+  let g = "";
+  for (let v = 0; v <= 1.5; v += 0.5) g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`;
+  for (let z = Math.ceil(zlo / 2) * 2; z <= zhi; z += 4) g += `<text x="${x(z)}" y="${H - 12}" text-anchor="middle">${z} Å</text>`;
+  g += `<line x1="${l}" x2="${W - r}" y1="${y(1)}" y2="${y(1)}" stroke="var(--line-strong)" stroke-dasharray="2 4"/><text x="${W - r}" y="${y(1) - 6}" text-anchor="end">bulk water</text>`;
+  for (const [k, c, dash] of lines) {
+    const p = D[k];
+    if (!p) continue;
+    g += `<polyline fill="none" stroke="${c}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linejoin="round" points="${D.z.map((z, i) => `${x(z).toFixed(1)},${y(p.water[i]).toFixed(1)}`).join(" ")}"/>`;
+  }
+  g += `<line id="dx" x1="0" x2="0" y1="${t}" y2="${H - b}" stroke="var(--muted)" opacity="0"/><rect class="hit" id="dhit" x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}"/>`;
+  const gap = (D.f8h.half_bulk_A - D.ch3.half_bulk_A);
+  el.innerHTML = `<header><span class="eyebrow">Why</span><h2>Water keeps ${gap.toFixed(2)} Å further from the fluorinated surface</h2>
+    <p>Water density against height above the coating, averaged over 5 seeds per surface.</p></header>
+    <div class="legend">${lines.map(([, c, dash, n]) => `<span><i style="background:${dash ? "none" : c};${dash ? `border:1.5px dashed ${c}` : ""}"></i>${n}</span>`).join("")}</div>
+    <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Water density profiles">${g}</svg></div>
+    <div class="chips">${lines.map(([k, , , n]) => D[k] ? `<div class="chip"><b class="num">${f1(D[k].half_bulk_A)} Å</b><span>${n}: half-bulk height</span></div>` : "").join("")}</div>`;
+  const svg = el.querySelector("svg"), hit = el.querySelector("#dhit"), cross = el.querySelector("#dx");
+  hit.addEventListener("pointermove", (e) => {
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const z = zlo + ((p.x - l) / (W - l - r)) * (zhi - zlo);
+    let i = 0; D.z.forEach((zz, k) => { if (Math.abs(zz - z) < Math.abs(D.z[i] - z)) i = k; });
+    cross.setAttribute("x1", x(D.z[i])); cross.setAttribute("x2", x(D.z[i])); cross.setAttribute("opacity", 1);
+    showTip(e, `<b>${D.z[i]} Å</b>${lines.map(([k, , , n]) => D[k] ? `<br>${n}: ${D[k].water[i].toFixed(2)}` : "").join("")}`);
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+}
+function checksSec(el) {
+  const V = S.verification, nf = V.n_faults, nc = V.n_controls;
+  const rows = [["checks", "Automatic checks"], ["prosecutor", "+ Prosecutor agent"], ["full", "+ Prosecutor + Judge"]];
+  const W = 760, rh = 46, l = 190, r = 60, t = 10, H = t + rows.length * rh + 30, x = (k) => l + (k / nf) * (W - l - r);
+  let g = "";
+  for (let k = 0; k <= nf; k += 2) g += `<line x1="${x(k)}" x2="${x(k)}" y1="${t}" y2="${t + rows.length * rh}" stroke="var(--line)"/><text x="${x(k)}" y="${H - 8}" text-anchor="middle">${k}</text>`;
+  rows.forEach(([k, n], i) => {
+    const s = V.setups[k], caught = Math.round(s.detection_rate * nf), y = t + i * rh + rh / 2;
+    g += `<text class="lbl" x="${l - 12}" y="${y + 4}" text-anchor="end">${n}</text>
+      <rect x="${l}" y="${y - 9}" width="${Math.max(0, x(caught) - l - 2)}" height="18" rx="4" fill="${caught === nf ? "var(--fluor)" : "var(--carbon)"}"/>
+      <text class="lbl" x="${x(caught) + 8}" y="${y + 4}">${caught}/${nf}</text>
+      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${n}</b><br>faults caught ${caught}/${nf}<br>clean runs rejected ${Math.round(s.false_rejection_rate * nc)}/${nc}"/>`;
+  });
+  el.innerHTML = `<header><span class="eyebrow">Checks</span><h2>AI reviewers catch what automatic checks miss</h2>
+    <p>${nf} planted faults and ${nc} clean runs, fixed before scoring. No set-up rejected a clean run.</p></header>
+    <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faults caught per set-up">${g}</svg></div>`;
+}
+
+// ---------- about ----------
+const STEPS = [
+  ["1 · Build", "Coatings", [
+    "PFAS-free chains of 6 to 18 carbons, packed at 2.5, 3.5 or 4.6 chains per nm².",
+    "Two fluorinated references: the F8H2 fluorotelomer and a CF3-capped chain.",
+    "Every atom is modelled with OPLS-AA, using L-OPLS for the hydrocarbon parts."]],
+  ["2 · Simulate", "GPU droplets", [
+    "A droplet of 3,000 water molecules settles on each coating at 300 K.",
+    "LAMMPS runs on USC CARC GPUs, about 3 GPU-hours per droplet.",
+    "Up to 36 runs at once through Slurm job arrays."]],
+  ["3 · Check", "AI reviewers", [
+    "Automatic checks first: temperature, settling, and the quality of the angle fit.",
+    "A Prosecutor agent raises objections that must cite evidence; a Judge accepts, rejects or reruns.",
+    "In a test with 10 planted faults it caught all 10 and rejected no clean run."]],
+  ["4 · Compare", "Statistics", [
+    "The contact angle is fitted to the droplet's shape over 1 ns of simulation.",
+    "3 to 5 independent seeds per surface; Welch tests with Holm correction.",
+    "Comparisons and pass thresholds were fixed before the results existed."]],
+];
+function about(v) {
+  v.innerHTML = `<div class="page about">
+    <div class="about-grid">
+      <div style="display:grid;gap:18px">
+        <span class="eyebrow">About</span>
+        <h1>PFAS repel water and oil. They also never break down.</h1>
+        <p>Raincoats, pans and food wrappers rely on fluorinated chains. ForeverFree asks, atom by atom, how close fluorine-free hydrocarbon chains can get on water repellency.</p>
+      </div>
+      ${aboutFigure()}
+    </div>
+    <section class="rsec" style="margin-top:48px">
+      <header><h2>How it works</h2><p>Click a step.</p></header>
+      <div class="steps">${STEPS.map(([n, t, pts]) => `
+        <details class="step">
+          <summary><span class="n">${n}</span><h3>${t}</h3><span class="plus" aria-hidden="true"></span></summary>
+          <ul>${pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+        </details>`).join("")}</div>
+    </section>
+    <section class="rsec">
+      <header><h2>Limits</h2></header>
+      <div class="limits">
+        <div><b>Flat surfaces</b>No fabric texture or roughness.</div>
+        <div><b>No substrate</b>Chains anchored on a fixed grid, like thiols on gold.</div>
+        <div><b>Offset angles</b>Water angles run ~15° high; differences carry over.</div>
+        <div><b>Static angle only</b>No sliding, wear or washing.</div>
+      </div>
+    </section>
+    <div class="footer"><span>CSCI 596 · Scientific Computing and Visualization · USC</span><a href="${REPO}" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
+  </div>`;
+}
+function aboutFigure() {
+  let chains = "";
+  for (let i = 0; i < 17; i++) {
+    const x = 30 + i * 22, fl = i >= 9;
+    chains += `<path d="M${x} 250 ${[...Array(7)].map((_, k) => `L${x + (k % 2 ? 4 : -4)} ${244 - k * 10}`).join(" ")}" stroke="${fl ? "#a6e36b" : "#9aa7bd"}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 420 270" width="100%" role="img" aria-label="Schematic: water droplet on hydrocarbon (grey) and fluorinated (green) chains">
+    <path d="M110 186 A70 70 0 1 1 222 186 Z" fill="#7cc4ff" opacity=".85"/>
+    <path d="M222 186 l26 -34" stroke="#ffd88a" stroke-width="2"/>
+    <path d="M242 186 A20 20 0 0 0 234 170" stroke="#ffd88a" stroke-width="2" fill="none"/>
+    <text x="252" y="172" fill="#ffd88a" font-family="IBM Plex Mono" font-size="13">θ</text>
+    ${chains}
+    <line x1="10" y1="252" x2="410" y2="252" stroke="rgba(150,176,216,.3)" stroke-width="2"/>
+    <text x="30" y="268" fill="#94a3bc" font-family="IBM Plex Mono" font-size="11">hydrocarbon</text>
+    <text x="300" y="268" fill="#a6e36b" font-family="IBM Plex Mono" font-size="11">fluorinated</text>
+  </svg>`;
+}
+
+// links like #results-oil from the home page: open Results, then scroll there
+function preRoute() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("results-")) {
+    try { sessionStorage.setItem("ff-anchor", h); } catch {}
+    history.replaceState(null, "", "#results");
+  }
+}
+
+async function boot() {
+  try {
+    S = await fetch(`${DATA}/site.json`).then((r) => r.json());
+  } catch {
+    $("#main").innerHTML = `<div class="page"><h2>Could not load the results data.</h2></div>`;
+    return;
+  }
+  $("#back").addEventListener("click", goBack);
+  preRoute();
+  depth = 1;
+  route();
+  addEventListener("hashchange", () => { depth++; preRoute(); route(); });
+}
+boot();
