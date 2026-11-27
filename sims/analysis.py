@@ -86,6 +86,59 @@ def confirm() -> dict:
     return out
 
 
+
+MARGIN_DEG = 2.0  # PROTOCOL 0.4.5 equivalence margin
+
+
+def classify(a, b, k: int = 3, margin: float = MARGIN_DEG) -> dict:
+    """PROTOCOL 0.4.5 item 3: Welch difference a - b, Bonferroni over k comparisons."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    va, vb = a.var(ddof=1) / len(a), b.var(ddof=1) / len(b)
+    d, se = a.mean() - b.mean(), math.sqrt(va + vb)
+    dof = (va + vb) ** 2 / (va ** 2 / (len(a) - 1) + vb ** 2 / (len(b) - 1))
+    alpha = 0.05 / k
+    diff_half = stats.t.ppf(1 - alpha / 2, dof) * se    # 98.3% two-sided for k = 3
+    eq_half = stats.t.ppf(1 - alpha, dof) * se          # 96.7% two-sided = two one-sided tests at alpha
+    ci, eq = [d - diff_half, d + diff_half], [d - eq_half, d + eq_half]
+    if ci[1] < 0:
+        call = "lower"
+    elif ci[0] > 0:
+        call = "higher"
+    elif -margin < eq[0] and eq[1] < margin:
+        call = "equivalent"
+    else:
+        call = "inconclusive"
+    return {"diff": float(d), "ci_diff": [float(x) for x in ci], "ci_equiv": [float(x) for x in eq],
+            "conf_diff": 1 - alpha, "conf_equiv": 1 - 2 * alpha, "n": [len(a), len(b)], "dof": float(dof), "call": call}
+
+
+def confirm2() -> dict:
+    """PROTOCOL 0.4.5: finalists' fresh seeds 4-12 vs all F8H2 and CH3 seeds."""
+    import csv
+    rows = {r["run_id"]: r for r in csv.DictReader(open(ROOT / "data" / "runs.csv"))}
+    t = table()
+    fin = json.loads((RES / "finalists.json").read_text())["finalists"]
+    words = {F8H: {"lower": "worse than F8H2", "higher": "better than F8H2", "equivalent": "as good as F8H2",
+                   "inconclusive": "inconclusive"},
+             CH3: {"lower": "worse than CH3", "higher": "better than CH3", "equivalent": "not better than CH3",
+                   "inconclusive": "inconclusive"}}
+    out = {"note": "PROTOCOL 0.4.5 stage 2. Finalists: fresh seeds 4-12 only (passed runs; a replacement 100+s "
+                   "stands for seed s). References: all passed seeds. Welch, Bonferroni over 3 finalists, margin 2 deg.",
+           "finalists": {}}
+    for c in fin:
+        fresh = [float(r["angle_deg"]) for rid, r in rows.items()
+                 if rid.startswith(f"S_{c}_s") and r["status"] == "passed"
+                 and (int(rid.rsplit("_s", 1)[1]) % 100) >= 4]
+        res = {"fresh_values": fresh, "fresh_mean": float(np.mean(fresh)) if fresh else None}
+        for ref in (F8H, CH3):
+            r = classify(fresh, t[ref]["values"]) if len(fresh) >= 2 else {"call": "inconclusive"}
+            r["answer"] = words[ref][r["call"]]
+            res[f"vs_{ref}"] = r
+        out["finalists"][c] = res
+    out["references"] = {ref: {"n": t[ref]["n"], "mean": t[ref]["mean"]} for ref in (F8H, CH3)}
+    (RES / "confirmatory_stage2.json").write_text(json.dumps(out, indent=2))
+    return out
+
 def trends() -> dict:
     """Exploratory: angle ~ b0 + b1*(chain-12) + b2*(density-3.5) + b3*product, over every passed grid seed."""
     t = candidates(table()) | {CH3: table()[CH3]}
@@ -210,7 +263,7 @@ def figures() -> None:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["finalists", "confirm", "trends", "figures", "all"])
+    ap.add_argument("cmd", choices=["finalists", "confirm", "confirm2", "trends", "figures", "all"])
     a = ap.parse_args(argv)
     if a.cmd in ("finalists", "all"):
         print("finalists:", finalists())
@@ -219,6 +272,11 @@ def main(argv=None):
             for k, r in rows.items():
                 print(f"{k} {ref}: {r['diff']:+.1f} [{r['ci95'][0]:+.1f}, {r['ci95'][1]:+.1f}] p={r['p']:.3f} "
                       f"{'RESOLVED' if r['resolved'] else 'not resolved'}")
+    if a.cmd == "confirm2":
+        for c, v in confirm2()["finalists"].items():
+            for ref in (F8H, CH3):
+                r = v[f"vs_{ref}"]
+                print(f"{c} vs {ref}: {r.get('diff', float('nan')):+.2f} n={r.get('n')} -> {r['answer']}")
     if a.cmd in ("trends", "all"):
         tr = trends()
         for k, v in tr["terms"].items():

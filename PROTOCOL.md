@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4.4 (Nov 26, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.5 (Nov 26, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -285,3 +285,20 @@ standard error (5 blocks), angle reported separately for each half of production
      place of it.
   4. The 0.4.3 add-on (one oil droplet on 16 more candidates) is on hold, not built; if run later it uses
      the same 5 ns + 2 ns length and the rule in item 2. New locked test: `tests/test_oil_extension.py`.
+- **0.4.5 (Nov 26, 2026, 11:30 pm; after the 0.4 confirmatory result, before any run below is built).**
+  The 0.4 confirmatory test (n = 5, section 7) resolved nothing; that result stands and is reported.
+  This adds a second, decisive stage, fixed before any of its runs exist:
+  1. *Runs:* water seeds 6–12 for each finalist (`S_<finalist>_s6–s12`) and for both references
+     (`B_ch3_s6–s12`, `B_f8h_s6–s12`), the 0.3 settings, velocity seed 10,000 + s. A run that fails a check
+     or crashes gets one replacement (seed 100 + s), as in 0.4.1.
+  2. *Data:* each finalist uses only its fresh seeds 4–12 (never used to choose it, so free of the winner's
+     curse; n = 9). F8H2 and CH3 use all seeds 1–12 (n = 12).
+  3. *Answer per finalist,* Welch, with a Bonferroni correction over the 3 finalists (α = 0.05/3):
+     - vs F8H2: **worse** if the 98.3% CI of finalist − F8H2 lies below 0; **as good as F8H2** if the 96.7%
+       CI (equivalence, two one-sided tests) lies inside ±2°; **better** if the 98.3% CI lies above 0;
+       otherwise **inconclusive**.
+     - vs CH3: **better than CH3** if the 98.3% CI of finalist − CH3 lies above 0; **not better** if the
+       96.7% CI lies inside ±2°; **worse** if the 98.3% CI lies below 0; otherwise **inconclusive**.
+     - The ±2° margin is about one run-to-run SD and under half the F8H2 − CH3 gap (4.5°).
+  4. Output `results/confirmatory_stage2.json` (`python -m sims.analysis confirm2`), reported next to the
+     0.4 result. New locked test: `tests/test_confirm2.py`.
