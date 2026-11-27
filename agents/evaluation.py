@@ -639,7 +639,7 @@ def score_engineer(repeats: int = 3, version: int = 1) -> dict:
         out["answers"].append({"by_batch": ans, "meta": llm.meta(), "session": llm.session})
         write_manifest(llm.session, inputs={"batches.json": sha(ENG_PACKETS)})
         ENG_OUT.write_text(json.dumps(out, indent=2, default=float))
-    return metrics_engineer()
+    return metrics_engineer(version)
 
 
 def metrics_engineer(version: int = 1) -> dict:

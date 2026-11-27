@@ -1,0 +1,38 @@
+{
+  "session": "eval-faults-v3-prosecutor-2",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "prosecutor": "0d458a841b7c93cba28bbf8e290b623ecce422dc1cbbaf0fe6fc34dadfde8aaf"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.6",
+  "inputs_sha256": {
+    "packets.json": "d446c76878d49c4afffd198e1678c62c7a58aad2990a53f159244eb8eb5d07ea"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "prosecutor",
+      "time": "2026-11-27T04:32:13",
+      "prompt_digest": "719c53d3b5f2eb92",
+      "request_id": "req_011ChTSJLSb1dDMcqnJyXTgF",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 19688,
+        "output": 5032
+      },
+      "rule_violations": [],
+      "output_sha256": "72b73004436267660670506ecfbe5838ea52db324bd40c7b61a5a0816e7348b7"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=eval-faults-v3-prosecutor-2 <the same command>   (answers come from logs/agents/eval-faults-v3-prosecutor-2)"
+}
