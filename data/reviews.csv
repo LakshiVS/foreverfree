@@ -78,3 +78,9 @@ S_alk_c16_d46_s102,1,full,pass,0,0,accept,accept,judge: Replacement seed; all au
 S_alk_c18_d35_s102,1,full,pass,0,0,accept,accept,judge: Replacement seed; all automatic checks pass and there are no objections. [checks_verdict]
 S_alk_c18_d46_s103,1,full,pass,0,0,accept,accept,judge: Replacement seed; all automatic checks pass and there are no objections. [checks_verdict]
 S_alk_c16_d25_s101,1,full,pass,0,0,accept,accept,judge: Replacement seed; all automatic checks pass and there are no objections. [checks_verdict]
+S_alk_c14_d35_s4,2,full,pass,1,0,accept,accept,"judge: All automatic checks pass. The halves difference of 4.87 deg is below the 5.0 deg limit. Two halves alone cannot establish an ongoing drift. The 130.19 deg angle also agrees with seed 5 on the same surface (130.67 deg). The minor objection is noted but not upheld. [checks_verdict, checks.halves.value, checks.halves.limit, angle.angle_deg]"
+S_alk_c14_d35_s5,2,full,pass,0,0,accept,accept,"judge: All automatic checks pass with wide margins (halves 1.90 deg). No objections. [checks_verdict, checks.halves.value]"
+S_alk_c12_d35_s4,2,full,pass,0,0,accept,accept,"judge: All automatic checks pass and the fit rms is low. No objections. [checks_verdict, checks.angle.value]"
+S_alk_c12_d35_s5,2,full,pass,0,0,accept,accept,"judge: All automatic checks pass and the angle is stable (halves 0.22 deg). No objections. [checks_verdict, checks.halves.value]"
+S_alk_c14_d25_s4,2,full,pass,0,0,accept,accept,"judge: All automatic checks pass and the surface is intact (0.49, limit 2.0). No objections. [checks_verdict, checks.surface_intact.value]"
+S_alk_c14_d25_s5,2,full,pass,0,0,accept,accept,"judge: All automatic checks pass (halves 3.02 deg, under the 5.0 limit). No objections. [checks_verdict, checks.halves.value]"
