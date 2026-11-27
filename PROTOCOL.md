@@ -254,3 +254,6 @@ standard error (5 blocks), angle reported separately for each half of production
   NODE_FAIL; the registry then moves the run `submitted -> rejected` (an arrow that already existed) with
   the reason `crashed: Slurm <state> exit <code> after <time>, no LAMMPS error | LAMMPS ERROR line`.
   New locked test: `tests/test_crash_records.py`.
+  Review packets (`agents/review.py`) now carry each run's replacement history from `data/runs.csv`
+  (whether it is a replacement, and whether its one replacement exists and how it ended), so the Judge
+  sees that a crashed replacement cannot be replaced again. New locked test: `tests/test_review_replacements.py`.
