@@ -164,6 +164,9 @@ def summary(prose_headline: str, prose_caveats: list[str], f: dict, meta: dict) 
         "counts": {k: facts[k]["value"] for k in ("n_items", "n_accepted", "n_rejected", "n_rerun", "rejection_rate")},
         "references": {k: facts[k]["text"] for k in facts if k.startswith("ref_")},
         "prose_template": {"headline": prose_headline, "caveats": prose_caveats},
+        "scope": ("Only the runs reviewed and accepted in this round are used (n per candidate as shown). "
+                  "This is not a pre-registered test unless PROTOCOL says so; the pre-registered finalist "
+                  "result is results/confirmatory.json (sims/analysis.py)."),
         "numbers_source": "every number was computed in agents/reporting.py; the Reporter wrote only placeholders",
         "meta": meta,
     }

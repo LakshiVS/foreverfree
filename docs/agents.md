@@ -155,3 +155,27 @@ new call (`meta.rendered_again`).
 Gaps this round shows: (1) wording such as "all", "runner-up" or "overlapping" is not checked by code;
 (2) packets without crashed runs can mislead the Judge about replacements. Adding `resubmits_left`
 to review packets would close (2).
+
+## Round 2: review of the 6 finalist runs, seeds 4 and 5 (26 Nov 2026)
+Packets: `data/packets/finalists.json` (each with its replacement history). Checked against
+`data/runs.csv` before review: same status and angle for all 6.
+
+All 6 passed the automatic checks and all 6 were accepted. The Prosecutor raised one minor
+objection: `S_alk_c14_d35_s4` has halves 4.87° apart, just under the 5° limit and 3.7 times its
+reported angle error, so it may still be drifting. The Judge overruled it because the run is
+within the pre-registered limit. That is the protocol's rule, but the objection is a fair
+caution about the run.
+
+Reporter (`results/round_2_summary.json`, one call, `claude-opus-5-5`, no fallback): it uses
+seeds 4–5 only, as each round summary uses only that round's runs. Its comparisons equal those
+computed separately by `sims/analysis.py` in `results/confirmatory_fresh_seeds.json` (for example
+C14 at 3.5 against F8H2: −4.2°, 95% CI −6.1 to −2.3 in both). Wording checked by hand: the 3
+means are 130.6°, 130.4° and 130.3°, so "nearly identical" holds; only C14 at 3.5 is resolved
+against F8H2, and none against CH3. Both are true.
+
+**Read with care:** this seeds 4–5 summary is not the finalist result. The pre-registered test
+(PROTOCOL 7: seeds 1–5, Welch with Holm correction, `results/confirmatory.json`) resolves no finalist
+against F8H2 or CH3. Seeds 4–5 alone sit near CH3 (within 0.5°), well below their screening
+means (133.2–134.1°), which is what selecting the top 3 of 19 on 3 seeds would predict (winner's
+curse). Every saved round summary now carries a `scope` field that says which runs it uses and
+where the pre-registered result is; rounds 1 and 2 were rendered again with it, with no new call.

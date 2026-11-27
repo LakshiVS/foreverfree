@@ -1,0 +1,7 @@
+Top-ranked by mean angle is C14 at 2.5 chains/nm²: 130.6° (95% CI 118.8 to 142.4, n=2), but its difference from the fluorinated reference, −4.0° (95% CI −8.5 to 0.6; not resolved), is not resolved.
+ - 0 runs were not accepted this round; all 6 runs were accepted.
+ - The ranking by mean is not meaningful: the 3 candidate means (130.6°, 130.4°, 130.3°) are nearly identical, and their confidence intervals overlap heavily.
+ - Each candidate has only two seeds, so the confidence intervals are wide, especially for C12 at 3.5 chains/nm² (C12 at 3.5 chains/nm²: 130.3° (95% CI 103.0 to 157.6, n=2)).
+ - Only C14 at 3.5 chains/nm² has a resolved comparison with the fluorinated reference, and it is lower: −4.2° (95% CI −6.1 to −2.3; resolved).
+ - No candidate's difference from the methyl-terminated reference is resolved: 0.5° (95% CI −5.0 to 6.0; not resolved), 0.3° (95% CI −1.2 to 1.8; not resolved), 0.2° (95% CI −21.7 to 22.0; not resolved).
+ - Reference values: fluorinated 134.6° (95% CI 132.7 to 136.5, n=5); methyl-terminated 130.1° (95% CI 128.7 to 131.6, n=5).

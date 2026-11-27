@@ -1,0 +1,78 @@
+{
+  "headline": "Top-ranked by mean angle is C14 at 2.5 chains/nm²: 130.6° (95% CI 118.8 to 142.4, n=2), but its difference from the fluorinated reference, −4.0° (95% CI −8.5 to 0.6; not resolved), is not resolved.",
+  "caveats": [
+    "0 runs were not accepted this round; all 6 runs were accepted.",
+    "The ranking by mean is not meaningful: the 3 candidate means (130.6°, 130.4°, 130.3°) are nearly identical, and their confidence intervals overlap heavily.",
+    "Each candidate has only two seeds, so the confidence intervals are wide, especially for C12 at 3.5 chains/nm² (C12 at 3.5 chains/nm²: 130.3° (95% CI 103.0 to 157.6, n=2)).",
+    "Only C14 at 3.5 chains/nm² has a resolved comparison with the fluorinated reference, and it is lower: −4.2° (95% CI −6.1 to −2.3; resolved).",
+    "No candidate's difference from the methyl-terminated reference is resolved: 0.5° (95% CI −5.0 to 6.0; not resolved), 0.3° (95% CI −1.2 to 1.8; not resolved), 0.2° (95% CI −21.7 to 22.0; not resolved).",
+    "Reference values: fluorinated 134.6° (95% CI 132.7 to 136.5, n=5); methyl-terminated 130.1° (95% CI 128.7 to 131.6, n=5)."
+  ],
+  "ranking": [
+    "alk_c14_d25",
+    "alk_c14_d35",
+    "alk_c12_d35"
+  ],
+  "table": [
+    "C14 at 2.5 chains/nm²: 130.6° (95% CI 118.8 to 142.4, n=2)",
+    "C14 at 3.5 chains/nm²: 130.4° (95% CI 127.4 to 133.4, n=2)",
+    "C12 at 3.5 chains/nm²: 130.3° (95% CI 103.0 to 157.6, n=2)"
+  ],
+  "comparisons": {
+    "alk_c14_d25": {
+      "vs_f8h": "−4.0° (95% CI −8.5 to 0.6; not resolved)",
+      "vs_ch3": "0.5° (95% CI −5.0 to 6.0; not resolved)"
+    },
+    "alk_c14_d35": {
+      "vs_f8h": "−4.2° (95% CI −6.1 to −2.3; resolved)",
+      "vs_ch3": "0.3° (95% CI −1.2 to 1.8; not resolved)"
+    },
+    "alk_c12_d35": {
+      "vs_f8h": "−4.3° (95% CI −23.6 to 14.9; not resolved)",
+      "vs_ch3": "0.2° (95% CI −21.7 to 22.0; not resolved)"
+    }
+  },
+  "counts": {
+    "n_items": 6,
+    "n_accepted": 6,
+    "n_rejected": 0,
+    "n_rerun": 0,
+    "rejection_rate": 0.0
+  },
+  "references": {
+    "ref_f8h.summary": "134.6° (95% CI 132.7 to 136.5, n=5)",
+    "ref_ch3.summary": "130.1° (95% CI 128.7 to 131.6, n=5)"
+  },
+  "prose_template": {
+    "headline": "Top-ranked by mean angle is {best.summary}, but its difference from the fluorinated reference, {alk_c14_d25.vs_f8h}, is not resolved.",
+    "caveats": [
+      "{n_rejected} runs were not accepted this round; all {n_items} runs were accepted.",
+      "The ranking by mean is not meaningful: the {n_candidates} candidate means ({alk_c14_d25.mean}, {alk_c14_d35.mean}, {alk_c12_d35.mean}) are nearly identical, and their confidence intervals overlap heavily.",
+      "Each candidate has only two seeds, so the confidence intervals are wide, especially for {alk_c12_d35.label} ({alk_c12_d35.summary}).",
+      "Only {alk_c14_d35.label} has a resolved comparison with the fluorinated reference, and it is lower: {alk_c14_d35.vs_f8h}.",
+      "No candidate's difference from the methyl-terminated reference is resolved: {alk_c14_d25.vs_ch3}, {alk_c14_d35.vs_ch3}, {alk_c12_d35.vs_ch3}.",
+      "Reference values: fluorinated {ref_f8h.summary}; methyl-terminated {ref_ch3.summary}."
+    ]
+  },
+  "scope": "Only the runs reviewed and accepted in this round are used (n per candidate as shown). This is not a pre-registered test unless PROTOCOL says so; the pre-registered finalist result is results/confirmatory.json (sims/analysis.py).",
+  "numbers_source": "every number was computed in agents/reporting.py; the Reporter wrote only placeholders",
+  "meta": {
+    "round": 2,
+    "session": "report-r2",
+    "requested_model": "claude-opus-5-5",
+    "models_used": {
+      "claude-opus-5-5": 1
+    },
+    "fallback_used": false,
+    "replayed_calls": 0,
+    "usage": {
+      "input_tokens": 1637,
+      "output_tokens": 693,
+      "calls": 1
+    },
+    "prompt_version": "2",
+    "agent_code_sha": "2eeb0d99400e3740",
+    "rendered_again": "scope field added; prose unchanged, no new call",
+    "agent_code_sha_at_render": "0ebb36b57a1b29f5"
+  }
+}

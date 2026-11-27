@@ -150,6 +150,7 @@
       "Several candidates are resolved below the fluorinated reference, including all those at the highest grafting density, for example {alk_c16_d46.label} at {alk_c16_d46.vs_f8h}."
     ]
   },
+  "scope": "Only the runs reviewed and accepted in this round are used (n per candidate as shown). This is not a pre-registered test unless PROTOCOL says so; the pre-registered finalist result is results/confirmatory.json (sims/analysis.py).",
   "numbers_source": "every number was computed in agents/reporting.py; the Reporter wrote only placeholders",
   "meta": {
     "round": 1,
@@ -167,7 +168,7 @@
     },
     "prompt_version": "2",
     "agent_code_sha": "a9201eae447dbf0b",
-    "rendered_again": "rejection-rate rounding fixed (12.5 -> 13%); prose unchanged, no new call",
-    "agent_code_sha_at_render": "6e1da36d4195cd08"
+    "rendered_again": "rejection-rate rounding fixed (12.5 -> 13%); prose unchanged, no new call; scope field added; prose unchanged, no new call",
+    "agent_code_sha_at_render": "0ebb36b57a1b29f5"
   }
 }
