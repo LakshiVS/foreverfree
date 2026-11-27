@@ -288,6 +288,15 @@ Where the project stands, newest entry first. Each entry: what is done, what is 
 Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
 rule changes are in the PROTOCOL changelog.
 
+### Thu Nov 26, 2026, 10 pm: oil
+
+- Oil follow-up (0.4.1 rule) is **inconclusive**: oil droplets fluctuate 5–15° between blocks, so no CH3 or
+  F8H2 run met the 8° rule. Exploratory averages: F8H2 ≈ 77°, CH3 ≈ 60°, finalists ≈ 46–57°.
+- PROTOCOL 0.4.4 (declared first): all 14 completed oil runs extended by 2 ns, angle = last-3 ns mean,
+  settled if halves within 5°. **Running: job 14961189** (14 runs, ~4 h each, started 9 pm).
+- 0.4.3 add-on (one oil run on 16 more coatings) on hold; may run after the extension if time allows.
+- Website: 27 droplet trajectories exported (c53baae); site numbers checked against results files: all match.
+
 ### Thu Nov 26, 2026, 9 pm: confirmatory result
 
 **Main result (PROTOCOL 7, `results/confirmatory.json`).** Each finalist has 5 seeds (all passed checks).
