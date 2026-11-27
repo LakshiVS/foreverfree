@@ -11,30 +11,46 @@ CSCI 596 (Scientific Computing and Visualization) final project.
 (right). Real LAMMPS frames; the fitted contact angle appears once the droplet has settled.
 Full video: [`results/hero.mp4`](results/hero.mp4). Interactive 3D viewer: [`docs/viewer/`](docs/viewer/).*
 
-## Results so far
+## Results
 
-**Water contact angle, all-atom, 5 independent seeds per surface (protocol 0.3):**
+**Answer (pre-registered test, [PROTOCOL.md](PROTOCOL.md) section 7): no.** The best PFAS-free alkyl
+monolayers come out about 2° below the fluorinated F8H2 coating, and the data do not resolve them from it,
+or from the plain CH3 reference. In this model, tuning chain length and packing alone does not clearly
+reach fluorinated water repellency.
 
-| Surface | Mean | 95% CI | Experiment |
+| Surface (water, all-atom, 5 seeds each) | Mean angle | − F8H2, 95% CI (Holm over 3) | − CH3, 95% CI |
 | --- | --- | --- | --- |
-| CH3 alkyl monolayer, C12, 4.6 chains/nm² (PFAS-free) | 130.1° | 128.7–131.6° | 114–115° |
-| CF3-capped alkyl, 4.6 chains/nm² | 133.1° | 130.8–135.4° | 108–110° |
-| F8H2 fluorotelomer, 3.5 chains/nm² (fluorinated reference) | 134.6° | 132.7–136.5° | about 126° |
+| F8H2 fluorotelomer, 3.5 chains/nm² (fluorinated reference) | 134.6° | | +4.5° [+2.5, +6.5], resolved |
+| Finalist: C14 alkyl, 3.5 chains/nm² | 132.7° | −1.9° [−5.1, +1.2], not resolved | +2.5° [−0.6, +5.6], not resolved |
+| Finalist: C12 alkyl, 3.5 chains/nm² | 132.3° | −2.3° [−5.3, +0.6], not resolved | +2.1° [−0.8, +5.0], not resolved |
+| Finalist: C14 alkyl, 2.5 chains/nm² | 132.2° | −2.4° [−4.7, −0.1], not resolved | +2.1° [−0.1, +4.2], not resolved |
+| CH3 reference: C12 alkyl, 4.6 chains/nm² (PFAS-free) | 130.1° | −4.5° | |
 
-- **F8H2 − CH3 = +4.5° (95% CI +2.5 to +6.5°, p = 0.001): resolved**, in the same direction as
-  experiment. Absolute angles run about 15° high, so only differences between surfaces are used.
-- The CF3 cap comes out above CH3, the opposite of experiment (a surface-dipole effect the force
-  field does not capture), so CF3-capped results are reported but never used as a reference.
+- **Screening:** a 21-point grid of PFAS-free alkyl monolayers (C6–C18 × 2.5/3.5/4.6 chains/nm²; 20
+  candidates plus the CH3 reference), 3 seeds each, one replacement seed per failed run. 19 of 20 candidates measured: C6 at 2.5/nm² is a set-up failure
+  (every seed crashed; [`docs/human-decisions.md`](docs/human-decisions.md)). The whole grid spans about
+  6° ([`results/figures/ranking.png`](results/figures/ranking.png),
+  [`results/figures/grid_heatmap.png`](results/figures/grid_heatmap.png)). Denser packing gives slightly
+  *lower* angles (−1.3° per chain/nm², 95% CI −1.9 to −0.7); chain length barely matters (exploratory fit).
+- **Winner's curse:** the finalists' two fresh seeds (4 and 5), which played no part in choosing them,
+  average about 130.5°, within 0.5° of CH3 (exploratory,
+  [`results/confirmatory_fresh_seeds.json`](results/confirmatory_fresh_seeds.json)). Most of their
+  screening lead was selection noise, which is why the protocol adds fresh seeds before testing.
+- **Model validation:** F8H2 − CH3 = +4.5° in water, the same direction as experiment. Absolute angles
+  run about 15° high, so only differences between surfaces are interpreted. The CF3-capped surface comes
+  out above CH3 (133.1°), the opposite of experiment, so it is reported but never used as a reference.
 - **At the molecular level**, water stays further from the fluorinated surface: it reaches half its
   bulk density 2.27 Å above F8H2 and 1.98 Å above CH3 (difference +0.31 Å, 95% CI +0.22 to +0.39,
   5 seeds each), with a weaker first water layer (1.25 vs 1.39 × bulk)
   ([`results/figures/density_profiles.png`](results/figures/density_profiles.png)).
-- **Oil (hexadecane) fails validation:** the model puts oil *lower* on F8H2 than on CH3 (54° vs 67°),
-  the reverse of experiment. One correction from the literature (H–F cross attraction × 0.75,
-  Song, Rossky & Maroncelli 2003) is being tested under a pre-registered pass rule
-  ([PROTOCOL.md](PROTOCOL.md), section 4b). Until it passes, water is the primary measure.
-- **Screening:** 20 PFAS-free alkyl monolayers (C6–C18 × 2.5/3.5/4.6 chains/nm², 3 seeds each) are
-  running; the top 3 get 2 more seeds and are compared with F8H2 (Welch 95% CI, Holm correction).
+- **Oil (hexadecane):** uncorrected, the model put oil lower on F8H2 than on CH3, the reverse of
+  experiment. With the pre-registered correction (H–F cross attraction × 0.75, Song, Rossky & Maroncelli
+  2003) the check recovers: F8H2 78.0° vs CH3 50.9° (experiment about 80° vs 48–50°). The corrected-oil
+  comparison of the finalists is a secondary measure; its result is added when the runs finish.
+- **Agents:** the Scientist agent, replayed 10 times against 1,000 random selections with the same
+  budget, found the same best angle as random (133.9° vs 133.8°): no edge on a grid this flat
+  ([`results/agent_benchmark.json`](results/agent_benchmark.json)). The Prosecutor and Judge reviewed all
+  70 checked screening and finalist runs; no verdict differed from the automatic checks.
 
 **Verification (fault-injection studies, each set fixed before scoring).**
 
@@ -137,7 +153,10 @@ docs/                  research plan, requirements, literature table, 3D viewer
 
 - Flat, nanoscale model monolayers only: no fabric, roughness, durability, toxicity or cost.
 - Absolute contact angles are about 15° above experiment; only differences are interpreted.
-- The CF3 cap and, so far, hexadecane are not reproduced in the right direction by the force field.
+- The CF3 cap is not reproduced in the right direction by the force field; hexadecane needs the
+  H–F correction (× 0.75) to come out right.
+- 9 runs crashed with no error (exit 1, normal temperatures and energies), all on sparse 2.5/nm² alkyl
+  coatings plus one F8H2 oil run; the cause is not diagnosed. They are recorded as rejected in `data/runs.csv`.
 - PTFE, PDMS and wax surfaces from the original plan are not simulated.
 
 ## License
