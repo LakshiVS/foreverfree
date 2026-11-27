@@ -292,9 +292,11 @@ rule changes are in the PROTOCOL changelog.
 
 (On CARC, `data/jobs.csv` has the live-round line uncommitted: run `git checkout data/jobs.csv` before the next `git pull`.)
 
-0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** 35 runs (job 14963820), no longer in the queue
-   on Fri Nov 27 ~3:30 pm PST → `python -m tools.slurm collect runs/stage2.txt` → replacements if any →
-   `python -m sims.analysis confirm2` → README/website.
+0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** collected Fri Nov 27: 29/35 passed; 4 failed the
+   halves check (S_alk_c14_d35_s8, S_alk_c12_d35_s6, S_alk_c12_d35_s8, B_f8h_s11) and 2 crashed silently
+   (S_alk_c14_d25_s6, s9). One replacement each (seed 100 + s), job 14982401, `runs/stage2_repl.txt`, 6 h limit.
+   When done: (CARC) `python -m tools.slurm collect runs/stage2_repl.txt` → `python -m sims.screen table` →
+   `python -m sims.analysis confirm2` → README/website. Answer only after the replacements (no early result saved).
 0b. **Live agent round (PROTOCOL 9.1):** job 14981935, 15 runs `runs/S_live.txt` (13 running at submit).
    When done: `python -m tools.slurm collect runs/S_live.txt`, then (CARC) `python -m agents.review runs/S_live_* --packets-out data/packets/live_r3.json`,
    locally `python -m agents.review --from-packets data/packets/live_r3.json --round 3`, Engineer triage of
