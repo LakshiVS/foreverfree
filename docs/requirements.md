@@ -288,7 +288,26 @@ Where the project stands, newest entry first. Each entry: what is done, what is 
 Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
 rule changes are in the PROTOCOL changelog.
 
-### Thu Nov 26, 2026
+### Thu Nov 26, 2026, 9 pm: confirmatory result
+
+**Main result (PROTOCOL 7, `results/confirmatory.json`).** Each finalist has 5 seeds (all passed checks).
+Finalist − F8H2, Welch 95% CI, Holm over 3: C14/3.5 −1.9° [−5.1, +1.2]; C12/3.5 −2.3° [−5.3, +0.6];
+C14/2.5 −2.4° [−4.7, −0.1] (p = 0.044, not significant after Holm). **None resolved.** Finalist − CH3:
++2.5°, +2.1°, +2.1°, none resolved. The best PFAS-free monolayers sit between the CH3 reference and F8H2;
+at this precision the data neither show that they match F8H2 nor that they beat plain CH3.
+**Fresh-seed check** (exploratory, `results/confirmatory_fresh_seeds.json`): seeds 4–5 alone, which played no
+part in choosing the finalists, average ~130.5°, within 0.5° of CH3 and ~4° below F8H2. Most of the
+finalists' screening advantage was selection noise (winner's curse). Ranking figure now shows seeds 1–3
+for every coating, plus each finalist's 5-seed result.
+- Agent benchmark (7354a67): the Scientist found the same best angle as random (133.9 vs 133.8°); no edge.
+- Round 1 review (a2bc760): Prosecutor + Judge on 64 screening runs; no verdict differs from the checks.
+- Finalist review packets: `data/packets/finalists.json` (2f011eb), with replacement history.
+
+**Running:** finalist oil runs (job 14906514, ~10 pm); 3 of 13 scaling cases still queued.
+**Left:** oil table; round 2 review + Reporter (agent session); scaling analysis; README, report, viewer,
+slides; reproducibility check; email Prof. Nakano.
+
+### Thu Nov 26, 2026 (morning)
 
 **Done**
 - Screening grid finished: 20 PFAS-free alkyl monolayers (C6–C18 × 2.5/3.5/4.6 chains/nm²), 3 seeds each,
