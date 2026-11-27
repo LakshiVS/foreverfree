@@ -60,7 +60,26 @@ def run_packet(run: Path) -> dict:
                     "hf_scale": meta.get("hf_scale", 1.0)}}
     if (run / "timing.json").exists():
         p["timing"] = json.loads((run / "timing.json").read_text())
+    p["replacement"] = replacement_history(run.name)
     return p
+
+
+def replacement_history(run_id: str, runs_csv: Path | None = None) -> dict:
+    """PROTOCOL 0.4.1 item 1, from data/runs.csv: is this run a replacement (seed 100 + s), and if not,
+    has its one replacement already been made and how did it end. A replacement is never replaced."""
+    from tools.registry import REGISTRY, load
+    rows = load(runs_csv or REGISTRY)
+    base, _, seed = run_id.rpartition("_s")
+    if not seed.isdigit():
+        return {"is_replacement": False, "replacement_run": None, "replacement_status": "n/a",
+                "replacements_left": 0}
+    if int(seed) > 100:
+        return {"is_replacement": True, "replaces": f"{base}_s{int(seed) - 100}", "replacements_left": 0}
+    rid = f"{base}_s{100 + int(seed)}"
+    r = rows.get(rid)
+    return {"is_replacement": False, "replacement_run": rid if r else None,
+            "replacement_status": (r["status"] + (f" ({r['reject_reason']})" if r.get("reject_reason") else "")) if r else "none",
+            "replacements_left": 0 if r else 1}
 
 
 def review(packets: dict[str, dict], mode: str, llm=None) -> dict[str, dict]:
