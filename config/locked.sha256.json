@@ -1,6 +1,6 @@
 {
-  "PROTOCOL.md": "b9cf3c7566cf02d2151bb4b51079efd2f21b8dad0444e0a609c24b144dfe4712",
-  "config/thresholds.json": "a71b562fdd0108a403ef0eb3a6e7758ff0c678b359c5f16e5d0ef0512fc9c864",
+  "PROTOCOL.md": "f6ad1e77413ae730c8c60b3df626a0fd30db2784c68ceac2a3066894e3e7eac1",
+  "config/thresholds.json": "6c04a66e13c8e85974548a609b50a81410c5f9e1f096abef24e2a767d7d33244",
   "tools/checks.py": "91d63c7737480841263c275c6462be396d44a2ec469624507c39aae98b6bd81b",
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
   "tools/lock.py": "06d2cbd50bab6ec38ad86b071a42ea01455e65a09399a82c015a219da32aa390",
@@ -9,6 +9,7 @@
   "tests/test_agents.py": "9cdc829a20635d2f44fba52121198b9ab4ab54571166187166cdc751be330b49",
   "tests/test_analysis.py": "b64b6238e8a2c7377ef38db9a11a10b8434fc55373b8fa48ad526eeb9ca5bc50",
   "tests/test_checks.py": "da664ebd88d03d38e7a96c100fdaf5cc983749cecb163dbb6b922855affb865e",
+  "tests/test_confirm2.py": "b41076f35f6db4769ee8357bae5b6faaa841e6e13e6831e1892a5f4f849d0ed0",
   "tests/test_contact_angle.py": "a47988bf49ed272164e2031e21b409dc4fda772a8657b76eb3f0820594f9f20c",
   "tests/test_crash_records.py": "aa30a27ad7c3bad3581dbe02e87ac3bb33caaafc3d2f035131f20f39cf19a8d5",
   "tests/test_forcefield.py": "23d362f5ccddae0663c63b0ce6ff158a784973e7944c4abef96171a1d20cd555",
