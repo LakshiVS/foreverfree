@@ -290,8 +290,15 @@ rule changes are in the PROTOCOL changelog.
 
 ### To-do (kept current)
 
-0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** 35 runs (finalists + F8H2 + CH3 seeds 6–12),
-   submitted after midnight Nov 27, queued → `python -m sims.analysis confirm2` → README/website.
+(On CARC, `data/jobs.csv` has the live-round line uncommitted: run `git checkout data/jobs.csv` before the next `git pull`.)
+
+0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** 35 runs (job 14963820), no longer in the queue
+   on Fri Nov 27 ~3:30 pm PST → `python -m tools.slurm collect runs/stage2.txt` → replacements if any →
+   `python -m sims.analysis confirm2` → README/website.
+0b. **Live agent round (PROTOCOL 9.1):** job 14981935, 15 runs `runs/S_live.txt` (13 running at submit).
+   When done: `python -m tools.slurm collect runs/S_live.txt`, then (CARC) `python -m agents.review runs/S_live_* --packets-out data/packets/live_r3.json`,
+   locally `python -m agents.review --from-packets data/packets/live_r3.json --round 3`, Engineer triage of
+   any failure, `python -m agents.live report --round 3 --packets data/packets/live_r3.json`. Hard stop Tue Dec 1, 18:00 PST.
 1. Oil extension (14 runs, job 14961189, ~1–2 am Nov 27) → oil table under 0.4.4 → README + website.
 2. **Website oil runs:** one oil droplet on each of the 16 other coatings (PROTOCOL 0.4.3, same 5 + 2 ns
    length and 0.4.4 rule), for the website oil views. Start once the extension shows the rule works;
@@ -299,6 +306,14 @@ rule changes are in the PROTOCOL changelog.
 3. Scaling study: 3 of 13 cases still queued → `sims.scaling analyse` + figure.
 4. Report draft (`docs/report.md`), slides, reproducibility check from a fresh clone.
 5. (Dropped: emailing Prof. Nakano, user's decision Nov 26.)
+
+### Fri Nov 27, 2026, 3:30 pm: agent evaluation package (PROTOCOL 0.4.6)
+
+- Pre-registered section 9, sets frozen and agent code locked before scoring; results in `docs/agent-evaluation.md`.
+- Fault study v3: recorded checks 1/24; Judge alone, Prosecutor alone and both 24/24 with 0/12 false rejections (ceiling).
+- Engineer v2 13/13 acceptable, 0 unsafe (v1 had a duplicated-thermo artefact, disclosed). Reporter 18/18 pass, 32/32
+  tampered summaries rejected. Scientist v2 worse than random at budgets 3 and 5.
+- Live round: Scientist proposed C8/3.0, C10/2.0, C12/4.0, C7/3.5, C11/3.0; 15 runs submitted (job 14981935).
 
 ### Thu Nov 26, 2026, 10 pm: oil
 
