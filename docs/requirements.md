@@ -290,6 +290,9 @@ rule changes are in the PROTOCOL changelog.
 
 ### To-do (kept current)
 
+**Owners (Nov 27):** stage 2 → physics session (Work Session); live agent round → Project scope and results review;
+website (docs/index.html, docs/assets/, tools/site_export.py) → PFAS-free liquid-repellent surfaces.
+
 (On CARC, `data/jobs.csv` has the live-round line uncommitted: run `git checkout data/jobs.csv` before the next `git pull`.)
 
 0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** collected Fri Nov 27: 29/35 passed; 4 failed the
