@@ -1,6 +1,6 @@
 # ForeverFree simulation protocol
 
-**Current version: 0.4.6 (Nov 27, 2026). Changes are listed in the changelog at the end.**
+**Current version: 0.4.7 (Nov 27, 2026). Changes are listed in the changelog at the end.**
 Every run records the protocol version it used. Changing anything below means a new version
 with a dated entry in the changelog; agents cannot edit this file.
 
@@ -402,3 +402,17 @@ and the replay command.
   synthetic packet gets its own thermo lines (same format, energies scaled to its atom count,
   temperatures redrawn, its own step numbers). Same answer key, metrics and three repeats. v1 is reported
   next to v2, not replaced.
+- **0.4.7 (Nov 27, 2026, ~5 pm; before anything below is computed).** Exploratory check of the surface-plane
+  convention; no run setting, threshold, check or pre-registered comparison changes.
+  1. *Why:* the contact angle uses the mean height of the outermost coating atoms as the surface plane. On
+     sparse coatings water reaches that plane; on dense ones it stops about 2 Å above it. With a ~3°/Å
+     sensitivity, part of any packing-density effect could come from the convention.
+  2. *Second convention:* the plane is the height at which water-oxygen density in the droplet core
+     (|x − centre| < 12 Å, over all production frames of `dump_water.lammpstrj`) first reaches half the bulk
+     value (0.03343 Å⁻³), as in `tools/density_profile.py`. The circle fit, frames and boundary rule are unchanged.
+  3. *Scope:* every passed water run (S_* and B_*), re-measured from existing trajectories, no new MD
+     (`python -m tools.plane_check`, `results/plane_check.json`). Reported: per-run angle under both
+     conventions; F8H2 − CH3; the exploratory chain-length × packing trend refitted; and the 0.4.5 stage-2
+     classification repeated under the second convention. All of it is exploratory and reported next to
+     the primary results, which keep the original convention. A conclusion that flips between conventions is
+     reported as convention-dependent. New locked test: `tests/test_plane_check.py`.

@@ -1,6 +1,6 @@
 {
-  "PROTOCOL.md": "3d8445dccd39f229160ab5ea8d868c9ad8d423bd9978443877d8a5edac1825b2",
-  "config/thresholds.json": "bde94b3c12ad4b0c6a365dfd4a4aa99ad82cf3dbc7bcf04b750706d192540ff8",
+  "PROTOCOL.md": "ad0faf06c084841451d56f10825e9c4d0fcfbd5fac879f8c36cad96d43fb01ed",
+  "config/thresholds.json": "8a9c6553c9b63dc5040e3d49ab94ccfb6574db557b8dcd6e50272a132a5b017f",
   "tools/checks.py": "91d63c7737480841263c275c6462be396d44a2ec469624507c39aae98b6bd81b",
   "tools/contact_angle.py": "dbe4bd3756e35102bd9b494e1f3d348e475a5ce0e306d242540b6630d0f91c34",
   "tools/lock.py": "a27267323b455fa822ae0fb9cd57eee9b71f97c1d06506d07042749897a5191e",
@@ -17,6 +17,7 @@
   "tests/test_known_answers.py": "47a60f7b6e17e8acb9e44eab4bb8432a434cc7d7fee70a23ad2260ebf74154a7",
   "tests/test_lock.py": "fd3127682b5d07c64f2e084256b51970d381ddee70f77172392f16c23a4fb269",
   "tests/test_oil_extension.py": "3ec2aff7783da70acbf512665a941169f216148b09eb1e458b0edd5c7d3503cb",
+  "tests/test_plane_check.py": "a82f513ca0a4da864de68489e604cacdace8fbe0af2783e2a66c06a607dea465",
   "tests/test_registry.py": "9b9d052a69e9f1cd790717d7561b88307579116f10b65eafb495ec035d13cc10",
   "tests/test_reporter_integrity.py": "634d2acb73ccfccffeb7bd6e7493cc82d411e17efeae15b24e408f953efb0c8e",
   "tests/test_review_replacements.py": "3737ef70fdeb962363c78c7fd713e4cea58eb813b00348f1f2bd0670885dcdde",
