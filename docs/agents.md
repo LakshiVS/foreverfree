@@ -52,6 +52,14 @@ and 2 summaries were written under the version 2 Reporter (they call some uncorr
 differences "resolved"); replaying them needs the version 2 code (commit 192f2ac's parent history,
 e.g. a2bc760 / b906e1e).
 
+**Current summaries (Nov 27).** Rounds 1 and 2 were summarised again with the version 3 Reporter from
+the same review verdicts and packets: `results/round_1_summary_v3.json` (scope: screening) and
+`results/round_2_summary_v3.json` (scope: exploratory; seeds 4–5 alone are not the pre-registered
+test). Every number is identical to the originals; the difference is labelling (uncorrected screening
+differences now read "resolved, uncorrected, exploratory"; scope and the split of not-accepted runs
+are stated). These are the versions to cite. The originals (`round_1_summary.json`,
+`round_2_summary.json`) are kept unchanged as the record of what the version 2 Reporter wrote.
+
 ## Prompt versions
 - **1** (commit 9471e79): used for the first fault study and the round-0 review. The shared context
   stated the measured references (CH3 130.1°, F8H2 134.6°) and the 15° offset from experiment;
