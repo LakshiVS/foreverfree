@@ -331,12 +331,18 @@ function paintCards(v) {
   imgs.forEach((img) => io.observe(img));
 }
 
-const OIL_RULE = "An oil run counts as settled only if its last four 0.25 ns blocks lie within 8° of each other. Oil droplets fluctuate 5–15° within a run with no drift, so no CH3 or F8H2 run qualifies and the oil follow-up is inconclusive.";
+const OIL_RULES = {
+  "0.4.1": "Settled if the last four 0.25 ns blocks lie within 8° of each other (angle: mean over the last 1 ns).",
+  "0.4.4": "Run extended by 2 ns. Settled if the two 1.5 ns halves of the last 3 ns differ by at most 5° (angle: mean over the last 3 ns).",
+};
 function oilNote(pilot, pairs) {
   if (pilot) return `<div class="stage-note">Oil frames from the 1-ns pilot run before the oil correction.</div>`;
-  const uns = pairs.filter(([, t]) => t && S.trajectories[t].status && S.trajectories[t].status !== "settled").map(([x]) => esc(shortOf(x)));
-  return `<div class="stage-note">One oil run per surface, with that run’s own angle; no comparison with F8H2 is made.${uns.length ? `<br>Not settled under the protocol rule: ${uns.join(", ")}` : ""}
-    <button type="button" class="info" aria-label="The protocol rule" data-tip="${OIL_RULE}">i</button></div>`;
+  const shown = pairs.filter(([, t]) => t && S.trajectories[t].status);
+  const uns = shown.filter(([, t]) => S.trajectories[t].status !== "settled").map(([x]) => esc(shortOf(x)));
+  const rules = [...new Set(shown.map(([, t]) => S.trajectories[t].rule))].filter(Boolean);
+  const tipText = rules.map((r) => `Protocol ${r}: ${OIL_RULES[r]}`).join("<br>") + "<br>No F8H2 oil run settles, so the oil comparison is inconclusive.";
+  return `<div class="stage-note">One oil run per surface, with that run’s own angle (exploratory); no comparison with F8H2 is made.${uns.length ? `<br>Not settled under the protocol rule: ${uns.join(", ")}` : ""}
+    <button type="button" class="info" aria-label="The protocol rule" data-tip="${esc(tipText).replace(/&lt;br&gt;/g, "<br>")}">i</button></div>`;
 }
 
 // ---------- coating page: this coating vs F8H2, water or oil ----------

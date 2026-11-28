@@ -146,10 +146,13 @@ def _traj_info(run):
     """Run shown for a trajectory; for oil, that run's own angle and whether it settled under
     the protocol rule (results/oil_followup.json). No oil mean or comparison is implied."""
     info = {"run": run, "pilot": run.startswith("H_")}
-    for surf in ((_load("oil_followup") or {}).get("surfaces", {})).values():
-        for r in surf.get("runs", []):
-            if r["run"] == run:
-                info.update(angle=_r(r.get("angle_deg")), status=r.get("status"))
+    of = _load("oil_followup") or {}
+    # the 0.4.4 extension (last 3 ns) where it exists for this run, else the 0.4.1 rule (last 1 ns)
+    for block, rule in ((of, "0.4.1"), (of.get("extended_0_4_4", {}), "0.4.4")):
+        for surf in block.get("surfaces", {}).values():
+            for r in surf.get("runs", []):
+                if r["run"] == run and r.get("angle_deg") is not None:
+                    info.update(angle=_r(r["angle_deg"]), status=r.get("status"), rule=rule)
     return info
 
 
