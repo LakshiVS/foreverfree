@@ -1,0 +1,38 @@
+{
+  "session": "report-r1-v3",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "reporter": "44b563bed83817be96fc42ac0e2596c78dbd5574c159b247c231d0cfe0a3a42a"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.7",
+  "inputs_sha256": {
+    "data/packets/screen.json": "efdfedb5a9c95ffb38152a7c84fe41d493b841a54e66fc84023c07f6d448f7a0"
+  },
+  "calls": [
+    {
+      "n": 1,
+      "role": "reporter",
+      "time": "2026-11-27T16:26:47",
+      "prompt_digest": "35555fb3801dc09f",
+      "request_id": "req_011ChUNq21xqcuKejN9DgwwR",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 5265,
+        "output": 1029
+      },
+      "rule_violations": [],
+      "output_sha256": "f404058e11812de2a7017845cedf02afc6442f35becfb5a9c039f7a2d8585e46"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=report-r1-v3 <the same command>   (answers come from logs/agents/report-r1-v3)"
+}
