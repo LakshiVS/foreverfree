@@ -30,15 +30,27 @@ the prose.
 
 ## What is locked and what is not
 `tools/lock.py` locks the protocol, thresholds, checks, contact-angle code, tests and the
-candidate catalogue (SHA-256, verified in CI). **The agent code is outside that lock**: prompts,
-schemas, validation rules, the review set-ups and the fault-study scoring in `agents/`. Instead,
+candidate catalogue (SHA-256, verified in CI). **Since PROTOCOL 0.4.6 (Nov 27) the agent code is
+locked too**: `agents/*.py` (prompts, schemas, validation rules, review set-ups, scoring) and the
+frozen evaluation sets (`data/faults_v3`, `data/engineer_eval*`, `data/reporter_eval`). Before
+0.4.6 it was outside the lock; results from that time are tied to their code by the SHA-256 that
 every logged call (`logs/agents/<session>/NNN_<role>.json`, field `agent_code`) and every saved
-agent result (`meta.agent_code_sha`, `prompt_version`) records the SHA-256 of each agent file, so
-any result can be tied to the exact code and prompts that produced it.
+agent result (`meta.agent_code_sha`, `prompt_version`) records. Each session also has a manifest
+(`results/manifests/<session>.json`, `python -m agents.manifest`).
 
 Every result also records the model that actually answered (`meta.models_used`,
 `meta.fallback_used`): calls request `claude-opus-5-5` with server-side fallback enabled, so a
 different model may answer if the first is unavailable.
+
+**What changed between versions, and what it affects.** Prompt version 3 (0.4.6) changed only the
+Reporter: it must state the round's scope and split not-accepted runs into crashed, failed checks
+and review rejections, and it may not write numbers as words. Its facts mark non-confirmatory
+comparisons "uncorrected, exploratory" and use Holm in confirmatory rounds. The Scientist,
+Engineer, Prosecutor and Judge prompts are the same as in version 2, so the round 1 and 2 reviews,
+the held-out fault study and both Scientist benchmarks were made with today's prompts. The round 1
+and 2 summaries were written under the version 2 Reporter (they call some uncorrected screening
+differences "resolved"); replaying them needs the version 2 code (commit 192f2ac's parent history,
+e.g. a2bc760 / b906e1e).
 
 ## Prompt versions
 - **1** (commit 9471e79): used for the first fault study and the round-0 review. The shared context
