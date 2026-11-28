@@ -92,16 +92,19 @@ def _complete(d: Path) -> bool:
     return log.exists() and "FOREVERFREE_RUN_COMPLETE" in log.read_text(errors="replace")
 
 
-def extend_runs(list_file: Path) -> list[str]:
-    """PROTOCOL 0.4.4 item 1: continue every completed O_ run for 2 ns from its final state."""
+def extend_runs(list_file: Path, only: Path | None = None) -> list[str]:
+    """PROTOCOL 0.4.4 item 1: continue every completed O_ run for 2 ns from its final state.
+    Runs that already have an extension are left alone (never rebuilt); `only` limits it to a run list."""
     from sims.extend import build
     from tools import forcefield as ff
     names = []
+    keep = {Path(l.strip()).name for l in only.read_text().split()} if only else None
     for d in sorted(RUNS.glob("O_*_s*")):
-        if not d.is_dir() or not _complete(d):
+        if not d.is_dir() or not _complete(d) or (keep is not None and d.name not in keep):
             continue
-        if (d / "ext" / "in.lammps").exists():
-            raise SystemExit(f"{d.name}/ext already built; never rebuild in place")
+        if (d / "ext").exists():
+            print(f"{d.name}: ext exists, left as is")
+            continue
         build(d, EXT_NS, hf_scale=ff.HF_SCALE_SONG2003)
         names.append(f"runs/{d.name}/ext")
         print(f"{d.name}: +{EXT_NS} ns -> {d.name}/ext")
@@ -182,10 +185,11 @@ def main(argv=None):
     b.add_argument("--list", type=Path, required=True)
     e = sub.add_parser("extend")
     e.add_argument("--list", type=Path, required=True)
+    e.add_argument("--only", type=Path, help="run list to restrict to (e.g. runs/O_grid.txt)")
     sub.add_parser("table")
     a = ap.parse_args(argv)
     if a.cmd == "extend":
-        names = extend_runs(ROOT / a.list if not a.list.is_absolute() else a.list)
+        names = extend_runs(ROOT / a.list if not a.list.is_absolute() else a.list, (ROOT / a.only) if a.only else None)
         print(f"{len(names)} extensions; python -m tools.slurm submit {a.list} --time 08:00:00")
         return
     if a.cmd == "build":
