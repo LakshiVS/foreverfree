@@ -288,39 +288,22 @@ Where the project stands, newest entry first. Each entry: what is done, what is 
 Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
 rule changes are in the PROTOCOL changelog.
 
-### To-do (kept current)
+### To-do (kept current, Fri Nov 27 ~5 pm)
 
-**Owners (Nov 27):** stage 2 → physics session (Work Session); live agent round → Project scope and results review;
-website (docs/index.html, docs/assets/, tools/site_export.py) → PFAS-free liquid-repellent surfaces.
+**Owners:** stage 2, oil runs, plane check, scaling → physics session (Work Session); live agent round and
+agents/ → Project scope and results review; website (docs/index.html, docs/assets/, tools/site_export.py)
+→ PFAS-free liquid-repellent surfaces; README as the presentation → to be assigned by the user. No slides.
 
-(On CARC, `data/jobs.csv` has the live-round line uncommitted: run `git checkout data/jobs.csv` before the next `git pull`.)
-
-0. **Stage 2 (PROTOCOL 0.4.5), the decisive water test:** collected Fri Nov 27: 29/35 passed; 4 failed the
-   halves check (S_alk_c14_d35_s8, S_alk_c12_d35_s6, S_alk_c12_d35_s8, B_f8h_s11) and 2 crashed silently
-   (S_alk_c14_d25_s6, s9). One replacement each (seed 100 + s), job 14982401, `runs/stage2_repl.txt`, 6 h limit.
-   When done: (CARC) `python -m tools.slurm collect runs/stage2_repl.txt` → `python -m sims.screen table` →
-   `python -m sims.analysis confirm2` → README/website. Answer only after the replacements (no early result saved).
-0b. **Live agent round (PROTOCOL 9.1):** job 14981935, 15 runs `runs/S_live.txt` (13 running at submit).
-   When done: `python -m tools.slurm collect runs/S_live.txt`, then (CARC) `python -m agents.review runs/S_live_* --packets-out data/packets/live_r3.json`,
-   locally `python -m agents.review --from-packets data/packets/live_r3.json --round 3`, Engineer triage of
-   any failure, `python -m agents.live report --round 3 --packets data/packets/live_r3.json`. Hard stop Tue Dec 1, 18:00 PST.
-1. ✅ Oil extension done (Nov 27): 7 of 13 runs settle under the 3 ns rule, but no F8H2 run does (s1 extension
-   crashed, s2 drifts) → oil comparison stays **inconclusive**. Exploratory: F8H2 ≈ 77°, CH3 ≈ 61°, finalists ≈ 47–57°.
-2. **Website oil runs:** one oil droplet on each of the 16 other coatings (PROTOCOL 0.4.3, same 5 + 2 ns
-   length and 0.4.4 rule), for the website oil views. The 3 ns rule settles only about half of oil runs, so
-   these would mainly be movies, not numbers; needs the user's go-ahead;
-   about 10–12 GPU-h each, ~1 day in the queue.
-3. Scaling study: 3 of 13 cases still queued → `sims.scaling analyse` + figure.
-4. Report draft (`docs/report.md`), slides, reproducibility check from a fresh clone.
-5. (Dropped: emailing Prof. Nakano, user's decision Nov 26.)
-
-### Fri Nov 27, 2026, 3:30 pm: agent evaluation package (PROTOCOL 0.4.6)
-
-- Pre-registered section 9, sets frozen and agent code locked before scoring; results in `docs/agent-evaluation.md`.
-- Fault study v3: recorded checks 1/24; Judge alone, Prosecutor alone and both 24/24 with 0/12 false rejections (ceiling).
-- Engineer v2 13/13 acceptable, 0 unsafe (v1 had a duplicated-thermo artefact, disclosed). Reporter 18/18 pass, 32/32
-  tampered summaries rejected. Scientist v2 worse than random at budgets 3 and 5.
-- Live round: Scientist proposed C8/3.0, C10/2.0, C12/4.0, C7/3.5, C11/3.0; 15 runs submitted (job 14981935).
+0. **Stage 2 (PROTOCOL 0.4.5):** 29/35 passed; 6 replacements (job 14982401) queued. Job 14985304 starts
+   automatically after them: collect → screen table → `confirm2` → plane check → push. Then README + tell
+   the website session.
+1. ✅ Oil extension (0.4.4) done: still inconclusive (no settled F8H2 run). README and site updated.
+2. **Website oil runs (0.4.3, user approved Nov 27):** 16 runs submitted (job 14984962, 18 h limit, ~12 h each).
+   When done: `sims.oil_followup extend` (2 ns) → submit → table → `site_export carc` (website session).
+3. **Plane check (0.4.7, user approved Nov 27):** exploratory re-measure with the water half-density plane;
+   runs inside job 14985304 → `results/plane_check.json` → README.
+4. Scaling: 3 cases (14910668/69, 14910746) still queued → `sims.scaling analyse` + figure.
+5. Report draft, reproducibility check from a fresh clone.
 
 ### Thu Nov 26, 2026, 10 pm: oil
 
