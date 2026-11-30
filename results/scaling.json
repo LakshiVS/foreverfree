@@ -9,7 +9,8 @@
     "atoms": 20856,
     "hardware": "NVIDIA A40",
     "speedup": 1.0,
-    "efficiency": 1.0
+    "efficiency": 1.0,
+    "weak_efficiency": 1.0
   },
   "gpu_r1_n2": {
     "mode": "gpu",
@@ -31,7 +32,8 @@
     "ns_per_day": 12.611,
     "steps_per_s": 72.978,
     "atoms": 41712,
-    "hardware": "NVIDIA A40"
+    "hardware": "NVIDIA A40",
+    "weak_efficiency": 0.7745489280407556
   },
   "gpu_r4_n1": {
     "mode": "gpu",

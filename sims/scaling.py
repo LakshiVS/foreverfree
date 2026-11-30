@@ -106,14 +106,19 @@ def analyse() -> dict:
         if base:
             r["speedup"] = r["ns_per_day"] / base["ns_per_day"]
             r["efficiency"] = r["speedup"] / r["ranks"]
-    weak = [res.get(k) for k in ("gpu_r1_n1", "gpu_r2_n2", "gpu_r4_n4")]
-    if all(weak):
-        for w in weak:  # ideal weak scaling keeps steps/s constant
-            w["weak_efficiency"] = w["steps_per_s"] / weak[0]["steps_per_s"]
+    _weak(res)
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "scaling.json").write_text(json.dumps(res, indent=2))
     _plot(res)
     return res
+
+
+def _weak(res: dict) -> None:
+    """Weak-scaling efficiency for every GPU weak case that ran (ideal keeps steps/s constant)."""
+    if "gpu_r1_n1" in res:
+        for k in ("gpu_r1_n1", "gpu_r2_n2", "gpu_r4_n4"):
+            if k in res:
+                res[k]["weak_efficiency"] = res[k]["steps_per_s"] / res["gpu_r1_n1"]["steps_per_s"]
 
 
 def _plot(res: dict) -> None:
@@ -140,7 +145,11 @@ def _plot(res: dict) -> None:
         axes[2].plot(x, y, "o-")
         axes[2].axhline(1.0, ls=":", color="grey")
         axes[2].set(xlabel="GPUs (system grows with them)", ylabel="weak-scaling efficiency",
-                    title="Weak scaling, GPUs", ylim=(0, 1.1))
+                    title="Weak scaling, GPUs", ylim=(0, 1.1), xticks=[1, 2, 4])
+    missing = [k for k in ("gpu_r4_n4", "gpu_r1_n4") if k not in res]
+    if missing:
+        fig.text(0.5, 0.005, "4-GPU cases (2 nodes x 2 A40) not run: still queued on CARC at the deadline",
+                 ha="center", fontsize=8, color="0.35")
     fig.tight_layout()
     (ROOT / "results" / "figures").mkdir(parents=True, exist_ok=True)
     fig.savefig(ROOT / "results" / "figures" / "scaling.png", dpi=150)
