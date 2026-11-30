@@ -9,7 +9,7 @@ Decisions travel through git: commit here, `git pull` on CARC, build and submit 
       (CARC) python -m agents.review runs/S_live_* --packets-out data/packets/live_r3.json
   python -m agents.review --from-packets data/packets/live_r3.json --round 3   # Prosecutor -> Judge
   (CARC) python -m agents.live engineer runs/<failed> ... --packets-out data/packets/eng_r3.json
-  python -m agents.live engineer --from-packets data/packets/eng_r3.json      # Engineer triage
+  python -m agents.live engineer --from-packets data/packets/eng_r3.json --tag r3   # Engineer triage
   python -m agents.live report --round 3 --packets data/packets/live_r3.json  # Reporter summary
 """
 from __future__ import annotations
@@ -98,14 +98,19 @@ def engineer_packets(runs: list[Path]) -> dict:
     return packets
 
 
-def engineer(packets: dict[str, dict], llm: LLM | None = None) -> dict:
+def engineer(packets: dict[str, dict], llm: LLM | None = None, tag: str | None = None) -> dict:
+    """Triage failed runs. `tag` (e.g. "r3") gives the output and the call logs their own names, so a
+    later triage never overwrites an earlier one; without a tag an existing file is refused."""
+    dest = ROOT / "results" / (f"engineer_actions_{tag}.json" if tag else "engineer_actions.json")
+    if dest.exists() and llm is None:
+        raise SystemExit(f"{dest.relative_to(ROOT)} exists: pass --tag (e.g. r4) so earlier triage is kept")
     left = {k: int(p.get("resubmits_left", 0)) for k, p in packets.items()}
-    llm = llm or LLM(session="engineer")
+    llm = llm or LLM(session=f"engineer-{tag}" if tag else "engineer")
     rep = llm.ask("engineer", roles.ENGINEER, "FAILED RUNS\n\n" + roles.packet_text(packets), roles.EngineerReport,
                   check=lambda x: roles.check_engineer(x, packets, left))
     out = {"actions": rep.model_dump()["actions"], "resubmits_left": left, "meta": llm.meta()}
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "engineer_actions.json").write_text(json.dumps(out, indent=2))
+    dest.write_text(json.dumps(out, indent=2))
     for a in rep.actions:
         print(f"{a.run_id}: {a.action} - {a.diagnosis}")
     return out
@@ -144,6 +149,7 @@ def main(argv=None):
     e.add_argument("runs", nargs="*", type=Path)
     e.add_argument("--packets-out", type=Path, help="(CARC) only write packets with log tails, no API")
     e.add_argument("--from-packets", type=Path, help="triage packets built elsewhere")
+    e.add_argument("--tag", help="name for this triage (e.g. r4): results/engineer_actions_<tag>.json, logs engineer-<tag>")
     r = sub.add_parser("report")
     r.add_argument("--round", type=int, required=True)
     r.add_argument("--packets", type=Path, required=True, help="the evidence packets reviewed in this round")
@@ -158,7 +164,7 @@ def main(argv=None):
             a.packets_out.write_text(json.dumps(packets, indent=1, default=float))
             print(f"{len(packets)} packets -> {a.packets_out}")
             return
-        engineer(packets)
+        engineer(packets, tag=a.tag)
     else:
         report(a.round, json.loads(a.packets.read_text()), scope=a.scope)
 

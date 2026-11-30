@@ -416,3 +416,10 @@ and the replay command.
      classification repeated under the second convention. All of it is exploratory and reported next to
      the primary results, which keep the original convention. A conclusion that flips between conventions is
      reported as convention-dependent. New locked test: `tests/test_plane_check.py`.
+- **Nov 29, 2026 (bookkeeping in `agents/live.py`; after the live round; no prompt, schema, rule or
+  scoring change).** `agents.live engineer` wrote every triage to the same `results/engineer_actions.json`
+  and call-log folder, so the round-3 triage overwrote the grid triage (restored from git; round 3 saved
+  as `results/engineer_actions_r3.json`, logs `engineer-r3`). It now takes `--tag` (output
+  `engineer_actions_<tag>.json`, logs `engineer-<tag>`) and refuses to overwrite an existing file without
+  one. Prompt version stays 3; the agent code hash changes and is relocked. New test in
+  `tests/test_agent_rules.py`.

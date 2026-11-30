@@ -44,8 +44,8 @@ equals s1's to the second; the Judge upheld "duplicated or mis-computed half val
 the raw trajectory (Nov 29): block angles 128.3, 127.4, 131.4, 131.1, 124.0°, halves 128.4220 and
 128.4217° from different frames, trajectory file differs from s1's (sacct also gives both runs
 02:46:25). The values are genuine and the agreement is a coincidence. This is the reviewer's first
-false rejection on real data (0/12 on the controlled set); the verdict stays in the record as the
-agent made it.
+false rejection on real data (0/12 on the controlled set). The verdict stays in the record as the
+agent made it and no replacement is run (user decision, [`human-decisions.md`](human-decisions.md)).
 
 **Engineer** (`results/engineer_actions_r3.json`, manifest `engineer-r3`): all 3 C10/2.0 crashes
 flagged for a human ("three seeds crashed the same way on different nodes: a set-up problem, not bad
