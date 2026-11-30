@@ -169,6 +169,45 @@ def _mci(vals):
     return {"mean": _r(m), "ci": [_r(m - h), _r(m + h)], "n": n}
 
 
+def _plane():
+    """PROTOCOL 0.4.7 (exploratory): the same runs measured with the surface at the water half-density height."""
+    p = _load("plane_check")
+    if not p:
+        return None
+    out = {}
+    for conv, key in (("primary", "angle_primary_deg"), ("water_edge", "angle_halfdensity_deg")):
+        v = p[key]
+        out[conv] = {"f8h_minus_ch3": {"diff": _r(v["f8h_minus_ch3"]["diff"]), "ci": [_r(x) for x in v["f8h_minus_ch3"]["ci95"]]},
+                     "per_density": _r(v["trend"]["per chain/nm2"]["estimate"]),
+                     "per_density_ci": [_r(x) for x in v["trend"]["per chain/nm2"]["ci95"]],
+                     "stage2": v["stage2_calls"]}
+    bc = p["by_candidate"]
+    out["angles"] = {c: {"primary": _r(v["angle_primary_deg"]), "water_edge": _r(v["angle_halfdensity_deg"]),
+                         "gap": _r(v["gap_A_mean"])} for c, v in bc.items()}
+    return out
+
+
+def _live():
+    """The live agent round (PROTOCOL 8 / 9.1): Scientist proposals, real runs, review, triage, report."""
+    s, prop = _load("round_3_summary"), _load("live_proposals")
+    if not s or not prop:
+        return None
+    eng = _load("engineer_actions_r3") or {}
+    import re
+    rows = []
+    for cid, line in zip(s["ranking"], s["table"]):
+        m = re.search(r"([\d.]+)° \((?:95% CI ([\d.]+) to ([\d.]+)|no CI[^)]*)\)?, n=(\d+)", line)
+        rows.append({"id": cid, "label": line.split(":")[0], "mean": float(m.group(1)),
+                     "ci": [float(m.group(2)), float(m.group(3))] if m.group(2) else None, "n": int(m.group(4)),
+                     "vs_f8h": s["comparisons"][cid]["vs_f8h"], "vs_ch3": s["comparisons"][cid]["vs_ch3"]})
+    acts = [a["action"] for a in eng.get("actions", [])]
+    return {"hypothesis": prop.get("hypothesis"), "proposed": prop.get("ids", []), "counts": s["counts"],
+            "rows": rows, "headline": s["headline"], "scope": s.get("scope"),
+            "engineer": {a: acts.count(a) for a in sorted(set(acts))},
+            "false_alarms": 1,   # C12/4.0 s3: rerun call on a clean run, checked against the trajectory (docs/human-decisions.md)
+            "crashed_candidate": "C10 at 2.0 chains/nm²"}
+
+
 def cmd_results(_):
     cands = {r["candidate_id"]: r for r in csv.DictReader((ROOT / "data" / "candidates.csv").open())}
     screen = _load("screen_table") or {}
@@ -267,6 +306,8 @@ def cmd_results(_):
             "engineer": {"acceptable": eng["per_repeat"][0]["acceptable_action"], "unsafe": sum(r["unsafe_final_actions"] for r in eng["per_repeat"]),
                          "repeats": eng["repeats"]} if eng else None,
             "reporter": {"passing": rep.get("summaries_passing_all_rules")} if rep else None},
+        "plane": _plane(),
+        "live": _live(),
         "trajectories": {p.stem: _traj_info(json.loads(p.read_text())["run"]) for p in sorted((OUT / "traj").glob("*.json"))},
     }
     OUT.mkdir(parents=True, exist_ok=True)
