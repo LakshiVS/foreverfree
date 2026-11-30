@@ -154,7 +154,6 @@ function home(v) {
       <p class="lede">PFAS, known as forever chemicals, make coatings repel water but persist in the environment for decades. This project uses molecular simulation to test whether fluorine-free coatings can match them, and evaluates whether AI agents can carry out that research reliably.</p>
       <div class="stats">
         <div class="stat f"><b>${f1(F.mean)}°</b><span>Water contact angle on the fluorinated reference</span></div>
-        <div class="stat w"><b>0 of ${fin}</b><span>Finalists that matched the fluorinated reference</span></div>
         <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>Coatings simulated</span></div>
       </div>
       <div class="cta"><a class="btn primary" href="#results">See the results ${arrow()}</a><a class="btn" href="#explore">Explore the coatings</a></div>
@@ -284,8 +283,7 @@ function explore(v) {
   <div class="page gallery-page">
     <div class="page-head"><span class="eyebrow">Fluorine-free coatings</span><h1>Explore the coatings</h1>
       <div class="intro">
-        <p>Each card shows one fluorine-free coating with its chemical structure and packing density. The angle on the card is its water contact angle, averaged over three screening simulations, and the cards are ordered from highest to lowest. The fluorinated reference, F8H2, reaches ${f1(F.mean)}°.</p>
-        <p>The three coatings marked as finalists scored highest and were simulated again. On those new simulations all three fell below F8H2. Select any card to watch a water droplet settle on that coating next to F8H2.</p>
+        <p>Coatings are ordered by water contact angle, from highest to lowest. The fluorinated reference, F8H2, reaches ${f1(F.mean)}°. Select a card to watch a droplet settle on that coating.</p>
       </div></div>
     <div class="filters" role="group" aria-label="Packing density">
       ${dens.map((d) => `<button type="button" data-d="${d}" aria-pressed="${galleryFilter === d}">${d === "all" ? "All" : `${d} chains/nm²`}</button>`).join("")}
