@@ -1,0 +1,132 @@
+{
+  "gpu_r1_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 16.281,
+    "steps_per_s": 94.22,
+    "atoms": 20856,
+    "hardware": "NVIDIA A40",
+    "speedup": 1.0,
+    "efficiency": 1.0
+  },
+  "gpu_r1_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 21.54,
+    "steps_per_s": 124.655,
+    "atoms": 20856,
+    "hardware": "NVIDIA A40",
+    "speedup": 1.3230145568454026,
+    "efficiency": 0.6615072784227013
+  },
+  "gpu_r2_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 2,
+    "ns_per_day": 12.611,
+    "steps_per_s": 72.978,
+    "atoms": 41712,
+    "hardware": "NVIDIA A40"
+  },
+  "gpu_r4_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 3.652,
+    "steps_per_s": 21.132,
+    "atoms": 83424,
+    "hardware": "NVIDIA A40",
+    "speedup": 1.0,
+    "efficiency": 1.0
+  },
+  "gpu_r4_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 6.132,
+    "steps_per_s": 35.487,
+    "atoms": 83424,
+    "hardware": "NVIDIA A40",
+    "speedup": 1.6790799561883898,
+    "efficiency": 0.8395399780941949
+  },
+  "cpu_r1_n1": {
+    "mode": "cpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 1.033,
+    "steps_per_s": 5.977,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7282 16-Core Processor",
+    "speedup": 1.0,
+    "efficiency": 1.0
+  },
+  "cpu_r1_n2": {
+    "mode": "cpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 1.583,
+    "steps_per_s": 9.159,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7282 16-Core Processor",
+    "speedup": 1.5324298160697,
+    "efficiency": 0.76621490803485
+  },
+  "cpu_r1_n4": {
+    "mode": "cpu",
+    "ranks": 4,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 1.616,
+    "steps_per_s": 9.349,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7282 16-Core Processor",
+    "speedup": 1.5643756050338822,
+    "efficiency": 0.39109390125847054
+  },
+  "cpu_r1_n8": {
+    "mode": "cpu",
+    "ranks": 8,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 2.114,
+    "steps_per_s": 12.232,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7282 16-Core Processor",
+    "speedup": 2.046466602129719,
+    "efficiency": 0.2558083252662149
+  },
+  "cpu_r1_n16": {
+    "mode": "cpu",
+    "ranks": 16,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 3.397,
+    "steps_per_s": 19.661,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7282 16-Core Processor",
+    "speedup": 3.2884801548886737,
+    "efficiency": 0.2055300096805421
+  },
+  "cpu_r1_n32": {
+    "mode": "cpu",
+    "ranks": 32,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 7.381,
+    "steps_per_s": 42.712,
+    "atoms": 20856,
+    "hardware": "Model name:          AMD EPYC 7313 16-Core Processor",
+    "speedup": 7.145208131655373,
+    "efficiency": 0.2232877541142304
+  }
+}
