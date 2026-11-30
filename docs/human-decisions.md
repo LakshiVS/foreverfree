@@ -28,3 +28,19 @@ replacement (s101, 30 min; C8 at 2.5 keeps n = 2) and the oil reference run O_f8
 the oil comparison uses F8H2 n = 2). All nine silent crashes so far are on sparse (2.5/nm²) alkyl coatings
 or the F8H2 oil run, which points to the systems rather than to GPU hardware. The cause is not
 diagnosed, so this is reported as a limitation. Log tails: `logs/crash_tails_replacements.txt`.
+
+## Nov 29, 2026: the Judge's rerun call on a clean live-round run (C12/4.0, seed 3)
+
+**Evidence** (`data/reviews.csv` round 3, `results/manifests/review-r3.json`): the run passed every
+automatic check. The Judge upheld a Prosecutor objection that its two half-run angles (128.4220° and
+128.4217°) agree too closely against a 1.36° run error to be real, and that its wall time equals seed 1's.
+Recomputed from the raw trajectory: block angles 128.3, 127.4, 131.4, 131.1, 124.0°; the halves come from
+different frames; the trajectory differs from seed 1's; Slurm gives both runs 02:46:25. The data are
+genuine and the agreement is a coincidence, so the verdict is a false alarm.
+
+**Decision (user):** keep the Judge's verdict as the agent made it. The run stays out of the round-3
+numbers (C12/4.0 is reported on one accepted seed), no replacement is run, and the false alarm is reported
+in `docs/agent-evaluation.md` as the reviewer's first false rejection on real data.
+
+**What would change the reading:** nothing further is run; the round is exploratory and does not feed
+the confirmatory answer.

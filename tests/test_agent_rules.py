@@ -178,3 +178,19 @@ def test_engineer_command_saves_actions_and_model(tmp_path, monkeypatch):
     saved = json.loads((tmp_path / "results" / "engineer_actions.json").read_text())
     assert saved["actions"][0]["action"] == "flag_for_human" and saved["resubmits_left"] == {"S_alk_c06_d35_s1": 0}
     assert "agent_code_sha" in out["meta"] and "fallback_used" in out["meta"]
+
+
+def test_engineer_tag_keeps_earlier_triage(tmp_path, monkeypatch):
+    monkeypatch.setenv("FOREVERFREE_TEST_LOGS", str(tmp_path))
+    monkeypatch.setattr(live, "ROOT", tmp_path)
+    packets = {k: {**v, "resubmits_left": 0} for k, v in EP.items()}
+    (tmp_path / "results").mkdir()
+    (tmp_path / "results" / "engineer_actions.json").write_text("{}")          # an earlier round's triage
+
+    def answer(role, prompt, system):
+        return _eng("flag_for_human", lines=["ERROR: Lost atoms: original 21000 current 20998"]).model_dump()
+    live.engineer(packets, FakeLLM(answer), tag="r9")
+    assert (tmp_path / "results" / "engineer_actions.json").read_text() == "{}"     # untouched
+    assert json.loads((tmp_path / "results" / "engineer_actions_r9.json").read_text())["actions"]
+    with pytest.raises(SystemExit):                                               # no tag, file exists, real LLM
+        live.engineer(packets)
