@@ -72,21 +72,7 @@ The study ran in two stages, and every decision was written down in [PROTOCOL.md
 
 Five agents, each a call to Claude (claude-opus-5-5), handle the decisions. Plain Python code carries out every action and enforces rules that the agents cannot override. No agent runs commands directly, and every agent call is logged.
 
-```mermaid
-flowchart LR
-    SCI["🧪 Scientist<br/>proposes coatings"] --> BUILD["Python builds<br/>the simulation"]
-    BUILD --> GPU["⚙️ GPU simulations<br/>Slurm job arrays on CARC"]
-    GPU --> CHK["Automatic checks"]
-    GPU -- crash --> ENG["🔧 Engineer<br/>diagnoses the failure"]
-    ENG -- resubmit --> GPU
-    ENG -- unclear --> HUM
-    CHK --> PRO["⚖️ Prosecutor<br/>raises objections"]
-    PRO --> JUD["⚖️ Judge<br/>accept, reject or rerun"]
-    JUD --> REG[("Registry of<br/>every run")]
-    REG --> REP["📝 Reporter<br/>writes the summary"]
-    REP --> HUM["👤 Human review"]
-    REG --> SCI
-```
+<p align="center"><img src="results/figures/workflow.png" alt="How the AI agents, plain code, the GPU cluster and the human reviewer work together" width="100%"></p>
 
 | Agent | Job | Rule enforced by code |
 | --- | --- | --- |

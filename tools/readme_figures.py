@@ -179,8 +179,75 @@ def banner() -> None:
     img.save(FIG / "banner.png", optimize=True)
 
 
+def workflow() -> None:
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+    AGENT, CODE, HW, HUMAN = ("#fde6d8", ORANGE), ("#ecebe7", INK2), ("#dceafb", BLUE), ("#dff1e4", GREEN)
+    fig, ax = plt.subplots(figsize=(12, 5.4), facecolor=SURFACE)
+    ax.set_xlim(0, 11.7)
+    ax.set_ylim(0, 5.4)
+    ax.axis("off")
+    bw, bh = 2.5, 0.95
+    nodes = {
+        "sci": (1.35, 4.3, "Scientist", "proposes coatings", AGENT),
+        "build": (4.3, 4.3, "Python code", "builds each simulation", CODE),
+        "gpu": (7.25, 4.3, "GPU simulations", "Slurm arrays on CARC", HW),
+        "chk": (10.35, 4.3, "Automatic checks", "fixed pass or fail rules", CODE),
+        "eng": (7.25, 2.6, "Engineer", "diagnoses crashes", AGENT),
+        "pro": (10.35, 2.6, "Prosecutor", "raises objections", AGENT),
+        "jud": (10.35, 0.9, "Judge", "accept, reject or rerun", AGENT),
+        "reg": (7.25, 0.9, "Registry", "every run, kept or not", CODE),
+        "rep": (4.3, 0.9, "Reporter", "writes the summary", AGENT),
+        "hum": (1.35, 0.9, "Human review", "final sign-off", HUMAN),
+    }
+    for x, y, t, s, (fc, ec) in nodes.values():
+        ax.add_patch(FancyBboxPatch((x - bw / 2, y - bh / 2), bw, bh, boxstyle="round,pad=0.02,rounding_size=0.14",
+                                    fc=fc, ec=ec, lw=1.6))
+        ax.text(x, y + 0.14, t, ha="center", va="center", fontsize=12.5, weight="bold", color=INK)
+        ax.text(x, y - 0.2, s, ha="center", va="center", fontsize=9.5, color=INK2)
+
+    def arrow(a, b, label=None, rad=0.0, side=(0, 0), color=INK2, dy=0.12):
+        (x1, y1), (x2, y2) = nodes[a][:2], nodes[b][:2]
+        if abs(y1 - y2) < 0.01:
+            sx = 1 if x2 > x1 else -1
+            p1, p2 = (x1 + sx * bw / 2, y1 + side[0]), (x2 - sx * bw / 2, y2 + side[1])
+        else:
+            sy = 1 if y2 > y1 else -1
+            p1, p2 = (x1 + side[0], y1 + sy * bh / 2), (x2 + side[1], y2 - sy * bh / 2)
+        ax.add_patch(FancyArrowPatch(p1, p2, arrowstyle="-|>", mutation_scale=16, lw=1.6, color=color,
+                                     connectionstyle=f"arc3,rad={rad}"))
+        if label:
+            vert = abs(y1 - y2) > 0.01
+            left = vert and side[0] < 0
+            ax.text((p1[0] + p2[0]) / 2 + ((-0.12 if left else 0.12) if vert else 0), (p1[1] + p2[1]) / 2 + (0 if vert else dy),
+                    label, ha=("right" if left else "left") if vert else "center", va="center" if vert else "bottom",
+                    fontsize=9.5, color=color, style="italic")
+    arrow("sci", "build")
+    arrow("build", "gpu")
+    arrow("gpu", "chk")
+    arrow("gpu", "eng", "crashed", side=(-0.35, -0.35), color=ORANGE)
+    arrow("eng", "gpu", "resubmit", side=(0.35, 0.35), color=ORANGE)
+    arrow("chk", "pro")
+    arrow("pro", "jud")
+    arrow("jud", "reg")
+    arrow("reg", "rep")
+    arrow("rep", "hum")
+    arrow("hum", "sci", "approves the next round", color=BLUE)
+    ax.add_patch(FancyArrowPatch((nodes["eng"][0] - bw / 2, nodes["eng"][1]), (nodes["hum"][0] + bw / 2, nodes["hum"][1] + 0.25),
+                                 arrowstyle="-|>", mutation_scale=16, lw=1.4, color=ORANGE, ls="--",
+                                 connectionstyle="arc3,rad=0.15"))
+    ax.text(4.6, 2.95, "unclear cause:\nask a human", fontsize=9, color=ORANGE, style="italic", ha="center")
+    for i, (lab, (fc, ec)) in enumerate([("AI agent (Claude)", AGENT), ("Plain code", CODE), ("GPU cluster", HW),
+                                          ("Human", HUMAN)]):
+        x = 0.4 + i * 2.2
+        ax.add_patch(FancyBboxPatch((x, 5.08), 0.28, 0.2, boxstyle="round,pad=0.01,rounding_size=0.05", fc=fc, ec=ec, lw=1.2))
+        ax.text(x + 0.4, 5.18, lab, va="center", fontsize=10, color=INK)
+    fig.savefig(FIG / "workflow.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
+    plt.close(fig)
+
+
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
+    workflow()
     finalists()
     validation()
     agents()
