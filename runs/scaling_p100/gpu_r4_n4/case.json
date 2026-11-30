@@ -1,0 +1,1 @@
+{"mode": "gpu", "ranks": 4, "slurm_job_id": "15138124", "nodes": 2, "node_list": "e21-16,e22-01"}
