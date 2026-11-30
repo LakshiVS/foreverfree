@@ -464,4 +464,4 @@ div.card-g { opacity: .6; }
 .chip b { font: 600 15px var(--font-body, inherit); }
 .chip span { font-size: 13px; }
 .note.links { display: flex; flex-wrap: wrap; gap: 18px; }
-.lede-after { margin-top: 22px; }
+.hero-about { display: grid; gap: 14px; margin-top: 64px; }
