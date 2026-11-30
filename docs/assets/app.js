@@ -125,6 +125,10 @@ function waterAnswer() {
   }
   return { big: `${sgn(H.diff)}°`, text: `best PFAS-free finalist against the fluorinated reference: not resolved (95% CI ${sgn(H.ci[0])} to ${sgn(H.ci[1])}). None is shown to match it.` };
 }
+// PROTOCOL 0.4.7 (exploratory): finalists that come out above F8H2 when the surface is drawn at the water's edge
+const planeFlips = () => Object.entries(((S.plane || {}).water_edge || {}).stage2 || {})
+  .filter(([, c]) => c.ref_f8h === "higher").map(([id]) => { const x = byId(id); return `C${x.chain} at ${x.density} chains/nm²`; });
+const planeNote = () => { const f = planeFlips(); return f.length ? ` This depends on where the surface is drawn: measured from the water’s edge instead, ${f.join(" and ")} comes out above F8H2 (exploratory).` : ""; };
 function home(v) {
   const F = f8h(), W = waterAnswer();
   const oilGap = S.oil.f8h - S.oil.ch3;
@@ -164,13 +168,14 @@ function home(v) {
     <h2>The answers so far</h2>
     <div class="group-label"><span class="q-num sm">1</span>Coatings</div>
     <div class="findings two">
-      ${card("#results-water", "Water", W.big, "var(--water)", `No. The ${W.text}`)}
+      ${card("#results-water", "Water", W.big, "var(--water)", `No. The ${W.text}${planeNote()}`)}
       ${card("#results-oil", "Oil", sgn(oilGap) + "°", "var(--oil)", "Fluorine still wins clearly on oil (hexadecane), as in experiment, once the model is corrected.")}
     </div>
     <div class="group-label"><span class="q-num sm">2</span>Agents</div>
     <div class="findings two">
-      ${card("#results-checks", "Reviewing results", `${Math.round(ver.detection_rate * V.n_faults)}/${V.n_faults}`, "var(--fluor)", `Yes. One AI reviewer caught every planted fault with no false alarm; the recorded checks alone caught ${Math.round(chk.detection_rate * V.n_faults)}.`)}
+      ${card("#results-checks", "Reviewing results", `${Math.round(ver.detection_rate * V.n_faults)}/${V.n_faults}`, "var(--fluor)", `Yes. On a test set, one AI reviewer caught every planted fault with no false alarm; the recorded checks alone caught ${Math.round(chk.detection_rate * V.n_faults)}.${S.live ? ` On ${S.live.counts.n_items} real runs it made ${S.live.false_alarms} false alarm.` : ""}`)}
       ${b5 ? card("#results-checks", "Choosing what to simulate", "No", "var(--mark)", `The Scientist agent picked worse than random choice (it trusted the textbook “denser is better”, which this model contradicts).`) : ""}
+      ${S.live ? card("#results-live", "A real research round", `${S.live.counts.n_accepted}/${S.live.counts.n_items}`, "var(--water)", `Runs accepted after the agents proposed ${S.live.proposed.length} new coatings, reviewed and triaged them. None beats F8H2.`) : ""}
     </div>
   </section>`;
   const st = (stage = new Stage($("#heroCanvas", v), { controls: false, images: 1 }));
@@ -612,7 +617,7 @@ function rankingSec(el) {
   });
   const H = S.headline, ch3 = S.references.ch3;
   const verdict = H.stage === "stage2"
-    ? `On fresh simulations, ${Object.values(H.answers).filter((x) => x.vs_f8h.startsWith("worse")).length} of 3 finalists are resolved below F8H2 and none matches it. In this model, chain length and packing alone do not reach fluorinated water repellency.`
+    ? `On fresh simulations, ${Object.values(H.answers).filter((x) => x.vs_f8h.startsWith("worse")).length} of 3 finalists are resolved below F8H2 and none matches it. In this model, chain length and packing alone do not reach fluorinated water repellency.${planeNote()}`
     : `No PFAS-free coating is shown to match F8H2 (best finalist ${sgn(H.diff)}°, not resolved). Most of the finalists' early lead was the luck of being picked: on fresh seeds they sit at the plain CH3 level.`;
   el.innerHTML = `${secHead("Water", "Close in screening, behind on fresh seeds", "Water contact angle of every coating; higher means more water-repellent.")}
     <div class="controls">
@@ -627,7 +632,8 @@ function rankingSec(el) {
       `The green line and band are the fluorinated F8H2 reference (${f1(F.mean)}°).`,
       "Ringed dots are the 3 finalists, picked because they scored highest.",
       `Hollow marks are the finalists on fresh simulations that played no part in picking them: they fall back to about ${f1(ch3.mean)}°, the plain CH3 level.`,
-    ], verdict)}
+      S.plane ? `Where the surface is drawn matters. Angles are measured from the tips of the coating chains (fixed in advance). Measured from where the water starts, dense coatings and F8H2 lose 5–6° and loose ones keep theirs; F8H2 still beats CH3 either way (${sgn(S.plane.water_edge.f8h_minus_ch3.diff)}° from the water’s edge, ${sgn(S.plane.primary.f8h_minus_ch3.diff)}° from the chain tips).` : "",
+    ].filter(Boolean), verdict)}
     ${table(["Surface", "Screening mean °", "95% CI", "Seeds", "Fresh seeds °"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n, s.fresh ? `${f1(s.fresh.mean)} (n=${s.fresh.n})` : ""]))}`;
   const chart = $("#rankChart", el);
   el.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
@@ -649,7 +655,8 @@ function mapSec(el) {
       "Brighter tiles repel water more. Hover a tile for its numbers; click it to open the coating in 3D.",
       pd ? `Looser packing gives slightly higher angles: ${sgn2(pd.estimate)}° per extra chain/nm² (95% CI ${sgn2(pd.ci95[0])} to ${sgn2(pd.ci95[1])}).` : "",
       pc ? `Chain length barely matters: ${sgn2(pc.estimate)}° per extra carbon.` : "",
-    ].filter(Boolean), "In this model looser chains do slightly better, the opposite of real monolayers. Treat it as exploratory: part of it may come from how the surface height is measured on loose, disordered chains.")}`;
+      S.plane ? `Measured from where the water starts instead of the chain tips, the packing effect grows to ${sgn2(S.plane.water_edge.per_density)}° per chain/nm², so it is not an artefact of the chain-tip surface.` : "",
+    ].filter(Boolean), "In this model looser chains do better, the opposite of real monolayers, under both ways of drawing the surface. How large the effect is depends on that choice, so treat it as exploratory.")}`;
 }
 function expSec(el) {
   const E = S.experiment, R = S.references, O = S.oil;
@@ -746,7 +753,7 @@ function checksSec(el) {
     <p class="note scroll-hint">Swipe the chart sideways to see all of it.</p>
     ${takeaways([
       `Each bar counts how many of ${nf} planted faults a set-up caught (wrong numbers, overclaims, mislabelled runs, tampered checks). ${nc} clean items were mixed in.`,
-      `The checks recorded with each run caught ${chk}; one AI reviewer, either the Prosecutor or the Judge, caught all ${nf}, and no set-up rejected a clean item.`,
+      `The checks recorded with each run caught ${chk}; one AI reviewer, either the Prosecutor or the Judge, caught all ${nf}, and no set-up rejected a clean item in this test.`,
       "Both agents together did no better, so this test cannot show that the second one adds anything.",
     ])}
     <h3 class="sub-h">The other agents</h3>
@@ -755,8 +762,26 @@ function checksSec(el) {
       ${A.engineer ? `<div class="chip"><b class="num">${A.engineer.acceptable}</b><span>Engineer: failed runs triaged correctly, ${A.engineer.unsafe} unsafe actions over ${A.engineer.repeats} repeats</span></div>` : ""}
       ${A.reporter ? `<div class="chip"><b class="num">${A.reporter.passing}</b><span>Reporter: summaries passing every integrity rule; every number is computed by code</span></div>` : ""}
     </div>
-    <p class="verdict"><span>Conclusion</span>AI review adds a real safety net. AI choice of what to simulate did not help here: the Scientist trusted the textbook “denser is better”, which this model contradicts.</p>
+    ${liveHtml()}
+    <p class="verdict"><span>Conclusion</span>AI review adds a real safety net, with an occasional false alarm on real data. AI choice of what to simulate did not help here: the Scientist trusted the textbook “denser is better”, which this model contradicts.</p>
     <p class="note"><a href="${REPO}/blob/main/docs/agent-evaluation.md" target="_blank" rel="noopener">How the agents were evaluated ↗</a></p>`;
+}
+
+// the live round: agents proposing, reviewing, triaging and reporting on real cluster runs
+function liveHtml() {
+  const L = S.live;
+  if (!L) return "";
+  const c = L.counts, F = f8h();
+  return `<h3 class="sub-h" id="results-live">A real research round</h3>
+    ${table(["Coating proposed by the Scientist", "Mean °", "95% CI", "Accepted seeds", "vs F8H2"],
+      L.rows.map((r) => [esc(r.label), f1(r.mean), r.ci ? `${f1(r.ci[0])}–${f1(r.ci[1])}` : "one seed", r.n, esc(r.vs_f8h)]))}
+    ${takeaways([
+      `The Scientist proposed ${L.proposed.length} coatings outside the grid; each got 3 simulations on the cluster (${c.n_items} runs).`,
+      `${c.n_accepted} were accepted. ${c.n_crashed} crashed (every seed of ${L.crashed_candidate}), ${c.n_failed_checks} failed the automatic checks, and the reviewer sent ${c.n_review_rejected} more for rerun.`,
+      `That last one was a false alarm: the run was clean, checked by hand against its raw trajectory. The verdict is kept as the agent made it.`,
+      `The Engineer flagged the ${L.engineer.flag_for_human || 0} crashes for a human as a set-up problem and left the failed check alone as physics, which is what a person would do.`,
+      `None beats F8H2 (${f1(F.mean)}°). These are 3-seed screening averages, not corrected for multiple tests, and screening averages fell by about 3° on fresh seeds before.`,
+    ])}`;
 }
 
 // ---------- about ----------
@@ -772,7 +797,7 @@ const STEPS = [
   ["3 · Check", "AI reviewers", [
     "Automatic checks first: temperature, settling, and the quality of the angle fit.",
     "A Prosecutor agent raises objections that must cite evidence; a Judge accepts, rejects or reruns.",
-    "In a test with 24 planted faults, one AI reviewer caught all 24 with no false alarm; the recorded checks alone caught 1."]],
+    "In a test with 24 planted faults, one AI reviewer caught all 24 with no false alarm; the recorded checks alone caught 1. On 15 real runs it made one false alarm."]],
   ["4 · Compare", "Statistics", [
     "The contact angle is fitted to the droplet's shape over 1 ns of simulation.",
     "3 to 5 independent seeds per surface; Welch tests with Holm correction.",
@@ -820,7 +845,8 @@ function about(v) {
         <div><b>Offset angles</b>Water angles run ~15° high; differences carry over.</div>
         <div><b>Static angle only</b>No sliding, wear or washing.</div>
         <div><b>One chemical family</b>All candidates are CH3-ended alkyl chains; silicones and branched chains were not simulated.</div>
-        <div><b>Surface height</b>On loose, disordered coatings, angles shift by about 3° per Å of where the surface is drawn.</div>
+        <div><b>Surface height</b>Angles shift by about 3° per Å of where the surface is drawn. Drawn at the water’s edge instead of the chain tips, one finalist comes out above F8H2, so the headline answer depends on this choice.</div>
+        <div><b>Silent crashes</b>The loosest coatings (C6 at 2.5 and C10 at 2.0 chains/nm²) crashed on every try with no error message; they have no angle.</div>
       </div>
     </section>
     <div class="footer"><span>CSCI 596 · Scientific Computing and Visualization · USC</span><a href="${REPO}" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
