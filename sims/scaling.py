@@ -10,6 +10,9 @@ times production MD under three designs, all with LAMMPS spatial (domain) decomp
   python -m sims.scaling build                         # runs/scaling/<case>/in.lammps
   python -m sims.scaling submit --gpu-type a40 --partition debug --gpus-per-node 2 --time 00:50:00
   python -m sims.scaling analyse                       # results/scaling.json + figure
+  # a second, self-contained series on one 4-GPU L40S node (all 1/2/4-GPU cases on one node type):
+  python -m sims.scaling submit --gpu-type l40s --gpus-per-node 4 --series l40s --only gpu_r1_n1 ... --time 00:10:00
+  python -m sims.scaling analyse --series l40s           # results/scaling_l40s.json + figure
 """
 from __future__ import annotations
 
@@ -59,6 +62,23 @@ def build() -> list[str]:
     return list(CASES)
 
 
+def use_series(series: str | None) -> str:
+    """Point OUT at runs/scaling_<series> (a copy of the built cases), so a second hardware series never
+    overwrites the first. Returns the suffix for result file names."""
+    global OUT
+    if not series:
+        return ""
+    base, OUT = OUT, ROOT / "runs" / f"scaling_{series}"
+    if not OUT.exists():
+        import shutil
+        OUT.mkdir(parents=True)
+        shutil.copy(base / "coeffs.in", OUT / "coeffs.in")
+        for name in CASES:
+            (OUT / name).mkdir()
+            shutil.copy(base / name / "in.lammps", OUT / name / "in.lammps")
+    return f"_{series}"
+
+
 def submit(gpu_type: str, only: list[str] | None = None, partition: str = "gpu",
            gpus_per_node: int = 4, time: str = "02:00:00") -> None:
     """One sbatch per case. Cases needing more GPUs than a node has span several nodes
@@ -79,7 +99,7 @@ def submit(gpu_type: str, only: list[str] | None = None, partition: str = "gpu",
         print(name, job, f"{nodes} node(s)")
 
 
-def analyse() -> dict:
+def analyse(suffix: str = "") -> dict:
     res = {}
     n0 = None
     for name, (rx, ry, mode, n) in CASES.items():
@@ -108,8 +128,8 @@ def analyse() -> dict:
             r["efficiency"] = r["speedup"] / r["ranks"]
     _weak(res)
     (ROOT / "results").mkdir(exist_ok=True)
-    (ROOT / "results" / "scaling.json").write_text(json.dumps(res, indent=2))
-    _plot(res)
+    (ROOT / "results" / f"scaling{suffix}.json").write_text(json.dumps(res, indent=2))
+    _plot(res, suffix)
     return res
 
 
@@ -121,7 +141,7 @@ def _weak(res: dict) -> None:
                 res[k]["weak_efficiency"] = res[k]["steps_per_s"] / res["gpu_r1_n1"]["steps_per_s"]
 
 
-def _plot(res: dict) -> None:
+def _plot(res: dict, suffix: str = "") -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -148,11 +168,14 @@ def _plot(res: dict) -> None:
                     title="Weak scaling, GPUs", ylim=(0, 1.1), xticks=[1, 2, 4])
     missing = [k for k in ("gpu_r4_n4", "gpu_r1_n4") if k not in res]
     if missing:
-        fig.text(0.5, 0.005, "4-GPU cases (2 nodes x 2 A40) not run: still queued on CARC at the deadline",
+        fig.text(0.5, 0.005, "4-GPU cases not run: still queued on CARC at the deadline",
                  ha="center", fontsize=8, color="0.35")
+    hw = sorted({r["hardware"] for r in res.values() if r["mode"] == "gpu"})
+    if hw:
+        fig.suptitle("GPU: " + ", ".join(hw), fontsize=9, y=1.0)
     fig.tight_layout()
     (ROOT / "results" / "figures").mkdir(parents=True, exist_ok=True)
-    fig.savefig(ROOT / "results" / "figures" / "scaling.png", dpi=150)
+    fig.savefig(ROOT / "results" / "figures" / f"scaling{suffix}.png", dpi=150)
 
 
 def main(argv=None):
@@ -165,14 +188,17 @@ def main(argv=None):
     s.add_argument("--partition", default="gpu", help="e.g. debug (1 h, 4 GPUs, fast start)")
     s.add_argument("--gpus-per-node", type=int, default=4, help="2 on A40/P100/V100/A100 nodes")
     s.add_argument("--time", default="02:00:00")
-    sub.add_parser("analyse")
+    s.add_argument("--series", help="separate output folder runs/scaling_<series> (another GPU type)")
+    an = sub.add_parser("analyse")
+    an.add_argument("--series")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         print(len(build()), "cases in", OUT)
     elif a.cmd == "submit":
+        use_series(a.series)
         submit(a.gpu_type, a.only, a.partition, a.gpus_per_node, a.time)
     else:
-        for k, v in analyse().items():
+        for k, v in analyse(use_series(a.series)).items():
             print(f"{k:12s} {v['ns_per_day']:8.2f} ns/day  speed-up {v.get('speedup', float('nan')):.2f}"
                   f"  eff {v.get('efficiency', float('nan')):.2f}")
 
