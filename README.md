@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <b><a href="https://claude.ai/artifact/FzxKohejXABAXrnJ7WKjSS">Interactive website</a></b> ·
+  <b><a href="https://lakshivs.github.io/foreverfree/">Interactive website</a></b> ·
   <a href="docs/agent-evaluation.md">Agent evaluation</a> ·
   <a href="PROTOCOL.md">Pre-registered protocol</a> ·
   <a href="data/runs.csv">Every simulation</a>
@@ -135,7 +135,7 @@ None of the new coatings beat F8H2, which averaged 134.4° over 12 seeds. The re
 ## 5. Interactive website
 
 <p align="center">
-  <a href="https://claude.ai/artifact/FzxKohejXABAXrnJ7WKjSS"><img src="docs/media/website_tour.gif" alt="A walkthrough of the ForeverFree website" width="92%"></a>
+  <a href="https://lakshivs.github.io/foreverfree/"><img src="docs/media/website_tour.gif" alt="A walkthrough of the ForeverFree website" width="92%"></a>
   <br>
   <sub><i>A 40-second tour of the website: the research questions and answers, every coating with its droplet animation, and the full results. Click the image to open the site.</i></sub>
 </p>
