@@ -137,7 +137,7 @@ None of the new coatings beat F8H2, which averaged 134.4° over 12 seeds. The re
 <p align="center">
   <a href="https://lakshivs.github.io/foreverfree/"><img src="docs/media/website_tour.gif" alt="A walkthrough of the ForeverFree website" width="92%"></a>
   <br>
-  <sub><i>A 40-second tour of the website: the research questions and answers, every coating with its droplet animation, and the full results. Click the image to open the site.</i></sub>
+  <sub><i>A 37-second tour of the website: the home page, the coating gallery, one coating with its water and then its oil droplet settling, and the full results. Click the image to open the site.</i></sub>
 </p>
 
 The website shows every coating as a three-dimensional droplet built from the real atom positions. Each droplet can be rotated, cut away and replayed as it settles. The results pages hold the interactive versions of the figures above. Full-quality videos are in [docs/media/website_tour.mp4](docs/media/website_tour.mp4) and [results/hero.mp4](results/hero.mp4).
