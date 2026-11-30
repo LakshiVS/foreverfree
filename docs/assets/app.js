@@ -151,12 +151,12 @@ function home(v) {
     <div class="hero-labels" id="heroLabels"></div>
     <div class="hero-copy reveal">
       <h1>Forever<span class="f">Free</span></h1>
-      <p class="lede">PFAS, known as forever chemicals, make coatings repel water but persist in the environment for decades. This project uses molecular simulation to test whether fluorine-free coatings can match them, and evaluates whether AI agents can carry out that research reliably.</p>
       <div class="stats">
         <div class="stat f"><b>${f1(F.mean)}°</b><span>Water contact angle on the fluorinated reference</span></div>
         <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>Coatings simulated</span></div>
       </div>
       <div class="cta"><a class="btn primary" href="#results">See the results ${arrow()}</a><a class="btn" href="#explore">Explore the coatings</a></div>
+      <p class="lede lede-after">PFAS, known as forever chemicals, make coatings repel water but persist in the environment for decades. This project uses molecular simulation to test whether fluorine-free coatings can match them, and evaluates whether AI agents can carry out that research reliably.</p>
     </div>
     <div class="hero-tag">Simulated droplets on a fluorine-free C12 coating and the fluorinated F8H2 coating</div>
   </section>
