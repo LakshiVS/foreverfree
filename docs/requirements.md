@@ -288,22 +288,22 @@ Where the project stands, newest entry first. Each entry: what is done, what is 
 Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
 rule changes are in the PROTOCOL changelog.
 
-### To-do (kept current, Fri Nov 27 ~5 pm)
+### To-do (kept current, Mon Nov 30 morning)
 
-**Owners:** stage 2, oil runs, plane check, scaling → physics session (Work Session); live agent round and
-agents/ → Project scope and results review; website (docs/index.html, docs/assets/, tools/site_export.py)
-→ PFAS-free liquid-repellent surfaces; README as the presentation → to be assigned by the user. No slides.
+**Owners:** simulation science on CARC → Work Session; agents/ → Project scope and results review; website →
+PFAS-free liquid-repellent surfaces; README (the presentation, rewritten Nov 29) → its session. No slides.
 
-0. **Stage 2 (PROTOCOL 0.4.5):** 29/35 passed; 6 replacements (job 14982401) queued. Job 14985304 starts
-   automatically after them: collect → screen table → `confirm2` → plane check → push. Then README + tell
-   the website session.
-1. ✅ Oil extension (0.4.4) done: still inconclusive (no settled F8H2 run). README and site updated.
-2. **Website oil runs (0.4.3, user approved Nov 27):** 16 runs submitted (job 14984962, 18 h limit, ~12 h each).
-   When done: `sims.oil_followup extend` (2 ns) → submit → table → `site_export carc` (website session).
-3. **Plane check (0.4.7, user approved Nov 27):** exploratory re-measure with the water half-density plane;
-   runs inside job 14985304 → `results/plane_check.json` → README.
-4. Scaling: 3 cases (14910668/69, 14910746) still queued → `sims.scaling analyse` + figure.
-5. Report draft, reproducibility check from a fresh clone.
+1. ✅ Stage 2 (0.4.5): final answer pushed (1596308). All three finalists are *worse* than F8H2
+   (−4.0°, −2.9°, −2.6°); C14/3.5 is equivalent to CH3, the other two are inconclusive against CH3.
+2. ✅ Plane check (0.4.7, b83c8b0): the F8H2 − CH3 gap and the density trend hold under both planes; the finalist
+   calls change with the plane (C14/2.5 above F8H2 at the half-density plane). Reported as a limitation.
+3. ✅ Website oil runs (0.4.3 + 0.4.4 rule): 16 runs + 2 ns extensions done; table and trajectories pushed
+   (db554d1, d9e4326). 11 of 16 settled; oil angles 40–66°, all below F8H2 (≈77°).
+4. ✅ Live agent round 3 collected and reviewed (other session, a019922 → 32aa2e0).
+5. **Scaling:** the CPU 32-rank case is done; the two 4-GPU cases (2 nodes × 2 A40, jobs 14910668/69) have been
+   pending since Nov 25 with no start estimate (fair-share 0.012). If they have not run by Tue Dec 1 noon,
+   report the study without them → `sims.scaling analyse` + figure.
+6. Check that the README numbers match the results files; reproducibility check from a fresh clone.
 
 ### Thu Nov 26, 2026, 10 pm: oil
 
