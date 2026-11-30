@@ -453,3 +453,14 @@ div.card-g { opacity: .6; }
 #rankChart .row.dim { opacity: .14; }
 #rankChart.no-fresh .fresh { display: none; }
 .sub-h { font-size: 18px; margin-top: 6px; }
+
+/* findings cards: the question, then the answer */
+.finding .q { font: 600 16px/1.35 var(--font-body, inherit); color: var(--ink); }
+.finding .big { font-size: 34px; }
+/* explore card angle with its label */
+.pic-ang { display: grid; justify-items: end; gap: 2px; }
+.pic-ang small { font: 500 11px var(--font-data); letter-spacing: .08em; text-transform: uppercase; color: rgba(230,238,250,.85); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.intro p { font-size: 15px; line-height: 1.6; }
+.chip b { font: 600 15px var(--font-body, inherit); }
+.chip span { font-size: 13px; }
+.note.links { display: flex; flex-wrap: wrap; gap: 18px; }

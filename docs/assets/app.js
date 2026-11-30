@@ -83,7 +83,10 @@ function bindTips(root) {
 
 // ---------- router ----------
 const routes = { home, about, explore, results };
-let depth = 0;   // pages visited inside the site, for the back button
+// pages visited, for the back button. Switching coatings, liquids or result sections stays on one page.
+const pageStack = [];
+let goingBack = false;
+const pageKey = (h) => (h.startsWith("coat-") || h.startsWith("view-") ? "coat" : routes[h] ? h : "home");
 let lastPage = null;
 function route() {
   hideTip();
@@ -96,6 +99,10 @@ function route() {
   const page = hh.startsWith("coat-") ? "coat" : routes[hh] ? hh : "home";
   const fn = page === "coat" ? (el) => coating(el, hh.slice(5)) : routes[page];
   const samePage = page === "coat" && lastPage === "coat";
+  const top = pageStack[pageStack.length - 1];
+  if (goingBack || (top && top.key === page)) { if (top) top.hash = hh; else pageStack.push({ key: page, hash: hh }); }
+  else pageStack.push({ key: page, hash: hh });
+  goingBack = false;
   lastPage = page;
   main.innerHTML = "";
   const v = document.createElement("div");
@@ -111,8 +118,10 @@ function route() {
   if (!samePage) window.scrollTo(0, 0);
 }
 function goBack() {
-  if (depth > 1) { depth -= 2; history.back(); }
-  else location.hash = "#home";
+  pageStack.pop();
+  const prev = pageStack[pageStack.length - 1];
+  goingBack = true;
+  location.hash = prev ? `#${prev.hash}` : "#home";
 }
 
 // ---------- home ----------
@@ -128,54 +137,55 @@ function waterAnswer() {
 // PROTOCOL 0.4.7 (exploratory): finalists that come out above F8H2 when the surface is drawn at the water's edge
 const planeFlips = () => Object.entries(((S.plane || {}).water_edge || {}).stage2 || {})
   .filter(([, c]) => c.ref_f8h === "higher").map(([id]) => { const x = byId(id); return `C${x.chain} at ${x.density} chains/nm²`; });
-const planeNote = () => { const f = planeFlips(); return f.length ? ` This depends on where the surface is drawn: measured from the water’s edge instead, ${f.join(" and ")} comes out above F8H2 (exploratory).` : ""; };
+const planeNote = () => planeFlips().length ? " The margin depends on how the surface is defined, and under an alternative definition one finalist comes out ahead." : "";
 function home(v) {
   const F = f8h(), W = waterAnswer();
   const oilGap = S.oil.f8h - S.oil.ch3;
   const V = S.verification, ver = V.setups.judge || V.setups.full, chk = V.setups.checks;
   const A = S.agents || {}, b5 = (A.scientist || {}).B5;
-  const card = (href, k, big, color, text) => `<a class="finding" href="${href}"><span class="k">${k}</span><span class="big num" style="color:${color}">${big}</span><p>${text}</p></a>`;
+  const card = (href, q, big, color, text) => `<a class="finding" href="${href}"><span class="q">${q}</span><span class="big" style="color:${color}">${big}</span><p>${text}</p></a>`;
+  const fin = S.headline.stage === "stage2" ? Object.keys(S.headline.answers).length : 3;
   v.innerHTML = `
   <section class="hero" id="hero">
-    <canvas id="heroCanvas" aria-label="Water droplets settling on a PFAS-free (left) and a fluorinated (right) coating"></canvas>
+    <canvas id="heroCanvas" aria-label="Water droplets settling on a fluorine-free coating and a fluorinated coating"></canvas>
     <div class="hero-labels" id="heroLabels"></div>
     <div class="hero-copy reveal">
       <h1>Forever<span class="f">Free</span></h1>
-      <p class="lede">PFAS, the “forever chemicals”, keep coatings dry but never break down. We search for a fluorine-free replacement with molecular simulations, and test whether AI agents can do that research reliably.</p>
+      <p class="lede">PFAS, known as forever chemicals, make coatings repel water but persist in the environment for decades. This project uses molecular simulation to test whether fluorine-free coatings can match them, and evaluates whether AI agents can carry out that research reliably.</p>
       <div class="stats">
-        <div class="stat f"><b>${f1(F.mean)}°</b><span>fluorinated reference (F8H2)</span></div>
-        <div class="stat w"><b>${W.big}</b><span>${S.headline.stage === "stage2" ? "finalists below F8H2" : "best PFAS-free finalist vs F8H2"}</span></div>
-        <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>coatings simulated</span></div>
+        <div class="stat f"><b>${f1(F.mean)}°</b><span>Water contact angle on the fluorinated reference</span></div>
+        <div class="stat w"><b>0 of ${fin}</b><span>Finalists that matched the fluorinated reference</span></div>
+        <div class="stat"><b>${S.surfaces.filter((s) => s.mean != null).length}</b><span>Coatings simulated</span></div>
       </div>
-      <div class="cta"><a class="btn primary" href="#results">See the results ${arrow()}</a><a class="btn" href="#explore">Explore surfaces</a></div>
+      <div class="cta"><a class="btn primary" href="#results">See the results ${arrow()}</a><a class="btn" href="#explore">Explore the coatings</a></div>
     </div>
-    <div class="hero-tag">Real simulation frames · left PFAS-free C12 · right fluorinated F8H2</div>
+    <div class="hero-tag">Simulated droplets on a fluorine-free C12 coating and the fluorinated F8H2 coating</div>
   </section>
   <section class="home-sec">
-    <span class="eyebrow">The goal</span>
-    <h2>Two questions</h2>
+    <span class="eyebrow">Objective</span>
+    <h2>Two research questions</h2>
     <div class="goal">
-      <div class="goal-card w"><span class="q-num">1</span><span class="k">The science question</span>
-        <h3>Can a PFAS-free coating repel water as well as a fluorinated one?</h3>
-        <p>We simulate water droplets on 20 fluorine-free hydrocarbon coatings and compare each with a typical PFAS coating, F8H2. A higher contact angle means the surface repels water better.</p></div>
-      <div class="goal-card f"><span class="q-num">2</span><span class="k">The AI question</span>
-        <h3>Can AI agents do this research reliably?</h3>
-        <p>Five AI agents choose what to simulate, triage failed runs, review every result and write the summaries. We test each one on tasks with known answers to see whether it actually helps.</p></div>
+      <div class="goal-card w"><span class="q-num">1</span><span class="k">Materials</span>
+        <h3>Can a fluorine-free coating repel water as well as a fluorinated one?</h3>
+        <p>Water droplets were simulated on 20 hydrocarbon coatings that differ in chain length and packing density. Each was compared with F8H2, a typical fluorinated coating. A higher contact angle means a more water-repellent surface.</p></div>
+      <div class="goal-card f"><span class="q-num">2</span><span class="k">AI agents</span>
+        <h3>Can AI agents carry out this research reliably?</h3>
+        <p>Five AI agents proposed simulations, diagnosed failed runs, reviewed every result and wrote the summaries. Each agent was also tested on tasks with known answers.</p></div>
     </div>
   </section>
   <section class="home-sec">
-    <span class="eyebrow">What we found</span>
-    <h2>The answers so far</h2>
-    <div class="group-label"><span class="q-num sm">1</span>Coatings</div>
+    <span class="eyebrow">Findings</span>
+    <h2>Answers to the research questions</h2>
+    <div class="group-label"><span class="q-num sm">1</span>Materials</div>
     <div class="findings two">
-      ${card("#results-water", "Water", W.big, "var(--water)", `No. The ${W.text}${planeNote()}`)}
-      ${card("#results-oil", "Oil", sgn(oilGap) + "°", "var(--oil)", "Fluorine still wins clearly on oil (hexadecane), as in experiment, once the model is corrected.")}
+      ${card("#results-water", "Does a fluorine-free coating repel water as well as F8H2?", "No", "var(--water)", `None of the three best candidates matched F8H2 when simulated again with new starting conditions.${planeNote()}`)}
+      ${card("#results-oil", "Does the model reproduce fluorine’s advantage with oil?", "Yes", "var(--oil)", "After a published correction, oil beads up far more on F8H2 than on the hydrocarbon reference, as it does in experiments.")}
     </div>
-    <div class="group-label"><span class="q-num sm">2</span>Agents</div>
+    <div class="group-label"><span class="q-num sm">2</span>AI agents</div>
     <div class="findings two">
-      ${card("#results-checks", "Reviewing results", `${Math.round(ver.detection_rate * V.n_faults)}/${V.n_faults}`, "var(--fluor)", `Yes. On a test set, one AI reviewer caught every planted fault with no false alarm; the recorded checks alone caught ${Math.round(chk.detection_rate * V.n_faults)}.${S.live ? ` On ${S.live.counts.n_items} real runs it made ${S.live.false_alarms} false alarm.` : ""}`)}
-      ${b5 ? card("#results-checks", "Choosing what to simulate", "No", "var(--mark)", `The Scientist agent picked worse than random choice (it trusted the textbook “denser is better”, which this model contradicts).`) : ""}
-      ${S.live ? card("#results-live", "A real research round", `${S.live.counts.n_accepted}/${S.live.counts.n_items}`, "var(--water)", `Runs accepted after the agents proposed ${S.live.proposed.length} new coatings, reviewed and triaged them. None beats F8H2.`) : ""}
+      ${card("#results-checks", "Can an AI reviewer catch faulty results?", "Yes", "var(--fluor)", `In a controlled test, a single AI reviewer caught every planted fault, while the automatic checks caught only one.${S.live ? " On real simulations it raised one false alarm." : ""}`)}
+      ${b5 ? card("#results-checks", "Can an AI agent choose simulations better than chance?", "No", "var(--mark)", "The Scientist agent relied on the textbook view that denser coatings repel water better. This model shows the opposite, so its choices were worse than random selection.") : ""}
+      ${S.live ? card("#results-live", "Can the agents run a research round on their own?", "With oversight", "var(--water)", `The agents proposed ${S.live.proposed.length === 5 ? "five" : S.live.proposed.length} new coatings, reviewed the resulting simulations and diagnosed every failure correctly. A human check was still needed to catch the reviewer’s false alarm.`) : ""}
     </div>
   </section>`;
   const st = (stage = new Stage($("#heroCanvas", v), { controls: false, images: 1 }));
@@ -189,8 +199,8 @@ function home(v) {
     const base = st.camera.position.clone(), target = st.target.clone();
     const n = Math.min(a.frames, b.frames) - 1;
     const labels = $("#heroLabels", v);
-    labels.innerHTML = [["PFAS-free C12", a, "w"], ["Fluorinated F8H2", b, "f"]].map(([t, s, c]) =>
-      `<div class="hlabel ${c}"><b>${f1(s.meta.angle.deg)}°</b><span>${t} · this run</span></div>`).join("");
+    labels.innerHTML = [["Fluorine-free C12", a, "w"], ["Fluorinated F8H2", b, "f"]].map(([t, s, c]) =>
+      `<div class="hlabel ${c}"><b>${f1(s.meta.angle.deg)}°</b><span>${t}</span></div>`).join("");
     const els = [...labels.children];
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) { st.setFrame(n); st.drawAngles(true); els.forEach((e) => e.classList.add("on")); }
@@ -272,15 +282,13 @@ function explore(v) {
   const dens = ["all", "4.6", "3.5", "2.5"];
   v.innerHTML = `<div class="gallery-bg" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="page gallery-page">
-    <div class="page-head"><span class="eyebrow">${cands.length} PFAS-free coatings</span><h1>Explore</h1>
+    <div class="page-head"><span class="eyebrow">Fluorine-free coatings</span><h1>Explore the coatings</h1>
       <div class="intro">
-        <p><b>Goal:</b> find a fluorine-free coating that repels water as well as the fluorinated F8H2 (${f1(F.mean)}°).</p>
-        <p><b>Each card</b> is one coating, ranked by its screening angle (3 simulations). Open it to watch the droplet next to F8H2 in 3D.</p>
-        <p><b>Finalists</b> are the 3 with the highest screening angle. They got extra simulations, and ${S.headline.stage === "stage2" ? "the fresh ones put them below F8H2" : "none is shown to match F8H2"}.</p>
+        <p>Each card shows one fluorine-free coating with its chemical structure and packing density. The angle on the card is its water contact angle, averaged over three screening simulations, and the cards are ordered from highest to lowest. The fluorinated reference, F8H2, reaches ${f1(F.mean)}°.</p>
+        <p>The three coatings marked as finalists scored highest and were simulated again. On those new simulations all three fell below F8H2. Select any card to watch a water droplet settle on that coating next to F8H2.</p>
       </div></div>
     <div class="filters" role="group" aria-label="Packing density">
       ${dens.map((d) => `<button type="button" data-d="${d}" aria-pressed="${galleryFilter === d}">${d === "all" ? "All" : `${d} chains/nm²`}</button>`).join("")}
-      <span class="filters-note">Ranked by screening angle (3 seeds each)</span>
     </div>
     <div class="cards" id="cards">${cands.map((s, i) => cardHtml(s, i, F)).join("")}</div>
     <h3 class="sub-h" style="margin-top:56px">Fluorinated references</h3>
@@ -300,11 +308,11 @@ function cardHtml(s, i, F) {
   const tag = s.mean == null ? "div" : "a";
   return `<${tag} class="card-g" ${tag === "a" ? `href="#${chash(s.id)}"` : ""} data-id="${s.id}" data-d="${s.density}" style="--i:${i}">
     <div class="pic"><img alt="" data-id="${s.id}">${st ? `<span class="pill ${st.c}">${st.t}</span>` : ""}
-      ${sv ? `<span class="pic-ang num">${f1(sv.mean)}°</span>` : ""}</div>
+      ${sv ? `<span class="pic-ang"><small>Water angle</small><span class="num">${f1(sv.mean)}°</span></span>` : ""}</div>
     <div class="card-body">
       <h3>${esc(titleOf(s))}</h3>
       <span class="formula">${formulaOf(s)}</span>
-      <span class="meta">${s.density} chains/nm²${d != null && s.id !== "ref_f8h" ? ` · ${sgn(d)}° vs F8H2` : ""}${sv && sv.n < 3 && s.family === "alkyl" ? ` · ${sv.n} seeds` : ""}${s.mean == null ? " · set-up failure, no result" : ""}</span>
+      <span class="meta">${s.density} chains/nm²${d != null && s.id !== "ref_f8h" ? ` · ${f1(Math.abs(d))}° ${d < 0 ? "below" : "above"} F8H2` : ""}${sv && sv.n < 3 && s.family === "alkyl" ? ` · ${sv.n} simulations` : ""}${s.mean == null ? " · Simulation failed, no result" : ""}</span>
     </div>
   </${tag}>`;
 }
@@ -346,7 +354,7 @@ function oilNote(pilot, pairs) {
   const uns = shown.filter(([, t]) => S.trajectories[t].status !== "settled").map(([x]) => esc(shortOf(x)));
   const rules = [...new Set(shown.map(([, t]) => S.trajectories[t].rule))].filter(Boolean);
   const tipText = rules.map((r) => `Protocol ${r}: ${OIL_RULES[r]}`).join("<br>") + "<br>No F8H2 oil run settles, so the oil comparison is inconclusive.";
-  return `<div class="stage-note">One oil run per surface, with that run’s own angle (exploratory); no comparison with F8H2 is made.${uns.length ? `<br>Not settled under the protocol rule: ${uns.join(", ")}` : ""}
+  return `<div class="stage-note">Each coating has one oil simulation, shown with its own angle. Oil results are exploratory and are not compared with F8H2.${uns.length ? `<br>Not settled under the protocol rule: ${uns.join(", ")}` : ""}
     <button type="button" class="info" aria-label="The protocol rule" data-tip="${esc(tipText).replace(/&lt;br&gt;/g, "<br>")}">i</button></div>`;
 }
 
@@ -377,9 +385,10 @@ async function coating(v, h) {
       </div>
       ${skeletal(s)}
       <div class="coat-stats">
-        <div><b class="num">${s.mean != null ? f1(s.mean) + "°" : "–"}</b><span>water${s.n ? ` · ${s.n} seeds` : ""}${s.fresh ? ` · ${f1(s.fresh.mean)}° on the ${s.fresh.n} seeds not used to pick it` : ""}</span></div>
-        ${!isRef && s.mean != null ? `<div><b class="num">${sgn(s.mean - F.mean)}°</b><span>vs F8H2${s.confirm?.ref_f8h ? ` · 95% CI ${sgn(s.confirm.ref_f8h.ci[0])} to ${sgn(s.confirm.ref_f8h.ci[1])} · ${s.confirm.ref_f8h.resolved ? "resolved" : "not resolved"}` : ""}</span></div>` : ""}
-        ${rank ? `<div><b class="num">${rank}<small>/${pfasFree().length}</small></b><span>screening rank (3 seeds)</span></div>` : ""}
+        <div><b class="num">${s.mean != null ? f1(s.mean) + "°" : "–"}</b><span>Water contact angle${s.n ? `, average of ${s.n} simulations` : ""}</span></div>
+        ${s.fresh ? `<div><b class="num">${f1(s.fresh.mean)}°</b><span>Average of ${s.fresh.n} new simulations run after selection</span></div>` : ""}
+        ${!isRef && s.mean != null ? `<div><b class="num">${sgn(s.mean - F.mean)}°</b><span>Difference from F8H2</span></div>` : ""}
+        ${rank ? `<div><b class="num">${rank}</b><span>Screening rank out of ${pfasFree().length}</span></div>` : ""}
       </div>
     </header>
     <div class="tabs" role="tablist">
@@ -391,10 +400,10 @@ async function coating(v, h) {
         <canvas id="molCanvas" aria-label="3D view of ${esc(titleOf(s))} and ${esc(titleOf(other))} with ${liquid}"></canvas>
         <div class="stage-labels" id="stageLabels"></div>
         <div class="loading" id="loading">Loading…</div>
-        ${noOil ? `<div class="empty-oil"><b>No oil run for this coating.</b><span>Oil was measured on the finalists and references only.</span>
-          <a class="btn" href="#${chash("alk_c12_d46", "oil")}">See oil on C12 vs F8H2</a></div>` : ""}
+        ${noOil ? `<div class="empty-oil"><b>No oil simulation for this coating.</b><span>Oil was simulated for a subset of coatings only.</span>
+          <a class="btn" href="#${chash("alk_c12_d46", "oil")}">View oil on the C12 reference</a></div>` : ""}
         ${liquid === "oil" && !noOil ? oilNote(pilot, [[s, myTraj], [other, otherTraj]]) : ""}
-        ${liquid === "water" && !myTraj ? `<div class="stage-note">Droplet frames for this coating are still on the cluster, so only its chains are shown.</div>` : ""}
+        ${liquid === "water" && !myTraj ? `<div class="stage-note">No droplet frames are available for this coating, so only its chains are shown.</div>` : ""}
         <div class="timeline" id="timeline" hidden>
           <button type="button" class="play" id="play" aria-label="Play">${playIcon(true)}</button>
           <div class="tl"><span class="phase" id="phase">settling</span><input type="range" id="time" min="0" max="1000" value="1000" aria-label="Simulation time"></div>
@@ -458,7 +467,7 @@ async function coating(v, h) {
     const show = pick.filter(([x]) => x);
     const w = Math.max(...show.map(([x]) => x.meta.box[0]), 1);
     show.forEach(([x], i) => sp.add(x, { offsetX: show.length === 2 ? (i ? 1 : -1) * (w / 2 + 6) : 0 }));
-    labelsEl.innerHTML = show.map(([, ss, aa]) => `<div class="slabel ${ss.pfas ? "f" : "w"}"><span>${esc(shortOf(ss))}${aa && aa.run ? ` · run ${esc(aa.run.split("_s").pop())}` : ""}</span><b class="num">${aa ? f1(aa.mean) + "°" : ""}</b></div>`).join("");
+    labelsEl.innerHTML = show.map(([, ss, aa]) => `<div class="slabel ${ss.pfas ? "f" : "w"}"><span>${esc(shortOf(ss))}</span><b class="num">${aa ? f1(aa.mean) + "°" : ""}</b></div>`).join("");
     sp.setImages(VSTATE.images ? 1 : 0);
     sp.setCut(VSTATE.cut / 100);
     sp.setSurface(VSTATE.surface);
@@ -479,11 +488,15 @@ async function coating(v, h) {
     phase.textContent = ps < t.meta.t_equil_ps ? "settling" : "measuring the angle";
   }
   build();
+  // play the droplet settling from the start as soon as the page opens
+  if (timeline() && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    frac = 0; playing = true; last = performance.now(); playBtn.innerHTML = playIcon(false); playBtn.setAttribute("aria-label", "Pause"); apply();
+  }
   const lab = () => [...labelsEl.children];
   sp.onTick = (t) => {
     if (playing) {
-      frac += ((t - last) / 1000) / 8;
-      if (frac >= 1) { frac = 1; playing = false; playBtn.innerHTML = playIcon(true); }
+      frac += (Math.min(t - last, 100) / 1000) / 8;
+      if (frac >= 1) { frac = 1; playing = false; playBtn.innerHTML = playIcon(true); playBtn.setAttribute("aria-label", "Play"); }
       apply(); timeEl.value = frac * 1000;
     }
     last = t;
@@ -533,7 +546,7 @@ function tileHtml(s, i) {
   const v = scr(s), col = rampColor(v.mean), d = v.mean - f8h().mean;
   const fg = col.dark ? "#04101e" : "var(--ink)", sub = col.dark ? "rgba(4,16,30,.7)" : "var(--muted)";
   return `<a class="tile" href="#${vhash(s.id)}" style="--i:${i};background:${col.css};color:${fg}"
-    data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>${f1(v.mean)}° <span class=m>screening [${f1(v.ci[0])}, ${f1(v.ci[1])}] n=${v.n}</span><br>${sgn(d)}° vs F8H2<br><span class=m>Click to compare with F8H2 in 3D</span>">
+    data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>Screening average ${f1(v.mean)}° from ${v.n} simulations<br>${f1(Math.abs(d))}° ${d < 0 ? "below" : "above"} F8H2<br><span class=m>Click to compare with F8H2 in 3D</span>">
     <span class="d" style="color:${sub}">${esc(shortOf(s))}</span>
     <span class="ang">${f1(v.mean)}°</span>
     <span class="d" style="color:${sub}">${sgn(d)}${s.finalist ? " · finalist" : ""}${s.id === "alk_c12_d46" ? " · ref" : ""}</span>
@@ -542,7 +555,7 @@ function tileHtml(s, i) {
 }
 function matrixHtml() {
   const chains = [6, 8, 10, 12, 14, 16, 18], dens = [4.6, 3.5, 2.5];
-  let h = `<div class="matrix"><div class="axis-corner">chains/nm² ↓ · carbons →</div>${chains.map((c) => `<div class="axis-t">C${c}</div>`).join("")}`;
+  let h = `<div class="matrix"><div class="axis-corner">Chains per nm² ↓<br>Carbon atoms →</div>${chains.map((c) => `<div class="axis-t">C${c}</div>`).join("")}`;
   let i = 0;
   for (const d of dens) {
     h += `<div class="axis-l">${d}</div>`;
@@ -563,8 +576,7 @@ function scaleHtml() {
 function results(v) {
   const SECS = [["results-water", "Water"], ["results-map", "Design map"], ["results-oil", "Model check"], ["results-why", "Why"], ["results-checks", "Agents"]];
   v.innerHTML = `<div class="page">
-    <div class="page-head"><span class="eyebrow">Results</span><h1>What the simulations show</h1>
-      <p class="intro-one">Five short answers. Each chart has a few points under it and a one-line conclusion.</p></div>
+    <div class="page-head"><span class="eyebrow">Results</span><h1>Conclusions from the simulations</h1></div>
     <nav class="secnav" aria-label="Result sections">${SECS.map(([id, n]) => `<a href="#${id}" data-sec="${id}">${n}</a>`).join("")}</nav>
     <section class="rsec" id="results-water"></section>
     <section class="rsec" id="results-map"></section>
@@ -613,28 +625,27 @@ function rankingSec(el) {
       <circle cx="${x(s.mean)}" cy="${y}" r="${s.finalist ? 6 : 4.5}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>
       ${s.finalist ? `<circle cx="${x(s.mean)}" cy="${y}" r="10" fill="none" stroke="var(--mark)" stroke-width="1.5"/>` : ""}
       ${s.fresh ? `<g class="fresh"><line x1="${x(s.fresh.mean)}" x2="${x(s.mean) - 10}" y1="${y}" y2="${y}" stroke="var(--mark)" stroke-dasharray="2 3"/><circle cx="${x(s.fresh.mean)}" cy="${y}" r="5" fill="var(--bg)" stroke="var(--mark)" stroke-width="2"/></g>` : ""}
-      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${esc(nameOf(s))}</b>, ${s.density}/nm²<br>${f1(s.mean)}° [${f1(s.ci[0])}, ${f1(s.ci[1])}] n=${s.n}<br><span class=m>${sgn(s.mean - F.mean)}° vs F8H2${s.finalist ? ` · finalist; ${f1(s.fresh.mean)}° on its ${s.fresh.n} fresh seeds` : ""}</span>" onclick="location.hash='${vhash(s.id)}'"/></g>`;
+      <rect class="hit" x="0" y="${y - rh / 2}" width="${W}" height="${rh}" data-tip="<b>${esc(nameOf(s))}</b>, ${s.density} chains/nm²<br>Screening average ${f1(s.mean)}° from ${s.n} simulations<br><span class=m>${f1(Math.abs(s.mean - F.mean))}° ${s.mean < F.mean ? "below" : "above"} F8H2${s.finalist ? `<br>Finalist. ${f1(s.fresh.mean)}° on ${s.fresh.n} new simulations` : ""}</span>" onclick="location.hash='${vhash(s.id)}'"/></g>`;
   });
   const H = S.headline, ch3 = S.references.ch3;
   const verdict = H.stage === "stage2"
-    ? `On fresh simulations, ${Object.values(H.answers).filter((x) => x.vs_f8h.startsWith("worse")).length} of 3 finalists are resolved below F8H2 and none matches it. In this model, chain length and packing alone do not reach fluorinated water repellency.${planeNote()}`
-    : `No PFAS-free coating is shown to match F8H2 (best finalist ${sgn(H.diff)}°, not resolved). Most of the finalists' early lead was the luck of being picked: on fresh seeds they sit at the plain CH3 level.`;
-  el.innerHTML = `${secHead("Water", "Close in screening, behind on fresh seeds", "Water contact angle of every coating; higher means more water-repellent.")}
+    ? `None of the fluorine-free coatings matched F8H2 under the planned analysis. Adjusting chain length and packing density alone does not reach fluorinated water repellency in this model, although the size of the gap depends on how the surface is defined.`
+    : `No fluorine-free coating was shown to match F8H2.`;
+  el.innerHTML = `${secHead("Water", "Fluorine-free coatings fall short of F8H2", "Water contact angle for every coating. A higher angle means a more water-repellent surface.")}
     <div class="controls">
       <div class="seg" role="group" aria-label="Packing density">${["all", "2.5", "3.5", "4.6"].map((d, i) => `<button type="button" data-d="${d}" aria-pressed="${i === 0}">${d === "all" ? "All" : d + "/nm²"}</button>`).join("")}</div>
-      <button type="button" class="toggle" id="freshT" aria-pressed="true"><i></i>Fresh seeds</button>
+      <button type="button" class="toggle" id="freshT" aria-pressed="true"><i></i>New simulations</button>
     </div>
-    <div class="legend"><span><i style="background:var(--water)"></i>PFAS-free</span><span><i style="background:var(--fluor)"></i>fluorinated</span><span><i style="border:1.5px solid var(--mark);background:none"></i>finalist</span><span><i style="border:2px solid var(--mark);background:var(--bg)"></i>finalist, fresh seeds</span></div>
+    <div class="legend"><span><i style="background:var(--water)"></i>fluorine-free</span><span><i style="background:var(--fluor)"></i>fluorinated</span><span><i style="border:1.5px solid var(--mark);background:none"></i>finalist</span><span><i style="border:2px solid var(--mark);background:var(--bg)"></i>finalist, new simulations</span></div>
     <div class="card chart" id="rankChart"><svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Ranking of water contact angles">${g}</svg></div>
     <p class="note scroll-hint">Swipe the chart sideways to see all of it.</p>
     ${takeaways([
-      "Each dot is a coating's average over its 3 screening simulations; the line through it is the 95% confidence interval.",
-      `The green line and band are the fluorinated F8H2 reference (${f1(F.mean)}°).`,
-      "Ringed dots are the 3 finalists, picked because they scored highest.",
-      `Hollow marks are the finalists on fresh simulations that played no part in picking them: they fall back to about ${f1(ch3.mean)}°, the plain CH3 level.`,
-      S.plane ? `Where the surface is drawn matters. Angles are measured from the tips of the coating chains (fixed in advance). Measured from where the water starts, dense coatings and F8H2 lose 5–6° and loose ones keep theirs; F8H2 still beats CH3 either way (${sgn(S.plane.water_edge.f8h_minus_ch3.diff)}° from the water’s edge, ${sgn(S.plane.primary.f8h_minus_ch3.diff)}° from the chain tips).` : "",
+      "Each dot is the average of three screening simulations, and the line through it shows the 95% confidence interval.",
+      "The green band marks the fluorinated reference, F8H2.",
+      `The three highest-scoring coatings were selected as finalists and simulated again with new starting conditions. On those new simulations they fell to about ${Math.round(ch3.mean)}°, the level of a plain hydrocarbon surface, which shows that much of their early lead was chance.`,
+      S.plane ? "The result depends on where the surface is defined. Measured from the tips of the chains, as planned, all three finalists fall below F8H2. Measured from where the water begins, one finalist comes out above it. F8H2 outperforms the plain hydrocarbon surface under both definitions." : "",
     ].filter(Boolean), verdict)}
-    ${table(["Surface", "Screening mean °", "95% CI", "Seeds", "Fresh seeds °"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n, s.fresh ? `${f1(s.fresh.mean)} (n=${s.fresh.n})` : ""]))}`;
+    ${table(["Coating", "Screening average °", "95% confidence interval", "Simulations", "New simulations °"], rows.map((s) => [esc(nameOf(s)) + ` ${s.density}`, f1(s.mean), `${f1(s.ci[0])}–${f1(s.ci[1])}`, s.n, s.fresh ? `${f1(s.fresh.mean)} (n=${s.fresh.n})` : ""]))}`;
   const chart = $("#rankChart", el);
   el.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
     el.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
@@ -649,14 +660,13 @@ function rankingSec(el) {
 function mapSec(el) {
   const t = S.trends || {};
   const pc = t["per carbon"], pd = t["per chain/nm2"];
-  el.innerHTML = `${secHead("Design map", "Packing matters more than chain length", "The same screening angles, arranged by chain length (across) and packing density (down).")}
+  el.innerHTML = `${secHead("Design map", "Packing density matters more than chain length", "The screening results arranged by chain length and packing density.")}
     <div class="matrix-wrap">${matrixHtml()}</div>${scaleHtml()}
     ${takeaways([
-      "Brighter tiles repel water more. Hover a tile for its numbers; click it to open the coating in 3D.",
-      pd ? `Looser packing gives slightly higher angles: ${sgn2(pd.estimate)}° per extra chain/nm² (95% CI ${sgn2(pd.ci95[0])} to ${sgn2(pd.ci95[1])}).` : "",
-      pc ? `Chain length barely matters: ${sgn2(pc.estimate)}° per extra carbon.` : "",
-      S.plane ? `Measured from where the water starts instead of the chain tips, the packing effect grows to ${sgn2(S.plane.water_edge.per_density)}° per chain/nm², so it is not an artefact of the chain-tip surface.` : "",
-    ].filter(Boolean), "In this model looser chains do better, the opposite of real monolayers, under both ways of drawing the surface. How large the effect is depends on that choice, so treat it as exploratory.")}`;
+      "Brighter tiles indicate higher contact angles. Select a tile to view that coating in 3D.",
+      pd ? `Looser packing gives higher angles. Each additional chain per square nanometre lowers the angle by about ${f1(Math.abs(pd.estimate))}°.` : "",
+      "Chain length has almost no effect.",
+    ].filter(Boolean), "Loosely packed coatings performed best, which is the opposite of what is observed for real monolayers. The trend holds under both surface definitions, but its size depends on the definition, so it is treated as exploratory.")}`;
 }
 function expSec(el) {
   const E = S.experiment, R = S.references, O = S.oil;
@@ -683,16 +693,16 @@ function expSec(el) {
   const oil = [
     { name: "CH3", model: O.ch3, before: O.before.ch3, exp: E.oil.ch3, color: "var(--oil)" },
     { name: "F8H2", model: O.f8h, before: O.before.f8h, exp: E.oil.f8h, color: "var(--oil)" }];
-  el.innerHTML = `${secHead("Model check", "Does the model agree with experiment?", "Each reference surface next to contact angles measured in the lab.")}
-    <div class="legend"><span><i style="background:var(--water)"></i>model, PFAS-free</span><span><i style="background:var(--fluor)"></i>model, fluorinated</span><span><i style="background:var(--oil)"></i>model, oil</span><span><i style="border:1.5px solid var(--faint);background:none"></i>oil before correction</span><span><i style="border:1.5px solid var(--ink);border-radius:3px;background:none"></i>experiment</span></div>
+  el.innerHTML = `${secHead("Model check", "The model agrees with experiment in relative terms", "Reference surfaces compared with contact angles measured in the laboratory.")}
+    <div class="legend"><span><i style="background:var(--water)"></i>model, fluorine-free</span><span><i style="background:var(--fluor)"></i>model, fluorinated</span><span><i style="background:var(--oil)"></i>model, oil</span><span><i style="border:1.5px solid var(--faint);background:none"></i>oil before correction</span><span><i style="border:1.5px solid var(--ink);border-radius:3px;background:none"></i>experiment</span></div>
     <div class="grid2">${panel(water, 100, 140, 10, "Water")}${panel(oil, 40, 90, 10, "Hexadecane (oil)")}</div>
     ${takeaways([
-      "Outlined boxes are lab measurements; dots are the model.",
-      "Water angles run about 15° high on every surface, so only differences between surfaces are used.",
-      "F8H2 above CH3 matches the lab. The CF3-capped surface comes out in the wrong order, so it is never used as a reference.",
-      `Oil first came out in the wrong order (hollow dots); one published correction to the fluorine–hydrocarbon attraction (×${O.hf_scale}) fixed it.`,
-    ], "Good enough to compare surfaces in water. The larger oil follow-up was inconclusive, because oil droplets fluctuate more than its settling rule allows.")}
-    ${table(["Liquid", "Surface", "Model °", "Experiment °"], [...water.map((r) => ["water", r.name, f1(r.model), r.exp.join("–")]), ...oil.map((r) => ["oil", r.name, f1(r.model), r.exp.join("–")])])}`;
+      "Outlined boxes show laboratory measurements and dots show simulation results.",
+      "Simulated water angles are about 15° higher than measured values on every surface, so only differences between surfaces are interpreted.",
+      "F8H2 repels water more than the hydrocarbon reference, in agreement with experiment. The CF3-capped surface appears in the wrong order, so it is not used as a reference.",
+      "With oil, the uncorrected model placed F8H2 below the hydrocarbon reference. A published correction to the attraction between fluorine and hydrocarbon atoms restored the experimental order.",
+    ], "The model is reliable for comparing surfaces in water. A larger oil comparison was inconclusive because oil droplets fluctuate more than the settling criterion allows.")}
+    ${table(["Liquid", "Surface", "Simulation °", "Experiment °"], [...water.map((r) => ["water", r.name, f1(r.model), r.exp.join("–")]), ...oil.map((r) => ["oil", r.name, f1(r.model), r.exp.join("–")])])}`;
 }
 function densitySec(el) {
   const D = S.density;
@@ -700,7 +710,7 @@ function densitySec(el) {
   const W = 760, H = 300, l = 48, r = 20, t = 16, b = 36;
   const zlo = D.z[0], zhi = D.z[D.z.length - 1], ymax = 1.6;
   const x = (z) => l + ((z - zlo) / (zhi - zlo)) * (W - l - r), y = (v) => t + (1 - v / ymax) * (H - t - b);
-  const lines = [["ch3", "var(--water)", "", "CH3 (PFAS-free)"], ["f8h", "var(--fluor)", "", "F8H2"], ["cf3", "var(--fluor)", "5 4", "CF3-cap"]];
+  const lines = [["ch3", "var(--water)", "", "CH3 reference"], ["f8h", "var(--fluor)", "", "F8H2"], ["cf3", "var(--fluor)", "5 4", "CF3-cap"]];
   let g = "";
   for (let v = 0; v <= 1.5; v += 0.5) g += `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`;
   for (let z = Math.ceil(zlo / 2) * 2; z <= zhi; z += 4) g += `<text x="${x(z)}" y="${H - 12}" text-anchor="middle">${z} Å</text>`;
@@ -713,14 +723,14 @@ function densitySec(el) {
   g += `<line id="dx" x1="0" x2="0" y1="${t}" y2="${H - b}" stroke="var(--muted)" opacity="0"/><rect class="hit" id="dhit" x="${l}" y="${t}" width="${W - l - r}" height="${H - t - b}"/>`;
   const gap = (D.f8h.half_bulk_A - D.ch3.half_bulk_A);
   const pk = (k) => D[k] && D[k].first_peak;
-  el.innerHTML = `${secHead("Why", "Water keeps further from fluorine", "How dense the water is at each height above the coating, averaged over 5 simulations per surface.")}
+  el.innerHTML = `${secHead("Why", "Water stays farther from fluorinated surfaces", "Water density at each height above the coating, averaged over five simulations per surface.")}
     <div class="legend">${lines.map(([, c, dash, n]) => `<span><i style="background:${dash ? "none" : c};${dash ? `border:1.5px dashed ${c}` : ""}"></i>${n}</span>`).join("")}</div>
     <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Water density profiles">${g}</svg></div>
     ${takeaways([
-      "1.0 is ordinary bulk water; each curve rises where the water starts. Hover to read the values.",
-      `Water reaches half its bulk density ${gap.toFixed(2)} Å further out on F8H2 (${f1(D.f8h.half_bulk_A)} Å) than on CH3 (${f1(D.ch3.half_bulk_A)} Å).`,
-      pk("f8h") && pk("ch3") ? `The first water layer is also weaker on F8H2 (peak ${f1(pk("f8h"))} vs ${f1(pk("ch3"))} times bulk).` : "",
-    ].filter(Boolean), "Fluorine holds water less tightly, which is what raises its contact angle.")}`;
+      "A value of 1.0 equals the density of bulk water. Hover over the chart to read individual values.",
+      `On F8H2, water reaches half its bulk density about ${gap.toFixed(1)} Å farther from the surface than on the hydrocarbon reference.`,
+      pk("f8h") && pk("ch3") ? "The first layer of water next to F8H2 is also less dense." : "",
+    ].filter(Boolean), "Fluorinated surfaces hold water less tightly, which explains their higher contact angle.")}`;
   const svg = el.querySelector("svg"), hit = el.querySelector("#dhit"), cross = el.querySelector("#dx");
   hit.addEventListener("pointermove", (e) => {
     const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
@@ -747,24 +757,24 @@ function checksSec(el) {
   });
   const A = S.agents || {}, sc = A.scientist || {}, b3 = sc.B3, b5 = sc.B5;
   const chk = Math.round(V.setups.checks.detection_rate * nf);
-  el.innerHTML = `${secHead("Agents", "Do the AI agents help?", "Each agent was tested on tasks with known answers, fixed before scoring.")}
+  el.innerHTML = `${secHead("Agents", "What the AI agents contributed", "Five agents shared the work. The Scientist proposed simulations, the Engineer diagnosed failed runs, the Prosecutor and the Judge reviewed results, and the Reporter wrote the summaries. Each agent was evaluated on tasks with known answers.")}
     <h3 class="sub-h">Reviewing results</h3>
     <div class="card chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Faults caught per set-up">${g}</svg></div>
     <p class="note scroll-hint">Swipe the chart sideways to see all of it.</p>
     ${takeaways([
-      `Each bar counts how many of ${nf} planted faults a set-up caught (wrong numbers, overclaims, mislabelled runs, tampered checks). ${nc} clean items were mixed in.`,
-      `The checks recorded with each run caught ${chk}; one AI reviewer, either the Prosecutor or the Judge, caught all ${nf}, and no set-up rejected a clean item in this test.`,
-      "Both agents together did no better, so this test cannot show that the second one adds anything.",
+      `The test contained ${nf} deliberately faulty results mixed with ${nc} correct ones. Each bar shows how many faults each review setup caught.`,
+      `The automatic checks caught ${chk === 1 ? "only one" : chk}. Either AI reviewer on its own caught all of them without rejecting any correct result.`,
+      "Using both reviewers together gave no further improvement on this test.",
     ])}
     <h3 class="sub-h">The other agents</h3>
     <div class="chips">
-      ${b3 ? `<div class="chip"><b class="num">No better</b><span>Scientist, choosing what to simulate: further from the best coating than random choice (${f1(b3.agent_regret)}° vs ${f1(b3.random_regret)}° with ${b3.budget} picks, ${f1(b5.agent_regret)}° vs ${f1(b5.random_regret)}° with ${b5.budget})</span></div>` : ""}
-      ${A.engineer ? `<div class="chip"><b class="num">${A.engineer.acceptable}</b><span>Engineer: failed runs triaged correctly, ${A.engineer.unsafe} unsafe actions over ${A.engineer.repeats} repeats</span></div>` : ""}
-      ${A.reporter ? `<div class="chip"><b class="num">${A.reporter.passing}</b><span>Reporter: summaries passing every integrity rule; every number is computed by code</span></div>` : ""}
+      ${b3 ? `<div class="chip"><b>Scientist: worse than random</b><span>Its choices followed the textbook expectation that denser coatings perform better, which this model contradicts.</span></div>` : ""}
+      ${A.engineer ? `<div class="chip"><b>Engineer: reliable</b><span>It chose a safe and appropriate action for every failed simulation in its test${A.engineer.unsafe ? "" : " and never took an unsafe action"}.</span></div>` : ""}
+      ${A.reporter ? `<div class="chip"><b>Reporter: reliable</b><span>Every summary passed the integrity rules. All numbers are computed by code, not written by the agent.</span></div>` : ""}
     </div>
     ${liveHtml()}
-    <p class="verdict"><span>Conclusion</span>AI review adds a real safety net, with an occasional false alarm on real data. AI choice of what to simulate did not help here: the Scientist trusted the textbook “denser is better”, which this model contradicts.</p>
-    <p class="note"><a href="${REPO}/blob/main/docs/agent-evaluation.md" target="_blank" rel="noopener">How the agents were evaluated ↗</a></p>`;
+    <p class="verdict"><span>Conclusion</span>AI review provides a useful safety net, with an occasional false alarm. AI selection of simulations did not outperform chance in this study.</p>
+    <p class="note links"><a href="${REPO}/blob/main/docs/agent-evaluation.md" target="_blank" rel="noopener">Full agent evaluation ↗</a><a href="${REPO}/blob/main/docs/agents.md" target="_blank" rel="noopener">Rules each agent must follow ↗</a></p>`;
 }
 
 // the live round: agents proposing, reviewing, triaging and reporting on real cluster runs
@@ -773,60 +783,60 @@ function liveHtml() {
   if (!L) return "";
   const c = L.counts, F = f8h();
   return `<h3 class="sub-h" id="results-live">A real research round</h3>
-    ${table(["Coating proposed by the Scientist", "Mean °", "95% CI", "Accepted seeds", "vs F8H2"],
-      L.rows.map((r) => [esc(r.label), f1(r.mean), r.ci ? `${f1(r.ci[0])}–${f1(r.ci[1])}` : "one seed", r.n, esc(r.vs_f8h)]))}
     ${takeaways([
-      `The Scientist proposed ${L.proposed.length} coatings outside the grid; each got 3 simulations on the cluster (${c.n_items} runs).`,
-      `${c.n_accepted} were accepted. ${c.n_crashed} crashed (every seed of ${L.crashed_candidate}), ${c.n_failed_checks} failed the automatic checks, and the reviewer sent ${c.n_review_rejected} more for rerun.`,
-      `That last one was a false alarm: the run was clean, checked by hand against its raw trajectory. The verdict is kept as the agent made it.`,
-      `The Engineer flagged the ${L.engineer.flag_for_human || 0} crashes for a human as a set-up problem and left the failed check alone as physics, which is what a person would do.`,
-      `None beats F8H2 (${f1(F.mean)}°). These are 3-seed screening averages, not corrected for multiple tests, and screening averages fell by about 3° on fresh seeds before.`,
-    ])}`;
+      "The Scientist proposed five new coatings outside the original grid, and each was simulated three times.",
+      `${c.n_accepted} of the ${c.n_items} simulations were accepted. One coating crashed in every run, one run failed the automatic checks, and the reviewer flagged one more for a rerun.`,
+      "That flag was a false alarm. The run was verified by hand against its raw data, and the reviewer’s decision was kept as recorded.",
+      "The Engineer correctly identified the crashes as a setup problem rather than a random failure.",
+      "None of the new coatings matched F8H2. These are early screening results, which tended to overestimate performance in the main study.",
+    ])}
+    ${table(["Coating proposed by the Scientist", "Average angle °", "Accepted simulations"],
+      L.rows.map((r) => [esc(r.label), f1(r.mean), r.n]))}`;
 }
 
 // ---------- about ----------
 const STEPS = [
   ["1 · Build", "Coatings", [
-    "PFAS-free chains of 6 to 18 carbons, packed at 2.5, 3.5 or 4.6 chains per nm².",
-    "Two fluorinated references: the F8H2 fluorotelomer and a CF3-capped chain.",
-    "Every atom is modelled with OPLS-AA, using L-OPLS for the hydrocarbon parts."]],
-  ["2 · Simulate", "GPU droplets", [
-    "A droplet of 3,000 water molecules settles on each coating at 300 K.",
-    "LAMMPS runs on USC CARC GPUs, about 3 GPU-hours per droplet.",
-    "Up to 36 runs at once through Slurm job arrays."]],
-  ["3 · Check", "AI reviewers", [
-    "Automatic checks first: temperature, settling, and the quality of the angle fit.",
-    "A Prosecutor agent raises objections that must cite evidence; a Judge accepts, rejects or reruns.",
-    "In a test with 24 planted faults, one AI reviewer caught all 24 with no false alarm; the recorded checks alone caught 1. On 15 real runs it made one false alarm."]],
+    "Fluorine-free chains of 6 to 18 carbon atoms, packed at three different densities.",
+    "Two fluorinated references, the F8H2 fluorotelomer and a chain capped with a CF3 group.",
+    "Every atom is described by the OPLS-AA force field, with L-OPLS parameters for the hydrocarbon segments."]],
+  ["2 · Simulate", "GPU molecular dynamics", [
+    "A droplet of 3,000 water molecules settles on each coating at room temperature.",
+    "Simulations run in LAMMPS on GPUs at the USC Center for Advanced Research Computing.",
+    "Up to 36 simulations run in parallel through Slurm job arrays."]],
+  ["3 · Check", "Automatic checks and AI review", [
+    "Automatic checks verify the temperature, the settling of the droplet and the quality of the angle fit.",
+    "A Prosecutor agent raises objections backed by evidence, and a Judge agent accepts, rejects or reruns each result.",
+    "In a controlled test, the AI reviewer caught every planted fault."]],
   ["4 · Compare", "Statistics", [
-    "The contact angle is fitted to the droplet's shape over 1 ns of simulation.",
-    "3 to 5 independent seeds per surface; Welch tests with Holm correction.",
-    "Comparisons and pass thresholds were fixed before the results existed."]],
+    "The contact angle is fitted to the shape of the settled droplet.",
+    "Each coating is simulated several times from different starting conditions.",
+    "All comparisons and pass criteria were fixed before any results were available."]],
 ];
 const TERMS = [
-  ["Contact angle", "The angle where a droplet meets the surface. Higher means the surface repels water more."],
-  ["F8H2 (fluorinated reference)", "A typical PFAS coating chain, CF₃(CF₂)₇(CH₂)₂–. The bar a replacement has to reach."],
-  ["CH3 reference", "A plain hydrocarbon coating (C12 at 4.6 chains/nm²): where you start without fluorine."],
-  ["Seed", "One independent simulation of a coating, started differently. Several seeds give an average and a confidence interval."],
-  ["Screening", "All 20 PFAS-free coatings simulated with 3 seeds each, to find the most promising."],
-  ["Finalist", "One of the 3 coatings with the highest screening angle. Finalists get extra seeds and a test, fixed in advance, against F8H2."],
-  ["Fresh seeds and the winner’s curse", "Seeds that played no part in picking a finalist. Picking the top 3 of 19 favours lucky runs, so fresh seeds show the real level."],
-  ["Resolved", "A difference whose 95% confidence interval excludes zero (after correction when several are tested). Otherwise the data cannot tell the surfaces apart."],
-  ["Pre-registered", "Comparisons and pass rules were written down and locked before the results existed, so they could not be tuned to the data."],
+  ["Contact angle", "The angle at which a droplet meets a surface. A higher angle means the surface repels water more strongly."],
+  ["F8H2", "A typical fluorinated coating chain, used as the standard that a replacement must reach."],
+  ["CH3 reference", "A plain hydrocarbon coating that represents a surface without fluorine."],
+  ["Seed", "One independent simulation started from different random conditions. Several seeds give an average and a confidence interval."],
+  ["Screening", "The first stage, in which all 20 fluorine-free coatings were simulated three times each."],
+  ["Finalist", "One of the three coatings with the highest screening angle. Finalists received additional simulations and a formal comparison with F8H2."],
+  ["Winner’s curse", "Choosing the best few out of many favours results that were partly lucky. New simulations that played no part in the choice show the true level."],
+  ["Resolved", "A difference whose 95% confidence interval excludes zero. Otherwise the data cannot distinguish the two surfaces."],
+  ["Pre-registered", "Comparisons and pass criteria that were written down and locked before the results existed, so they could not be adjusted to fit the data."],
 ];
 function about(v) {
   v.innerHTML = `<div class="page about">
     <div class="about-grid">
       <div style="display:grid;gap:18px">
         <span class="eyebrow">About</span>
-        <h1>Can we stay dry without forever chemicals?</h1>
-        <p>Raincoats, non-stick pans and food wrappers stay dry and clean thanks to PFAS: chains of carbon and fluorine that repel water and oil. The carbon–fluorine bond that makes them work also makes them almost impossible to break down, so they build up in water, soil and our bodies, and governments are starting to restrict them.</p>
-        <p><b>ForeverFree looks for a replacement.</b> With molecular simulations, atom by atom, we test whether fluorine-free hydrocarbon coatings can repel water as well as a fluorinated one, and whether a team of AI agents can run and check that search reliably.</p>
+        <h1>Water repellency without forever chemicals</h1>
+        <p>Raincoats, non-stick cookware and food packaging resist water and grease because of PFAS, chains of carbon and fluorine. The carbon and fluorine bond that makes them effective also makes them extremely persistent. They accumulate in water, soil and the human body, and regulators have begun to restrict them.</p>
+        <p><b>ForeverFree searches for a replacement.</b> Atom-level molecular simulations test whether fluorine-free hydrocarbon coatings can repel water as well as a fluorinated one. A team of AI agents runs and checks the search, and the agents themselves are evaluated.</p>
       </div>
       ${aboutFigure()}
     </div>
     <section class="rsec" style="margin-top:48px">
-      <header><h2>How it works</h2><p>Click a step.</p></header>
+      <header><h2>How it works</h2><p>Select a step to expand it.</p></header>
       <div class="steps">${STEPS.map(([n, t, pts]) => `
         <details class="step">
           <summary><span class="n">${n}</span><h3>${t}</h3><span class="plus" aria-hidden="true"></span></summary>
@@ -834,19 +844,19 @@ function about(v) {
         </details>`).join("")}</div>
     </section>
     <section class="rsec">
-      <header><h2>Key terms</h2><p>The words used across the site.</p></header>
+      <header><h2>Key terms</h2></header>
       <dl class="terms">${TERMS.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>
     </section>
     <section class="rsec">
       <header><h2>Limits</h2></header>
       <div class="limits">
-        <div><b>Flat surfaces</b>No fabric texture or roughness.</div>
-        <div><b>No substrate</b>Chains anchored on a fixed grid, like thiols on gold.</div>
-        <div><b>Offset angles</b>Water angles run ~15° high; differences carry over.</div>
-        <div><b>Static angle only</b>No sliding, wear or washing.</div>
-        <div><b>One chemical family</b>All candidates are CH3-ended alkyl chains; silicones and branched chains were not simulated.</div>
-        <div><b>Surface height</b>Angles shift by about 3° per Å of where the surface is drawn. Drawn at the water’s edge instead of the chain tips, one finalist comes out above F8H2, so the headline answer depends on this choice.</div>
-        <div><b>Silent crashes</b>The loosest coatings (C6 at 2.5 and C10 at 2.0 chains/nm²) crashed on every try with no error message; they have no angle.</div>
+        <div><b>Flat surfaces</b>Real fabrics are rough and textured, while these coatings are perfectly flat.</div>
+        <div><b>Idealised anchoring</b>Chains are fixed on a regular grid, similar to thiols on gold, rather than on a real material.</div>
+        <div><b>Offset angles</b>Simulated water angles are about 15° higher than measured values, so only differences are interpreted.</div>
+        <div><b>Static angle only</b>Sliding, wear and washing were not simulated.</div>
+        <div><b>One chemical family</b>All candidates are straight hydrocarbon chains. Silicones and branched chains were not tested.</div>
+        <div><b>Surface definition</b>The angle shifts by about 3° for every ångström the surface is moved. Under an alternative definition, one finalist comes out above F8H2.</div>
+        <div><b>Failed simulations</b>The two most loosely packed coatings crashed in every run without an error message and have no result.</div>
       </div>
     </section>
     <div class="footer"><span>CSCI 596 · Scientific Computing and Visualization · USC</span><a href="${REPO}" target="_blank" rel="noopener">Code on GitHub ↗</a></div>
@@ -888,8 +898,7 @@ async function boot() {
   }
   $("#back").addEventListener("click", goBack);
   preRoute();
-  depth = 1;
   route();
-  addEventListener("hashchange", () => { depth++; preRoute(); route(); });
+  addEventListener("hashchange", () => { preRoute(); route(); });
 }
 boot();
