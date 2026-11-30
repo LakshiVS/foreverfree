@@ -44,3 +44,15 @@ in `docs/agent-evaluation.md` as the reviewer's first false rejection on real da
 
 **What would change the reading:** nothing further is run; the round is exploratory and does not feed
 the confirmatory answer.
+
+## Nov 29, 2026: the live-round coating that crashed on every seed (C10 at 2.0 chains/nm²)
+
+**Evidence** (`data/packets/eng_r3.json`, `results/engineer_actions_r3.json`): all three seeds stopped with
+Slurm exit code 1 after 7 to 43 minutes on P100 nodes, with normal thermo to the last line and no LAMMPS
+error. The Engineer flagged all three for a human as a set-up problem, not chance. This is the same
+pattern as C6 at 2.5 chains/nm², which also crashed on V100 replacements.
+
+**Decision:** the same rule as C6 at 2.5/nm². C10 at 2.0/nm² is reported as a set-up failure with no angle.
+No replacement is run: the live round is exploratory and every silent crash so far is on the loosest
+coatings, which points to the systems rather than to the hardware. The cause is not diagnosed and is
+reported as a limitation.

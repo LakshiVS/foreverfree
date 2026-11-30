@@ -1,6 +1,6 @@
 # Simulated vs experimental contact angles (Stage A, step 6)
 
-Status: **water done with 5-seed Stage A means (Nov 22, `results/stage_a.json`); hexadecane experimental values in, simulation pending (OPLS-AA hexadecane failed the bulk density check).** Raw values: [`data/literature_angles.csv`](../data/literature_angles.csv).
+Status: **historical table from Stage A (Nov 22, protocol 0.3).** The water values below are the early 5-seed means. The current reference values and the corrected hexadecane results are in the README and in `results/stage_a_B.json`, `results/oil_check.json` and `results/oil_followup.json`. Raw values: [`data/literature_angles.csv`](../data/literature_angles.csv).
 
 ## Sources
 
@@ -26,9 +26,9 @@ Both are from the same laboratory (T. R. Lee, Houston). An independent CH3 value
 
 | Our surface | Experiment θa | Simulation |
 | --- | --- | --- |
-| CH3 | 48–50° | pending (bulk density check first) |
-| CF3-capped | 61–66° | pending |
-| F8H2 | 80° | pending |
+| CH3 | 48–50° | 50.9° (corrected model, `results/oil_check.json`) |
+| CF3-capped | 61–66° | not simulated with the correction |
+| F8H2 | 80° | 78.0° (corrected model, `results/oil_check.json`) |
 
 Experimental F8H2 − CH3 for hexadecane is about **+31°**, roughly 2.5 times the water difference.
 This supports the research plan's choice of hexadecane as the primary metric.
