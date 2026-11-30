@@ -1,0 +1,79 @@
+{
+  "actions": [
+    {
+      "run_id": "S_live_c10_d200_s1",
+      "action": "flag_for_human",
+      "diagnosis": "The run was cancelled by Slurm with exit code 1 at step 147500. Thermo output was normal right up to the crash (T near 300 K, steady energies) and no LAMMPS error was captured. All three seeds of live_c10_d200 crashed the same way at unrelated steps on different nodes, which points to a systematic setup or code problem with this low-density (2.0 chains/nm2) surface rather than bad luck with one seed.",
+      "log_lines": [],
+      "evidence_fields": [
+        "stdout_tail",
+        "checks_verdict",
+        "checks_reasons",
+        "system.surface",
+        "system.spec.density_per_nm2"
+      ]
+    },
+    {
+      "run_id": "S_live_c10_d200_s2",
+      "action": "flag_for_human",
+      "diagnosis": "The run was cancelled by Slurm with exit code 1 at step 38000, with normal thermo output and no LAMMPS error message. This is the same silent crash seen in all three seeds of live_c10_d200, so a fresh seed is unlikely to fix it; it looks like a setup or code problem for this surface.",
+      "log_lines": [],
+      "evidence_fields": [
+        "stdout_tail",
+        "checks_verdict",
+        "checks_reasons",
+        "system.surface",
+        "system.spec.density_per_nm2"
+      ]
+    },
+    {
+      "run_id": "S_live_c10_d200_s3",
+      "action": "flag_for_human",
+      "diagnosis": "The run was cancelled by Slurm with exit code 1 at step 244000, with normal thermo output and no LAMMPS error captured. This is the third of three seeds of live_c10_d200 to crash this way, which suggests a systematic setup or code issue rather than a random failure.",
+      "log_lines": [],
+      "evidence_fields": [
+        "stdout_tail",
+        "checks_verdict",
+        "checks_reasons",
+        "system.surface",
+        "system.spec.density_per_nm2"
+      ]
+    },
+    {
+      "run_id": "S_live_c12_d400_s1",
+      "action": "no_action",
+      "diagnosis": "The run completed and passed every other check, but the angle fell from 135.3 deg in the first half to 128.3 deg in the second. That 6.95 deg drift exceeds the 5.0 deg halves limit and means the droplet was still spreading. This is physics and must be reported as is.",
+      "log_lines": [
+        "FOREVERFREE_RUN_COMPLETE"
+      ],
+      "evidence_fields": [
+        "checks.halves.value",
+        "checks.halves.limit",
+        "angle.angle_first_half",
+        "angle.angle_second_half"
+      ]
+    }
+  ],
+  "resubmits_left": {
+    "S_live_c10_d200_s1": 1,
+    "S_live_c10_d200_s2": 1,
+    "S_live_c10_d200_s3": 1,
+    "S_live_c12_d400_s1": 1
+  },
+  "meta": {
+    "session": "engineer",
+    "requested_model": "claude-opus-5-5",
+    "models_used": {
+      "claude-opus-5-5": 1
+    },
+    "fallback_used": false,
+    "replayed_calls": 0,
+    "usage": {
+      "input_tokens": 8505,
+      "output_tokens": 1753,
+      "calls": 1
+    },
+    "prompt_version": "3",
+    "agent_code_sha": "74532024018665a1"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "session": "report-r3",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "reporter": "44b563bed83817be96fc42ac0e2596c78dbd5574c159b247c231d0cfe0a3a42a"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.7",
+  "inputs_sha256": {},
+  "calls": [
+    {
+      "n": 1,
+      "role": "reporter",
+      "time": "2026-11-29T18:17:08",
+      "prompt_digest": "eefe3bacf5cbe5b0",
+      "request_id": "req_011ChYJrnKJxi6gJaQSMv81T",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2045,
+        "output": 1205
+      },
+      "rule_violations": [
+        "write no numbers in words either (two); use placeholders: 'The top-ranked candidate has a wide confidence interval, and its mean equals that of {live_c11_d300.label} ({live_c11_d300.mean}), so the order between these two is not meaningful.'",
+        "write no numbers in words either (single); use placeholders: '{live_c12_d400.summary} rests on a single seed, so its comparison with the fluorinated reference is {live_c12_d400.vs_f8h} and its comparison with the methyl-terminated reference is {live_c12_d400.vs_ch3}.'"
+      ],
+      "output_sha256": "6e601f2d017ab68ea7a5f7b78d7dde37281784aa1963988d39fb5d588ab3f1a7"
+    },
+    {
+      "n": 2,
+      "role": "reporter",
+      "time": "2026-11-29T18:17:17",
+      "prompt_digest": "eefe3bacf5cbe5b0",
+      "request_id": "req_011ChYJsepdvaJaRju4ZG6mQ",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 2924,
+        "output": 1062
+      },
+      "rule_violations": [],
+      "output_sha256": "a9347769db8be25fa8270efd47b36e27d718c5e5bb5b8ffbe254f3ec1527762d"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=report-r3 <the same command>   (answers come from logs/agents/report-r3)"
+}

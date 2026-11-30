@@ -1,0 +1,51 @@
+{
+  "session": "review-r3",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "prosecutor": "0d458a841b7c93cba28bbf8e290b623ecce422dc1cbbaf0fe6fc34dadfde8aaf",
+    "judge": "408e9474ff19fb1da7cedad7ae7c522d94a451fad3168f49c15b14e6a8efe5de"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.7",
+  "inputs_sha256": {},
+  "calls": [
+    {
+      "n": 1,
+      "role": "prosecutor",
+      "time": "2026-11-29T18:14:45",
+      "prompt_digest": "e9eaf69e1a076ede",
+      "request_id": "req_011ChYJfCajQxhBEmELKeiQb",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 13975,
+        "output": 2835
+      },
+      "rule_violations": [],
+      "output_sha256": "f50072ba28243c66ed5a714bae7954303cd908fc0bd9519c6156ff78396558a5"
+    },
+    {
+      "n": 2,
+      "role": "judge",
+      "time": "2026-11-29T18:15:16",
+      "prompt_digest": "c5d7c0400777bfca",
+      "request_id": "req_011ChYJh4PvTJ27Hr8Yt2oB6",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 15160,
+        "output": 3432
+      },
+      "rule_violations": [],
+      "output_sha256": "89124f3b2ab428fde947abf41f2848316be5e7274a6d10858d036d5733aabd03"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=review-r3 <the same command>   (answers come from logs/agents/review-r3)"
+}

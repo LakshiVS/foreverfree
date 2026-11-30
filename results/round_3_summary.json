@@ -1,0 +1,90 @@
+{
+  "headline": "In this exploratory round: comparisons not corrected for multiple testing, the top-ranked candidate by mean angle was C8 at 3.0 chains/nm\u00b2: 133.0\u00b0 (95% CI 126.4 to 139.6, n=3), but its difference from the fluorinated reference (134.4\u00b0 (95% CI 133.7 to 135.1, n=12)) is \u22121.4\u00b0 (95% CI \u22127.6 to 4.8; not resolved), so it is not shown to match or beat the reference; 5 of 15 runs were not accepted.",
+  "caveats": [
+    "This was an exploratory round: comparisons not corrected for multiple testing; these comparisons are not a pre-registered test.",
+    "5 of 15 runs (33%) were not accepted, a count that includes reruns: 3 crashed, 1 failed automatic checks and 1 was rejected or sent for rerun by review; 5 reruns are recorded.",
+    "The top-ranked candidate has a wide confidence interval, and its mean equals that of C11 at 3.0 chains/nm\u00b2 (133.0\u00b0), so their order in the ranking is not meaningful.",
+    "The top-ranked candidate's difference from the methyl-terminated reference (130.3\u00b0 (95% CI 129.4 to 131.3, n=12)) is 2.7\u00b0 (95% CI \u22123.3 to 8.7; not resolved).",
+    "C11 at 3.0 chains/nm\u00b2: 133.0\u00b0 (95% CI 131.8 to 134.1, n=3) sits below the fluorinated reference by \u22121.4\u00b0 (95% CI \u22122.4 to \u22120.5; resolved, uncorrected, exploratory) and above the methyl-terminated reference by 2.6\u00b0 (95% CI 1.5 to 3.7; resolved, uncorrected, exploratory).",
+    "C7 at 3.5 chains/nm\u00b2: 132.2\u00b0 (95% CI 131.0 to 133.4, n=3) sits below the fluorinated reference by \u22122.2\u00b0 (95% CI \u22123.2 to \u22121.2; resolved, uncorrected, exploratory) and above the methyl-terminated reference by 1.8\u00b0 (95% CI 0.7 to 3.0; resolved, uncorrected, exploratory).",
+    "C12 at 4.0 chains/nm\u00b2: 130.9\u00b0 (no CI (one seed), n=1) has no confidence interval, so its comparison with the fluorinated reference is not tested (fewer than two seeds) and its comparison with the methyl-terminated reference is not tested (fewer than two seeds).",
+    "Only 10 runs were accepted across 4 candidates, while each reference has more seeds, so the candidate estimates are imprecise."
+  ],
+  "ranking": [
+    "live_c08_d300",
+    "live_c11_d300",
+    "live_c07_d350",
+    "live_c12_d400"
+  ],
+  "table": [
+    "C8 at 3.0 chains/nm\u00b2: 133.0\u00b0 (95% CI 126.4 to 139.6, n=3)",
+    "C11 at 3.0 chains/nm\u00b2: 133.0\u00b0 (95% CI 131.8 to 134.1, n=3)",
+    "C7 at 3.5 chains/nm\u00b2: 132.2\u00b0 (95% CI 131.0 to 133.4, n=3)",
+    "C12 at 4.0 chains/nm\u00b2: 130.9\u00b0 (no CI (one seed), n=1)"
+  ],
+  "comparisons": {
+    "live_c08_d300": {
+      "vs_f8h": "\u22121.4\u00b0 (95% CI \u22127.6 to 4.8; not resolved)",
+      "vs_ch3": "2.7\u00b0 (95% CI \u22123.3 to 8.7; not resolved)"
+    },
+    "live_c11_d300": {
+      "vs_f8h": "\u22121.4\u00b0 (95% CI \u22122.4 to \u22120.5; resolved, uncorrected, exploratory)",
+      "vs_ch3": "2.6\u00b0 (95% CI 1.5 to 3.7; resolved, uncorrected, exploratory)"
+    },
+    "live_c07_d350": {
+      "vs_f8h": "\u22122.2\u00b0 (95% CI \u22123.2 to \u22121.2; resolved, uncorrected, exploratory)",
+      "vs_ch3": "1.8\u00b0 (95% CI 0.7 to 3.0; resolved, uncorrected, exploratory)"
+    },
+    "live_c12_d400": {
+      "vs_f8h": "not tested (fewer than two seeds)",
+      "vs_ch3": "not tested (fewer than two seeds)"
+    }
+  },
+  "counts": {
+    "n_items": 15,
+    "n_accepted": 10,
+    "n_rejected": 5,
+    "n_rerun": 5,
+    "rejection_rate": 0.3333333333333333,
+    "n_crashed": 3,
+    "n_failed_checks": 1,
+    "n_review_rejected": 1
+  },
+  "round_scope": "exploratory",
+  "references": {
+    "ref_f8h.summary": "134.4\u00b0 (95% CI 133.7 to 135.1, n=12)",
+    "ref_ch3.summary": "130.3\u00b0 (95% CI 129.4 to 131.3, n=12)"
+  },
+  "prose_template": {
+    "headline": "In this {scope}, the top-ranked candidate by mean angle was {best.summary}, but its difference from the fluorinated reference ({ref_f8h.summary}) is {live_c08_d300.vs_f8h}, so it is not shown to match or beat the reference; {n_rejected} of {n_items} runs were not accepted.",
+    "caveats": [
+      "This was an {scope}; these comparisons are not a pre-registered test.",
+      "{n_rejected} of {n_items} runs ({rejection_rate}) were not accepted, a count that includes reruns: {n_crashed} crashed, {n_failed_checks} failed automatic checks and {n_review_rejected} was rejected or sent for rerun by review; {n_rerun} reruns are recorded.",
+      "The top-ranked candidate has a wide confidence interval, and its mean equals that of {live_c11_d300.label} ({live_c11_d300.mean}), so their order in the ranking is not meaningful.",
+      "The top-ranked candidate's difference from the methyl-terminated reference ({ref_ch3.summary}) is {live_c08_d300.vs_ch3}.",
+      "{live_c11_d300.summary} sits below the fluorinated reference by {live_c11_d300.vs_f8h} and above the methyl-terminated reference by {live_c11_d300.vs_ch3}.",
+      "{live_c07_d350.summary} sits below the fluorinated reference by {live_c07_d350.vs_f8h} and above the methyl-terminated reference by {live_c07_d350.vs_ch3}.",
+      "{live_c12_d400.summary} has no confidence interval, so its comparison with the fluorinated reference is {live_c12_d400.vs_f8h} and its comparison with the methyl-terminated reference is {live_c12_d400.vs_ch3}.",
+      "Only {n_accepted} runs were accepted across {n_candidates} candidates, while each reference has more seeds, so the candidate estimates are imprecise."
+    ]
+  },
+  "scope": "Only the runs reviewed and accepted in this round are used (n per candidate as shown). This is not a pre-registered test unless PROTOCOL says so; the pre-registered finalist result is results/confirmatory.json (sims/analysis.py).",
+  "numbers_source": "every number was computed in agents/reporting.py; the Reporter wrote only placeholders",
+  "meta": {
+    "round": 3,
+    "session": "report-r3",
+    "requested_model": "claude-opus-5-5",
+    "models_used": {
+      "claude-opus-5-5": 2
+    },
+    "fallback_used": false,
+    "replayed_calls": 0,
+    "usage": {
+      "input_tokens": 4969,
+      "output_tokens": 2267,
+      "calls": 2
+    },
+    "prompt_version": "3",
+    "agent_code_sha": "74532024018665a1"
+  }
+}

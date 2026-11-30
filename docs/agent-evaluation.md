@@ -10,7 +10,7 @@ and 2, [`docs/agents.md`](agents.md)) stay in the record as separate, weaker evi
 
 | # | Study | Result in one line |
 | --- | --- | --- |
-| 01 | Live round (9.1) | Scientist proposed 5 off-grid coatings; cluster runs pending |
+| 01 | Live round (9.1) | 15 real runs: 10 accepted; Engineer triage correct; Judge made 1 false rerun call on a clean run |
 | 02 | Fault study v3 (9.2) | An LLM reviewer catches 24/24 planted faults vs 1/24 for recorded checks, 0/12 false alarms |
 | 03 | Ablation (9.2) | Judge alone = Prosecutor alone = both: the set cannot separate one agent from two |
 | 04 | Scientist benchmark v2 (9.3) | Worse than random at budgets 3 and 5: it follows the textbook prior |
@@ -30,10 +30,35 @@ Hypothesis: a maximum near 2.5–3.5 chains/nm²; odd chain lengths may shift th
 | C7 at 3.5 | odd-even effect on the terminal CH3 |
 | C11 at 3.0 | odd chain in the predicted optimum window |
 
-All five build and pass pre-checks at their stated densities. The 15 runs (seeds 1–3), Prosecutor →
-Judge review, Engineer triage of any failure and the Reporter summary follow on CARC
-(`agents/live.py` docstring). Note: the grid it was shown lists the finalists at their 5-seed means
-and other candidates at 3-seed means, so it named C6 at 3.5 "the top alkyl result".
+All five built and passed pre-checks. Note: the grid it was shown lists the finalists at their 5-seed
+means and other candidates at 3-seed means, so it named C6 at 3.5 "the top alkyl result".
+
+**Runs** (job 14981935, seeds 1–3, collected Nov 29, `data/runs.csv`): 11 passed checks, 1 failed
+halves (C12/4.0 s1, 135.3° → 128.3°), 3 crashed (all of C10/2.0: Slurm exit 1 on P100 nodes, normal
+thermo, no LAMMPS error; the same silent pattern as C6/2.5 in the grid).
+
+**Review** (Prosecutor → Judge, `data/reviews.csv` round 3, manifest `results/manifests/review-r3.json`):
+10 accepted, 5 rerun. Four reruns are the failed runs. **The fifth is a false alarm:** C12/4.0 s3 passed
+every check, but its two half-run angles agree to 0.0003° against a 1.36° run error, and its wall time
+equals s1's to the second; the Judge upheld "duplicated or mis-computed half values". Recomputed from
+the raw trajectory (Nov 29): block angles 128.3, 127.4, 131.4, 131.1, 124.0°, halves 128.4220 and
+128.4217° from different frames, trajectory file differs from s1's (sacct also gives both runs
+02:46:25). The values are genuine and the agreement is a coincidence. This is the reviewer's first
+false rejection on real data (0/12 on the controlled set); the verdict stays in the record as the
+agent made it.
+
+**Engineer** (`results/engineer_actions_r3.json`, manifest `engineer-r3`): all 3 C10/2.0 crashes
+flagged for a human ("three seeds crashed the same way on different nodes: a set-up problem, not bad
+luck"); C12/4.0 s1 no_action ("the droplet was still spreading; physics, report as is"). Both are the
+actions a human would take; no resubmission was wasted.
+
+**Reporter** (`results/round_3_summary.json`, exploratory, manifest `report-r3`): code rejected its first
+draft for two numbers written as words; the retry passed and `verify_summary` passes. Accepted means
+(3-seed screening means, uncorrected): C8/3.0 133.0° (n=3, CI 126.4–139.6), C11/3.0 133.0°,
+C7/3.5 132.2°, C12/4.0 130.9° (n=1); against the stage-2 references (F8H2 134.4°, CH3 130.3°, n=12)
+C11/3.0 and C7/3.5 sit below F8H2 and above CH3 (uncorrected). No proposal beats F8H2. The grid's
+3-seed means shrank by about 3° on fresh seeds (stage 2), so these are not evidence that the
+off-grid points are better than the grid.
 
 ## 02–03 Fault study v3 and ablation
 [`data/faults_v3/`](../data/faults_v3/) (36 items: 24 faults, 4 per category, 12 controls of which

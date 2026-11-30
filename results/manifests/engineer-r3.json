@@ -1,0 +1,36 @@
+{
+  "session": "engineer-r3",
+  "requested_model": "claude-opus-5-5",
+  "answering_models": [
+    "claude-opus-5-5"
+  ],
+  "fallback_used": false,
+  "prompt_sha256_by_role": {
+    "engineer": "5cd6803c0ae29916c09328fa6782875f1b821b5dd0b0de3e29f64c6d485ce030"
+  },
+  "prompt_version": [
+    "3"
+  ],
+  "agent_code_sha": [
+    "74532024018665a1"
+  ],
+  "protocol_version": "0.4.7",
+  "inputs_sha256": {},
+  "calls": [
+    {
+      "n": 1,
+      "role": "engineer",
+      "time": "2026-11-29T18:16:41",
+      "prompt_digest": "b454111e1f7c6e6a",
+      "request_id": "req_011ChYJpJtzW2m39Zocegd2b",
+      "model": "claude-opus-5-5",
+      "usage": {
+        "input": 8505,
+        "output": 1753
+      },
+      "rule_violations": [],
+      "output_sha256": "c2d63fb9d6a06720c71cdfda99e8f192078f9b2a5a9380287c567d510aa8b7f6"
+    }
+  ],
+  "replay": "FOREVERFREE_REPLAY=engineer-r3 <the same command>   (answers come from logs/agents/engineer-r3)"
+}
