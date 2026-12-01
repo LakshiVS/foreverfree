@@ -166,7 +166,7 @@ None of the new coatings beat F8H2, which averaged 134.4° over 12 seeds. The re
 | 2 | 20.2 ns/day, 1.64× (82%) | 5.3 ns/day, 1.88× (94%) | 86% |
 | 4 | 23.5 ns/day, 1.91× (48%) | 9.3 ns/day, 3.30× (83%) | 76% |
 
-The P100 series confirms the A40 picture and extends it to 4 GPUs. One droplet gains almost nothing from the third and fourth GPU (1.64× to 1.91×), while the 4× system still runs at 83% efficiency on 4 GPUs. The weak-scaling efficiency stays at 76% with the system spread over two nodes.
+The P100 series confirms the A40 picture and extends it to 4 GPUs. One droplet gains almost nothing from the third and fourth GPU (1.64× to 1.91×), while the 4× system still runs at 83% efficiency on 4 GPUs. The weak-scaling efficiency stays at 76% with the system spread over two nodes. A repeat of the same series on V100 GPUs ([results/scaling_v100.json](results/scaling_v100.json)) gives the same shape: one droplet 1.87× on 4 GPUs (47%), the 4× system 3.43× (86%), weak scaling 73% at 4 GPUs. An L40S series reached only 1 and 2 GPUs before the deadline and showed speed-ups above 2× on 2 GPUs, which points to an unusually slow single-GPU run; it is kept in [results/scaling_l40s.json](results/scaling_l40s.json) but not used.
 
 The 32-core run landed on a slightly different CPU model (EPYC 7313 instead of 7282). Raw timings are in [results/scaling.json](results/scaling.json) (A40, CPU) and [results/scaling_p100.json](results/scaling_p100.json) (P100).
 
