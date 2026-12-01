@@ -30,6 +30,7 @@ PFAS, known as forever chemicals, give rain jackets, food packaging and cookware
 | Can an AI reviewer catch faulty results? | **Yes** | 24 of 24 planted faults caught with no good runs rejected |
 | Can an AI agent choose simulations better than chance? | **No** | Random picks found a top-3 coating more often |
 | Can the agents run a research round on their own? | **With oversight** | 15 live simulations reviewed, one false alarm caught by a human |
+| What is the best way to use the GPUs? | **One run per GPU** | One A40 is 2.2× faster than 32 CPU cores. Splitting one droplet over 2 GPUs gives only 1.32×, so runs went side by side instead |
 
 ## 1. Introduction
 
@@ -88,6 +89,8 @@ Each agent was also scored on tasks whose correct answers were fixed in advance.
 
 Every simulation computes its forces on a GPU through the LAMMPS GPU package, at about 3 GPU-hours per droplet. Runs are submitted as Slurm job arrays, so up to 36 independent simulations ran at once on the CARC Discovery cluster. Analysis of all trajectories is spread over CPU cores.
 
+Two levels of parallelism are available. Inside one simulation, LAMMPS splits the box into regions with MPI, one rank per GPU or CPU core. Across simulations, every seed and coating is independent, so each one can run on its own GPU. A separate scaling study ([sims/scaling.py](sims/scaling.py)) measured the first level to decide how to use the second. It timed the same droplet system on 1 and 2 A40 GPUs, on 1, 2 and 4 P100 GPUs, and on 1 to 32 CPU cores. It also timed a system 4 times larger and a weak-scaling series in which the system grows with the number of GPUs. Results are in section 4.6.
+
 ## 4. Results
 
 ### 4.1 Packing density matters more than chain length
@@ -132,6 +135,41 @@ At the molecular level, water keeps a larger gap above the fluorinated coating. 
 
 None of the new coatings beat F8H2, which averaged 134.4° over 12 seeds. The reviewers accepted 10 runs and sent 5 back. Three of those had crashed, one had failed an automatic check, and one was a false alarm. The Judge flagged a clean run because its two halves agreed almost exactly, which looked suspicious but was a coincidence. A human reviewer found the error by reading the raw trajectory. The Engineer correctly passed the three crashes to a human instead of resubmitting them. The round worked end to end, but it needed human oversight to get every call right.
 
+### 4.6 Parallel performance
+
+<p align="center"><img src="results/figures/scaling.png" alt="Strong scaling on GPUs and CPU cores, and weak scaling on GPUs" width="100%"></p>
+
+| Hardware | Atoms | Speed (ns/day) | Speed-up | Parallel efficiency |
+| --- | --- | --- | --- | --- |
+| 1 CPU core (AMD EPYC) | 20,856 | 1.03 | 1.0× | 100% |
+| 8 CPU cores | 20,856 | 2.11 | 2.0× | 26% |
+| 16 CPU cores | 20,856 | 3.40 | 3.3× | 21% |
+| 32 CPU cores | 20,856 | 7.38 | 7.1× | 22% |
+| 1 A40 GPU | 20,856 | 16.28 | 15.8× over 1 core | — |
+| 2 A40 GPUs | 20,856 | 21.54 | 1.32× over 1 GPU | 66% |
+| 1 A40 GPU | 83,424 | 3.65 | — | — |
+| 2 A40 GPUs | 83,424 | 6.13 | 1.68× over 1 GPU | 84% |
+
+**One GPU outperforms a full CPU node.** A single A40 runs the droplet 15.8 times faster than one CPU core and 2.2 times faster than 32 cores. On CPUs the efficiency drops to about 25% beyond 8 cores, because a 20,000-atom box split 32 ways leaves each core too few atoms to hide communication.
+
+**Bigger systems scale better.** Splitting one droplet across 2 GPUs gives only 1.32×, since each GPU then has about 10,000 atoms and spends much of each step exchanging boundary atoms. With 4 times as many atoms the same 2 GPUs reach 1.68× (84%), because the computation grows with volume while the communication grows only with the boundary. In the weak-scaling test, doubling both the system and the GPUs kept 77% of the single-GPU speed.
+
+**This decided how the campaign ran.** Two GPUs on one droplet produce 1.32 droplets' worth of simulation per unit of time. The same two GPUs on two separate droplets produce 2. All 207 production runs therefore used one GPU each and ran side by side as job arrays, which is close to perfectly parallel because the runs never communicate. Splitting a single simulation across GPUs would only pay off for systems several times larger than ours.
+
+**Up to 4 GPUs (P100 series).** The 4-GPU A40 cases never got two free nodes at once, so the whole GPU set was repeated on Tesla P100 GPUs, which were idle. Every point in this series uses the same GPU type; 4 GPUs means 2 nodes × 2 GPUs, so it includes communication between nodes.
+
+<p align="center"><img src="results/figures/scaling_p100.png" alt="Strong and weak scaling on 1, 2 and 4 P100 GPUs" width="100%"></p>
+
+| P100 GPUs | One droplet (20,856 atoms) | 4× system (83,424 atoms) | Weak scaling (system grows with GPUs) |
+| --- | --- | --- | --- |
+| 1 | 12.3 ns/day, 1.0× | 2.8 ns/day, 1.0× | 100% |
+| 2 | 20.2 ns/day, 1.64× (82%) | 5.3 ns/day, 1.88× (94%) | 86% |
+| 4 | 23.5 ns/day, 1.91× (48%) | 9.3 ns/day, 3.30× (83%) | 76% |
+
+The P100 series confirms the A40 picture and extends it to 4 GPUs. One droplet gains almost nothing from the third and fourth GPU (1.64× to 1.91×), while the 4× system still runs at 83% efficiency on 4 GPUs. The weak-scaling efficiency stays at 76% with the system spread over two nodes.
+
+The 32-core run landed on a slightly different CPU model (EPYC 7313 instead of 7282). Raw timings are in [results/scaling.json](results/scaling.json) (A40, CPU) and [results/scaling_p100.json](results/scaling_p100.json) (P100).
+
 ## 5. Interactive website
 
 <p align="center">
@@ -157,7 +195,7 @@ The website shows every coating as a three-dimensional droplet built from the re
 - The oil results depend on a published force-field correction, and the oil follow-up is descriptive only.
 - Fourteen simulations crashed without an error message, 13 of them on loosely packed coatings at 2.0 or 2.5 chains/nm², and the cause was not found. They are recorded as rejected.
 - The fault-detection tests used faults designed by the same team that wrote the agent prompts, so they are not fully blind.
-- A GPU scaling study was still queued on the cluster when this report was written.
+- The 4-GPU scaling points come from P100 GPUs, since the matching A40 cases never got two free nodes. Each GPU series is internally consistent, but the A40 and P100 speeds are not directly comparable.
 
 ## 7. Conclusion
 
