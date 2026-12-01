@@ -1,0 +1,66 @@
+{
+  "timeline": {
+    "gpu_jobs": 329,
+    "gpu_hours": 890,
+    "peak_gpus": 34,
+    "qos_gpus": 36,
+    "screening": {
+      "runs": 60,
+      "wall_hours": 8.5,
+      "serial_gpu_hours": 155,
+      "speedup": 18.2
+    },
+    "gpu_hours_by_type": {
+      "p100": 766,
+      "v100": 118,
+      "a100": 6,
+      "a40": 0,
+      "l40s": 0
+    }
+  },
+  "gpu_hours": {
+    "total": 733,
+    "accepted": 498,
+    "rejected": 222,
+    "crashed": 13,
+    "accepted_share": 0.679,
+    "by_stage": {
+      "Model checks": {
+        "rejected": 43.1,
+        "accepted": 19.2
+      },
+      "Reference surfaces": {
+        "accepted": 42.4,
+        "rejected": 12.4
+      },
+      "Screening, 20 coatings": {
+        "crashed": 3.7,
+        "rejected": 23.8,
+        "accepted": 127.2
+      },
+      "Repeats and oil references": {
+        "accepted": 64.1,
+        "crashed": 6.8,
+        "rejected": 8.5
+      },
+      "Finalists and oil": {
+        "accepted": 63.2,
+        "rejected": 34.2
+      },
+      "Confirmation, fresh seeds": {
+        "accepted": 91.8,
+        "rejected": 13.6,
+        "crashed": 1.4
+      },
+      "Live agent round": {
+        "accepted": 25.4,
+        "crashed": 1.2,
+        "rejected": 2.8
+      },
+      "Oil on every coating": {
+        "accepted": 64.7,
+        "rejected": 83.5
+      }
+    }
+  }
+}

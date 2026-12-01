@@ -1,0 +1,154 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Source of results/figures/agent_workflow.png. Render: python -m tools.render_diagram -->
+<style>
+  :root { --ink:#101114; --ink2:#55565c; --line:#e3e2de; --bg:#fcfcfb;
+          --agent:#eb6834; --agentbg:#fff1e9; --code:#52514e; --codebg:#f1f0ec;
+          --gpu:#2a78d6; --gpubg:#e8f1fc; --human:#3a9b5c; --humanbg:#e7f4eb; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); }
+  #fig { width: 1600px; padding: 44px 48px 40px; background: var(--bg); }
+  h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { color: var(--ink2); font-size: 17px; margin-top: 6px; }
+  .legend { display: flex; gap: 22px; margin-top: 18px; font-size: 14.5px; color: var(--ink2); }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sw { width: 16px; height: 16px; border-radius: 5px; border: 2px solid; display: inline-block; }
+  .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; margin-top: 30px; position: relative; }
+  .stage { display: flex; flex-direction: column; gap: 14px; position: relative; }
+  .step { font: 600 13px/1 "Menlo", monospace; letter-spacing: 0.16em; color: var(--ink2); display: flex; align-items: center; gap: 10px; }
+  .step b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 13px; letter-spacing: 0; }
+  .card { border-radius: 16px; border: 2px solid; padding: 16px 16px 14px; background: #fff; display: flex; flex-direction: column; gap: 8px; min-height: 172px; }
+  .card.agent { border-color: var(--agent); background: var(--agentbg); }
+  .card.code { border-color: var(--code); background: var(--codebg); }
+  .card.gpu { border-color: var(--gpu); background: var(--gpubg); }
+  .card.human { border-color: var(--human); background: var(--humanbg); }
+  .head { display: flex; align-items: center; gap: 10px; }
+  .icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+  .agent .icon { background: var(--agent); } .code .icon { background: var(--code); } .gpu .icon { background: var(--gpu); } .human .icon { background: var(--human); }
+  .icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .name { font-size: 19px; font-weight: 700; line-height: 1.1; }
+  .kind { font-size: 12.5px; color: var(--ink2); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; }
+  .job { font-size: 15px; line-height: 1.4; color: #2b2c30; }
+  .badge { margin-top: auto; align-self: flex-start; font-size: 13.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1.5px solid; }
+  .badge.good { color: #23703f; border-color: #9fd0ae; }
+  .badge.bad { color: #b4412f; border-color: #efb3a4; }
+  .badge.info { color: #1f5fae; border-color: #a9c8ef; }
+  .arrow { position: absolute; top: 118px; right: -31px; width: 28px; height: 24px; }
+  .arrow svg { width: 28px; height: 24px; fill: var(--ink2); }
+  .branch { font-size: 13px; color: var(--agent); font-style: italic; display: flex; align-items: center; gap: 6px; margin: -4px 0 -4px 6px; }
+  .branch svg { width: 14px; height: 18px; stroke: var(--agent); fill: none; stroke-width: 2; }
+  .bottom { display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 26px; margin-top: 30px; }
+  .loop { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink2); border-top: 2px dashed #c9c8c3; padding-top: 12px; margin-top: 26px; }
+  .loop svg { width: 22px; height: 22px; stroke: var(--ink2); fill: none; stroke-width: 2; }
+  .rules { border: 2px solid var(--code); border-radius: 16px; padding: 16px 20px; background: #fff; }
+  .rules h3 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); margin-bottom: 10px; }
+  .rules ul { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 26px; }
+  .rules li { font-size: 15px; line-height: 1.35; padding-left: 22px; position: relative; }
+  .rules li::before { content: ""; position: absolute; left: 0; top: 4px; width: 12px; height: 12px; border-radius: 3px; background: var(--code); }
+</style></head>
+<body><div id="fig">
+  <h1>AI agent workflow</h1>
+  <div class="sub">Five Claude agents make the decisions. Plain Python carries out every action and enforces the rules. A human signs off each round.</div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:var(--agent);background:var(--agentbg)"></i>AI agent (claude-opus-5-5)</span>
+    <span><i class="sw" style="border-color:var(--code);background:var(--codebg)"></i>Plain code</span>
+    <span><i class="sw" style="border-color:var(--gpu);background:var(--gpubg)"></i>GPU cluster</span>
+    <span><i class="sw" style="border-color:var(--human);background:var(--humanbg)"></i>Human</span>
+  </div>
+
+  <div class="stages">
+    <!-- 1 PLAN -->
+    <div class="stage">
+      <div class="step"><b>1</b>PLAN</div>
+      <div class="card agent">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div>
+          <div><div class="name">Scientist</div><div class="kind">AI agent</div></div></div>
+        <div class="job">Chooses which coatings to simulate next, from the results so far.</div>
+        <div class="badge bad">Worse than random picks</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 28 24"><path d="M0 9h18V2l10 10-10 10v-7H0z"/></svg></div>
+    </div>
+    <!-- 2 RUN -->
+    <div class="stage">
+      <div class="step"><b>2</b>RUN</div>
+      <div class="card gpu">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div>
+          <div><div class="name">GPU simulations</div><div class="kind">Slurm job arrays · CARC</div></div></div>
+        <div class="job">Python builds every input. Each droplet runs on its own GPU.</div>
+        <div class="badge info">207 runs · up to 34 GPUs at once</div>
+      </div>
+      <div class="branch"><svg viewBox="0 0 14 18"><path d="M7 0v18M2 13l5 5 5-5"/></svg>if a run crashes</div>
+      <div class="card agent" style="min-height:0">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+          <div><div class="name">Engineer</div><div class="kind">AI agent</div></div></div>
+        <div class="job">Reads the log, then resubmits or asks a human.</div>
+        <div class="badge good">13 / 13 safe fixes</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 28 24"><path d="M0 9h18V2l10 10-10 10v-7H0z"/></svg></div>
+    </div>
+    <!-- 3 CHECK -->
+    <div class="stage">
+      <div class="step"><b>3</b>CHECK</div>
+      <div class="card code">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div><div class="name">Automatic checks</div><div class="kind">Plain code</div></div></div>
+        <div class="job">Temperature, settled angle, intact droplet. Fixed before any data existed.</div>
+        <div class="badge info">Alone: 1 / 24 planted faults</div>
+      </div>
+      <div class="card agent" style="min-height:0">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5"/></svg></div>
+          <div><div class="name">Prosecutor</div><div class="kind">AI agent</div></div></div>
+        <div class="job">Argues against every result, citing the evidence.</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 28 24"><path d="M0 9h18V2l10 10-10 10v-7H0z"/></svg></div>
+    </div>
+    <!-- 4 DECIDE -->
+    <div class="stage">
+      <div class="step"><b>4</b>DECIDE</div>
+      <div class="card agent">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 8h16M4 8l-2.5 6a3 3 0 0 0 5 0zM20 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></div>
+          <div><div class="name">Judge</div><div class="kind">AI agent</div></div></div>
+        <div class="job">Accepts, rejects or reruns each result. Only accepted runs enter the registry.</div>
+        <div class="badge good">24 / 24 planted faults caught</div>
+      </div>
+      <div class="card code" style="min-height:0">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <div><div class="name">Registry</div><div class="kind">Plain code</div></div></div>
+        <div class="job">Every run is recorded, kept or not.</div>
+        <div class="badge good">0 / 12 good runs wrongly rejected</div>
+      </div>
+      <div class="arrow"><svg viewBox="0 0 28 24"><path d="M0 9h18V2l10 10-10 10v-7H0z"/></svg></div>
+    </div>
+    <!-- 5 REPORT -->
+    <div class="stage">
+      <div class="step"><b>5</b>REPORT</div>
+      <div class="card agent">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></div>
+          <div><div class="name">Reporter</div><div class="kind">AI agent</div></div></div>
+        <div class="job">Writes the round summary. Every number is filled in by code.</div>
+        <div class="badge good">18 / 18 summaries pass</div>
+      </div>
+      <div class="card human" style="min-height:0">
+        <div class="head"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <div><div class="name">Human review</div><div class="kind">Researcher</div></div></div>
+        <div class="job">Signs off each round and settles unclear cases.</div>
+        <div class="badge good">Caught 1 false alarm, live round</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="loop"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>
+    After sign-off, the accepted results go back to the Scientist, which plans the next round.</div>
+
+  <div class="rules" style="margin-top:18px">
+    <h3>Rules enforced in code, which no agent can override</h3>
+    <ul>
+      <li>A run that fails an automatic check can never be accepted.</li>
+      <li>Every objection and verdict must cite a real field of the evidence.</li>
+      <li>Every number in a report is computed by code, never written by an agent.</li>
+      <li>A failed run gets one replacement seed, never more.</li>
+      <li>Agents return structured answers only. They cannot run commands.</li>
+      <li>Protocol, thresholds and agent code are locked by SHA-256 checksums.</li>
+    </ul>
+  </div>
+</div></body></html>
