@@ -288,7 +288,7 @@ Where the project stands, newest entry first. Each entry: what is done, what is 
 Everything is due **Wed Dec 2, 2026**. Decisions a human made are in [`human-decisions.md`](human-decisions.md);
 rule changes are in the PROTOCOL changelog.
 
-### To-do (kept current, Mon Nov 30 morning)
+### To-do (kept current, Tue Dec 1)
 
 **Owners:** simulation science on CARC → Work Session; agents/ → Project scope and results review; website →
 PFAS-free liquid-repellent surfaces; README (the presentation, rewritten Nov 29) → its session. No slides.
@@ -300,9 +300,8 @@ PFAS-free liquid-repellent surfaces; README (the presentation, rewritten Nov 29)
 3. ✅ Website oil runs (0.4.3 + 0.4.4 rule): 16 runs + 2 ns extensions done; table and trajectories pushed
    (db554d1, d9e4326). 11 of 16 settled; oil angles 40–66°, all below F8H2 (≈77°).
 4. ✅ Live agent round 3 collected and reviewed (other session, a019922 → 32aa2e0).
-5. **Scaling:** the CPU 32-rank case is done; the two 4-GPU cases (2 nodes × 2 A40, jobs 14910668/69) have been
-   pending since Nov 25 with no start estimate (fair-share 0.012). If they have not run by Tue Dec 1 noon,
-   report the study without them → `sims.scaling analyse` + figure.
+5. ✅ Scaling: A40 (1–2 GPUs) + CPU (1–32 cores) and a full P100 series (1/2/4 GPUs, 4 = 2 nodes × 2), in the README
+   (d16b752, 7088909). Extra V100/L40S/A40-4-GPU jobs are optional; cancel any still queued on Tue Dec 1 evening.
 6. Check that the README numbers match the results files; reproducibility check from a fresh clone.
 
 ### Thu Nov 26, 2026, 10 pm: oil
