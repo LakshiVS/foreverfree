@@ -1,0 +1,87 @@
+{
+  "gpu_r1_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 13.549,
+    "steps_per_s": 78.408,
+    "atoms": 20856,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 1.0,
+    "efficiency": 1.0,
+    "weak_efficiency": 1.0
+  },
+  "gpu_r1_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 22.885,
+    "steps_per_s": 132.438,
+    "atoms": 20856,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 1.6890545427706845,
+    "efficiency": 0.8445272713853422
+  },
+  "gpu_r1_n4": {
+    "mode": "gpu",
+    "ranks": 4,
+    "nodes": 2,
+    "replicas": 1,
+    "ns_per_day": 25.315,
+    "steps_per_s": 146.502,
+    "atoms": 20856,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 1.8684035722193522,
+    "efficiency": 0.46710089305483804
+  },
+  "gpu_r2_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 2,
+    "ns_per_day": 11.627,
+    "steps_per_s": 67.287,
+    "atoms": 41712,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "weak_efficiency": 0.8581649831649832
+  },
+  "gpu_r4_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 2.887,
+    "steps_per_s": 16.708,
+    "atoms": 83424,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 1.0,
+    "efficiency": 1.0
+  },
+  "gpu_r4_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 5.602,
+    "steps_per_s": 32.418,
+    "atoms": 83424,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 1.9404225839972291,
+    "efficiency": 0.9702112919986146
+  },
+  "gpu_r4_n4": {
+    "mode": "gpu",
+    "ranks": 4,
+    "nodes": 2,
+    "replicas": 4,
+    "ns_per_day": 9.903,
+    "steps_per_s": 57.309,
+    "atoms": 83424,
+    "hardware": "Tesla V100-PCIE-32GB",
+    "speedup": 3.4302043643921025,
+    "efficiency": 0.8575510910980256,
+    "weak_efficiency": 0.730907560453015
+  }
+}
