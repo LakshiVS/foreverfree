@@ -1,0 +1,62 @@
+{
+  "gpu_r1_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 14.596,
+    "steps_per_s": 84.468,
+    "atoms": 20856,
+    "hardware": "NVIDIA L40S",
+    "speedup": 1.0,
+    "efficiency": 1.0,
+    "weak_efficiency": 1.0
+  },
+  "gpu_r1_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 1,
+    "ns_per_day": 32.637,
+    "steps_per_s": 188.872,
+    "atoms": 20856,
+    "hardware": "NVIDIA L40S",
+    "speedup": 2.2360235681008493,
+    "efficiency": 1.1180117840504247
+  },
+  "gpu_r2_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 2,
+    "ns_per_day": 16.384,
+    "steps_per_s": 94.812,
+    "atoms": 41712,
+    "hardware": "NVIDIA L40S",
+    "weak_efficiency": 1.1224605767864753
+  },
+  "gpu_r4_n1": {
+    "mode": "gpu",
+    "ranks": 1,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 3.209,
+    "steps_per_s": 18.571,
+    "atoms": 83424,
+    "hardware": "NVIDIA L40S",
+    "speedup": 1.0,
+    "efficiency": 1.0
+  },
+  "gpu_r4_n2": {
+    "mode": "gpu",
+    "ranks": 2,
+    "nodes": 1,
+    "replicas": 4,
+    "ns_per_day": 7.988,
+    "steps_per_s": 46.225,
+    "atoms": 83424,
+    "hardware": "NVIDIA L40S",
+    "speedup": 2.489248987223434,
+    "efficiency": 1.244624493611717
+  }
+}
