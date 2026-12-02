@@ -23,15 +23,16 @@ cp runs/scaling/coeffs.in $W/coeffs.in
 nvidia-smi --query-gpu=name --format=csv,noheader | head -1 > $W/gpu.txt
 for K in 1 2 4; do
   nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used --format=csv,noheader,nounits -l 1 > $W/smi_k$K.csv &
-  SMI=$!
+  SMI=$!; PIDS=()
   for i in $(seq 1 $K); do
     d=$W/k${K}_$i; mkdir -p $d
     # same input as the scaling case, longer timed run so the GPU log covers minutes, not seconds
     awk -v n=$STEPS '/FOREVERFREE_TIMED_RUN_START/{t=1} t==1 && /^run /{print "run             " n; t=2; next} {print}' \
       runs/scaling/gpu_r1_n1/in.lammps > $d/in.lammps
     (cd $d && srun --exact -n 1 lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.lammps > stdout.txt 2>&1) &
+    PIDS+=($!)
   done
-  wait $(jobs -p | grep -v "^$SMI$") 2>/dev/null || true
+  for p in "${PIDS[@]}"; do wait $p; done
   kill $SMI 2>/dev/null || true
 done
 module load python 2>/dev/null || true
