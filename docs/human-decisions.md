@@ -56,3 +56,17 @@ pattern as C6 at 2.5 chains/nm², which also crashed on V100 replacements.
 No replacement is run: the live round is exploratory and every silent crash so far is on the loosest
 coatings, which points to the systems rather than to the hardware. The cause is not diagnosed and is
 reported as a limitation.
+
+## Dec 1, 2026: one-droplet scaling runs on 4 GPUs excluded
+
+**Evidence** (`results/scaling_breakdown.json`, read from `runs/scaling_p100|v100/gpu_r1_n4/log.lammps` on CARC):
+every scaling case starts from the same saved droplet, so E_pair at the end of the 200-step warm-up must match
+the 1-GPU run (−34,415.85 kcal/mol). It does on 1 and 2 GPUs of every type, and the 4× system matches on 1, 2
+and 4 GPUs. The one-droplet case on 4 GPUs used a 2 × 1 × 2 processor grid, which splits the thin coating and
+water layer vertically, and its E_pair at step 200 is +580,508 kcal/mol (Temp 347.6 K) on both P100 and V100.
+
+**Decision:** the two one-droplet 4-GPU runs are excluded from every speed-up, efficiency and Amdahl fit. Their
+reported 1.91× (P100) and 1.87× (V100) are not used. The raw series files `results/scaling_p100.json` and
+`results/scaling_v100.json` are left as written by `sims.scaling analyse`; `tools/gpu_figures.py` reads the
+`valid` flag in `results/scaling_breakdown.json`. No production run is affected: every production simulation ran
+on one GPU.

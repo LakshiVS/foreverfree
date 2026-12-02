@@ -195,37 +195,43 @@ def scaling() -> None:
     a.set_xlim(0, 19.5)
     a.set_xlabel("Simulated nanoseconds per day", fontsize=10, color=INK2)
     a.set_title("One droplet: a single GPU beats a full CPU node", fontsize=11.5, color=INK, loc="left", weight="bold")
-    # (b) strong scaling 1, 2, 4 GPUs
+    # (b) strong scaling from the log timings, valid runs only, with Amdahl fits
+    bd = json.loads((RES / "scaling_breakdown.json").read_text())["series"]
+    am = amdahl(bd)
     _style(b, grid="both")
-    n = [1, 2, 4]
-    b.plot(n, n, color=GREY, ls="--", lw=1.4, label="Perfect scaling")
-    for d, name, mk in ((p, "P100", "o"), (v, "V100", "s")):
-        b.plot(n, [1, d["gpu_r1_n2"]["speedup"], d["gpu_r1_n4"]["speedup"]], marker=mk, color=ORANGE, lw=2,
-               label=f"One droplet, 20,856 atoms ({name})")
-        b.plot(n, [1, d["gpu_r4_n2"]["speedup"], d["gpu_r4_n4"]["speedup"]], marker=mk, color=BLUE, lw=2,
-               label=f"4× larger system ({name})")
-    b.set_xticks(n)
+    xs = [1 + k * 0.05 for k in range(61)]
+    b.plot([1, 4], [1, 4], color=GREY, ls="--", lw=1.4, label="Perfect scaling")
+    for key, col, lab in (("1x", ORANGE, "One droplet"), ("4x", BLUE, "4× larger system")):
+        f = am[key]["serial_fraction"]
+        b.plot(xs, [1 / (f + (1 - f) / x) for x in xs], color=col, lw=1.2, alpha=0.6)
+        for ser, mk in (("p100", "o"), ("v100", "s"), ("a40", "^")):
+            pts = am[key]["points"].get(ser, [])
+            if pts:
+                b.plot([q[0] for q in pts], [q[1] for q in pts], mk, color=col, ms=7, mec="white", mew=1)
+        b.plot([], [], color=col, lw=2, label=f"{lab}, Amdahl serial fraction {f:.2f}")
+    for mk, lab in (("o", "P100"), ("s", "V100"), ("^", "A40")):
+        b.plot([], [], mk, color=INK2, ms=6, label=lab)
+    b.set_xticks([1, 2, 4])
     b.set_xlabel("GPUs working on one simulation", fontsize=10, color=INK2)
     b.set_ylabel("Speed-up over 1 GPU", fontsize=10, color=INK2)
     b.set_ylim(0.8, 4.3)
-    b.legend(frameon=False, fontsize=8.5, loc="upper left")
-    b.text(4.05, p["gpu_r1_n4"]["speedup"], f"{100 * p['gpu_r1_n4']['efficiency']:.0f}%", fontsize=9.5, color=ORANGE, va="center")
-    b.text(4.05, p["gpu_r4_n4"]["speedup"], f"{100 * p['gpu_r4_n4']['efficiency']:.0f}%", fontsize=9.5, color=BLUE, va="center")
-    b.set_xlim(0.8, 4.5)
+    b.set_xlim(0.8, 4.3)
+    b.legend(frameon=False, fontsize=8.5, loc="upper left", ncol=1)
     b.set_title("Splitting one droplet stops paying off", fontsize=11.5, color=INK, loc="left", weight="bold")
-    # (c) throughput: N GPUs on one droplet vs N separate droplets
+    # (c) throughput with 2 GPUs: one droplet split over both, or one droplet per GPU
     _style(c, grid="y")
-    w = 0.36
-    for i, k in enumerate([2, 4]):
-        split = p["gpu_r1_n2"]["speedup"] if k == 2 else p["gpu_r1_n4"]["speedup"]
-        c.bar(i - w / 2, split, w, color=ORANGE, label="All GPUs on one droplet" if i == 0 else None)
-        c.bar(i + w / 2, k, w, color=GREEN, label="One droplet per GPU (independent runs)" if i == 0 else None)
-        c.text(i - w / 2, split + 0.08, f"{split:.1f}×", ha="center", fontsize=10, color=INK, weight="bold")
-        c.text(i + w / 2, k + 0.08, f"{k:.0f}×", ha="center", fontsize=10, color=INK, weight="bold")
-    c.set_xticks([0, 1])
-    c.set_xticklabels(["2 GPUs", "4 GPUs"], fontsize=10, color=INK)
+    w = 0.4
+    names = [("a40", "A40"), ("p100", "P100"), ("v100", "V100")]
+    for i, (ser, lab) in enumerate(names):
+        sp = bd[ser]["gpu_r1_n1"]["loop_s"] / bd[ser]["gpu_r1_n2"]["loop_s"]
+        c.bar(i - w / 2, sp, w, color=ORANGE, label="Both GPUs on one droplet" if i == 0 else None)
+        c.bar(i + w / 2, 2, w, color=GREEN, label="One droplet per GPU (independent runs)" if i == 0 else None)
+        c.text(i - w / 2, sp + 0.04, f"{sp:.2f}×", ha="center", va="bottom", fontsize=9.5, color=INK, weight="bold")
+        c.text(i + w / 2, 1.92, "2×", ha="center", va="top", fontsize=9.5, color="white", weight="bold")
+    c.set_xticks(range(3))
+    c.set_xticklabels([f"2 × {lab}" for _, lab in names], fontsize=10, color=INK)
     c.set_ylabel("Droplets finished per unit time", fontsize=10, color=INK2)
-    c.set_ylim(0, 4.8)
+    c.set_ylim(0, 2.8)
     c.legend(frameon=False, fontsize=9, loc="upper left")
     c.set_title("So every simulation got its own GPU", fontsize=11.5, color=INK, loc="left", weight="bold")
     fig.tight_layout(w_pad=2.5)
@@ -233,11 +239,82 @@ def scaling() -> None:
     plt.close(fig)
 
 
+def amdahl(bd) -> dict:
+    """Amdahl fit 1/S = f + (1 - f)/N by least squares on the valid P100 and V100 runs (speed-up from loop times).
+    The A40 points are kept for display; that series has no 4-GPU runs and its 1-GPU run is unusually fast."""
+    out = {}
+    for key, cases in (("1x", ("gpu_r1_n1", "gpu_r1_n2", "gpu_r1_n4")), ("4x", ("gpu_r4_n1", "gpu_r4_n2", "gpu_r4_n4"))):
+        pts, num, den = {}, 0.0, 0.0
+        for ser in ("p100", "v100", "a40"):
+            d = bd.get(ser, {})
+            if cases[0] not in d:
+                continue
+            fit = ser in ("p100", "v100")
+            t1 = d[cases[0]]["loop_s"]
+            for c in cases:
+                if c in d and d[c]["valid"]:
+                    n = d[c]["ranks"]
+                    sp = t1 / d[c]["loop_s"]
+                    pts.setdefault(ser, []).append((n, round(sp, 3)))
+                    if n > 1 and fit:
+                        x, y = 1 - 1 / n, 1 / sp - 1 / n
+                        num += x * y
+                        den += x * x
+        out[key] = {"serial_fraction": round(num / den, 3), "points": pts}
+    return out
+
+
+SECTIONS = [("Short-range forces (GPU)", ["Pair"], "#2a78d6"), ("Bonded forces (CPU)", ["Bond"], "#eb6834"),
+            ("Long-range electrostatics", ["Kspace"], "#f2a77f"), ("Thermostat and constraints", ["Modify"], "#b9b7b1"),
+            ("Communication and other", ["Comm", "Neigh", "Other"], "#52514e")]
+
+
+def breakdown() -> dict:
+    bd = json.loads((RES / "scaling_breakdown.json").read_text())["series"]["p100"]
+    bars = [("One droplet\n1 GPU", "gpu_r1_n1"), ("One droplet\n2 GPUs", "gpu_r1_n2"),
+            ("4× system\n1 GPU", "gpu_r4_n1"), ("4× system\n2 GPUs", "gpu_r4_n2"), ("4× system\n4 GPUs", "gpu_r4_n4")]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.6), facecolor=SURFACE, gridspec_kw={"width_ratios": [2, 3]})
+    shares = {}
+    groups = [(axes[0], bars[:2], "One droplet, 20,856 atoms"), (axes[1], bars[2:], "4× system, 83,424 atoms")]
+    for ax, sel, title in groups:
+        _style(ax, grid="y")
+        top = 0
+        for i, (lab, c) in enumerate(sel):
+            d = bd[c]
+            tot = sum(d["sections"].values())
+            bottom = 0
+            for name, keys, col in SECTIONS:
+                v = sum(d["sections"][k] for k in keys) / 2  # ms per step (seconds per 2000 steps)
+                ax.bar(i, v, 0.6, bottom=bottom, color=col, label=name if (ax is axes[0] and i == 0) else None)
+                if v / (tot / 2) > 0.09:
+                    ax.text(i, bottom + v / 2, f"{100 * v / (tot / 2):.0f}%", ha="center", va="center", fontsize=9.5,
+                            color="white" if col in ("#2a78d6", "#eb6834", "#52514e") else INK)
+                bottom += v
+            shares[c] = {name: round(100 * sum(d["sections"][k] for k in keys) / tot, 1) for name, keys, _ in SECTIONS}
+            ax.text(i, bottom * 1.02, f"{bottom:.1f} ms", ha="center", va="bottom", fontsize=10, color=INK, weight="bold")
+            top = max(top, bottom)
+        ax.set_xticks(range(len(sel)))
+        ax.set_xticklabels([b[0].split("\n")[1] for b in sel], fontsize=10.5, color=INK)
+        ax.set_ylim(0, top * 1.15)
+        ax.set_title(title, fontsize=11, color=INK, loc="left")
+    axes[0].set_ylabel("Time per MD step (ms)", fontsize=10, color=INK2)
+    fig.legend(frameon=False, fontsize=9.5, loc="upper left", ncol=5, bbox_to_anchor=(0.01, 0.93))
+    fig.suptitle("Where the time goes in one simulation step (Tesla P100, LAMMPS timing breakdown)", x=0.01, ha="left",
+                 fontsize=12.5, color=INK, weight="bold")
+    fig.tight_layout(rect=(0, 0, 1, 0.86))
+    fig.savefig(FIG / "time_breakdown.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
+    plt.close(fig)
+    return shares
+
+
 def main() -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     js = jobs()
     out = {"timeline": timeline(js), "gpu_hours": hours()}
     scaling()
+    bd = json.loads((RES / "scaling_breakdown.json").read_text())["series"]
+    out["amdahl"] = amdahl(bd)
+    out["time_breakdown_p100_percent"] = breakdown()
     (RES / "gpu_usage.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=1))
 
