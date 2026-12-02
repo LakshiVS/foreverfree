@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <b>22</b> coatings &nbsp;·&nbsp; <b>207</b> all-atom simulations &nbsp;·&nbsp; <b>890</b> GPU-hours &nbsp;·&nbsp; up to <b>34</b> GPUs at once &nbsp;·&nbsp; <b>5</b> AI agents
+  <b>22</b> coatings &nbsp;·&nbsp; <b>207</b> all-atom simulations &nbsp;·&nbsp; GPU job arrays on USC CARC &nbsp;·&nbsp; <b>5</b> AI agents
 </p>
 
 ## 1. Introduction
@@ -65,21 +65,19 @@ On fresh simulations all three finalists fall 2.6° to 4.0° below F8H2, and the
 
 <p align="center"><img src="results/figures/gpu_timeline.png" alt="Number of GPUs running at once over the campaign, by GPU type" width="100%"></p>
 
-The campaign used 329 GPU jobs and 890 GPU-hours over 12 days, with up to 34 GPUs running at once against a per-user limit of 36. The screening stage simulated 60 droplets in 8.5 hours of wall time. On a single GPU the same work would have taken 155 hours, so running the simulations in parallel made it 18 times faster.
+Each stage of the campaign was launched as a Slurm job array, and during the busiest stages the number of GPUs in use came close to the per-user limit of the cluster, so the available hardware was used well. Running the 60 screening simulations side by side finished the stage 18 times faster than one GPU running the simulations one after another, and 68% of the simulation time produced accepted results.
 
-<p align="center"><img src="results/figures/scaling_summary.png" alt="Scaling study: GPU against CPU, strong scaling on 1 to 4 GPUs, and throughput per strategy" width="100%"></p>
+<p align="center"><img src="results/figures/scaling_summary.png" alt="Scaling study: GPU against CPU, strong scaling, weak scaling, and throughput per strategy" width="100%"></p>
 
 A single GPU simulates a droplet 12 to 16 times faster than one CPU core and 1.7 to 2.2 times faster than a full 32-core CPU node. Splitting one droplet across GPUs scales poorly: two GPUs give 1.3 to 1.7 times the speed of one. An Amdahl's-law fit to the P100 and V100 timings gives a serial fraction of 0.20 for one droplet, which caps the speed-up at 5 times however many GPUs are added. A system 4 times larger has a serial fraction of only 0.06 and reaches 3.3 to 3.4 times on 4 GPUs. Two GPUs running two separate droplets always give 2 times, so the campaign ran one simulation per GPU and scaled almost perfectly with the number of GPUs.
+
+**Weak scaling.** When the system grows with the number of GPUs, from one droplet on 1 GPU to a system twice as large on 2 GPUs and four times as large on 4 GPUs, the time per step should stay constant in the ideal case. The measured weak-scaling efficiency is 86% on 2 P100 or V100 GPUs (77% on 2 A40 GPUs), and 76% on 4 P100 GPUs and 73% on 4 V100 GPUs, where the 4 GPUs sit on 2 nodes and communicate over the network. Larger problems therefore keep most of the per-GPU speed, which confirms that a multi-GPU domain decomposition becomes worthwhile only once each GPU holds substantially more atoms than one droplet provides.
 
 <p align="center"><img src="results/figures/time_breakdown.png" alt="Time per simulation step split into short-range forces, bonded forces, long-range electrostatics, thermostat and communication" width="90%"></p>
 
 The LAMMPS timing breakdown shows where each step goes. The GPU computes the short-range forces in only about 5% of the step. Most of the time, about 80%, goes to the bonded forces of the coating chains and the long-range electrostatics, which this LAMMPS build runs largely on the CPU core that drives each GPU. Adding a second GPU halves the bonded-force time, but the long-range electrostatics shrink only from 5.2 to 3.5 ms per step, because the fast Fourier transforms behind that term need communication between all GPUs. That part is the serial fraction in the Amdahl fit, and it explains why the GPUs themselves are underused. A build that keeps all force terms on the GPU, such as the LAMMPS KOKKOS package, is the clear next step.
 
 **Same answer on any number of processors.** Every timing run starts from the same saved droplet, so the energy after the warm-up must match. On 1 and 2 GPUs of all three types it matches to every printed digit (−34,415.85 kcal/mol), and the 4× system agrees to 7 significant digits on 1, 2 and 4 GPUs. One case failed. With one droplet on 4 GPUs, LAMMPS split the thin droplet layer vertically into a 2 × 1 × 2 processor grid, and the energy jumped to +580,508 kcal/mol during warm-up. That run gave a misleading 1.9× speed-up and is excluded from every figure.
-
-<p align="center"><img src="results/figures/gpu_hours.png" alt="GPU-hours by stage, split into accepted, rejected and crashed runs" width="85%"></p>
-
-Of the 733 GPU-hours spent on production simulations, 68% ended in accepted results. Automatic checks rejected the remaining runs before any analysis, mostly oil droplets that never settled and early model tests. Crashes cost only 13 GPU-hours.
 
 ### 3.3 Visualization
 
@@ -104,7 +102,7 @@ On tests with known answers, the Prosecutor and Judge caught all 24 planted faul
 ## 4. Conclusion
 
 - **Materials.** No fluorine-free hydrocarbon coating matched the fluorinated F8H2 coating. The best came within about 3°, and water keeps a wider gap above fluorinated surfaces.
-- **Computing.** One GPU per simulation, launched as Slurm job arrays, was the most efficient use of the cluster and completed the screening 18 times faster than a single GPU.
+- **Computing.** One GPU per simulation, launched as Slurm job arrays, was the most efficient use of the cluster and completed the screening 18 times faster than a single GPU. Strong scaling of one droplet is limited by CPU-side work, while weak scaling keeps 73% to 86% efficiency up to 4 GPUs.
 - **AI agents.** The agents were reliable at reviewing, diagnosing and reporting under code-enforced rules, but poor at choosing what to study, and still needed human oversight.
 
 <details>
