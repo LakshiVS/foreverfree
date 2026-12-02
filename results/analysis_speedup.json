@@ -1,0 +1,41 @@
+{
+  "n_runs": 39,
+  "task": "contact-angle measurement from raw trajectories",
+  "rows": [
+    {
+      "procs": 1,
+      "wall_s": 50.991693906951696,
+      "identical_results": true,
+      "speedup": 1.0,
+      "efficiency": 1.0
+    },
+    {
+      "procs": 2,
+      "wall_s": 23.96028510807082,
+      "identical_results": true,
+      "speedup": 2.1281755904388455,
+      "efficiency": 1.0640877952194228
+    },
+    {
+      "procs": 4,
+      "wall_s": 12.52918312093243,
+      "identical_results": true,
+      "speedup": 4.069833876221362,
+      "efficiency": 1.0174584690553405
+    },
+    {
+      "procs": 8,
+      "wall_s": 6.394928948953748,
+      "identical_results": true,
+      "speedup": 7.973770203544524,
+      "efficiency": 0.9967212754430655
+    },
+    {
+      "procs": 16,
+      "wall_s": 3.8891090378165245,
+      "identical_results": true,
+      "speedup": 13.111407628617204,
+      "efficiency": 0.8194629767885753
+    }
+  ]
+}
