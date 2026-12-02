@@ -18,6 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 
 ROOT = Path(__file__).resolve().parents[1]
 RES, FIG = ROOT / "results", ROOT / "results" / "figures"
@@ -103,21 +104,16 @@ def timeline(js) -> dict:
         top = [b + y for b, y in zip(base, ys[k])]
         if stats["gpu_hours_by_type"][k] >= 1:
             ax.fill_between(x, base, top, step="post", color=GPU_COLORS[k], lw=0,
-                            label=f"{GPU_NAMES[k]}  ({stats['gpu_hours_by_type'][k]} GPU-h)")
+                            label=GPU_NAMES[k])
         base = top
     ax.axhline(QOS_GPUS, color=RED, lw=1.2, ls="--")
-    ax.text(T0 + timedelta(days=1.0), QOS_GPUS + 0.8, f"Cluster limit per user: {QOS_GPUS} GPUs", color=RED, fontsize=9.5)
+    ax.text(T0 + timedelta(days=1.0), QOS_GPUS + 0.8, "Per-user GPU limit on the cluster", color=RED, fontsize=9.5)
     # stage labels at the top of each burst, placed by hand so they never overlap
     label_at = {"Model checks": (1.75, 10.5), "Reference surfaces": (5.9, 20), "Screening, 20 coatings": (8.45, 37.2),
                 "Finalists\nand oil": (9.75, 16.8), "Confirmation,\nfresh seeds": (10.15, 29.2),
                 "Live agent round\n+ oil on every coating": (11.2, 16.8)}
     for name, (d, y) in label_at.items():
         ax.text(T0 + timedelta(days=d), y, name, ha="center", va="bottom", fontsize=9.5, color=INK, linespacing=1.15)
-    sc = stats["screening"]
-    ax.text(0.07, 0.62, f"{stats['gpu_jobs']} GPU jobs  ·  {stats['gpu_hours']} GPU-hours  ·  up to {peak} GPUs at once\n"
-            f"Screening: {sc['runs']} droplets in {sc['wall_hours']} h instead of {sc['serial_gpu_hours']} h on one GPU "
-            f"({sc['speedup']:.0f}× faster)", transform=ax.transAxes, ha="left", va="top", fontsize=10, color=INK,
-            linespacing=1.6, bbox=dict(boxstyle="round,pad=0.5", fc="white", ec=GRID))
     ax.set_ylim(0, 44)
     ax.set_xlim(T0 + timedelta(days=0.9), T0 + timedelta(days=12.2))
     ax.xaxis.set_major_locator(mdates.DayLocator(interval=1))
@@ -180,7 +176,8 @@ def scaling() -> None:
     a40 = json.loads((RES / "scaling.json").read_text())
     p = json.loads((RES / "scaling_p100.json").read_text())
     v = json.loads((RES / "scaling_v100.json").read_text())
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(15, 4.4), facecolor=SURFACE, gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    fig, axs = plt.subplots(2, 2, figsize=(13.5, 9.2), facecolor=SURFACE)
+    (a, b), (wk, c) = axs
     # (a) one droplet: CPU cores vs one GPU
     items = [("1 CPU core", a40["cpu_r1_n1"]["ns_per_day"], GREY), ("8 CPU cores", a40["cpu_r1_n8"]["ns_per_day"], GREY),
              ("32 CPU cores", a40["cpu_r1_n32"]["ns_per_day"], GREY), ("1 P100 GPU", p["gpu_r1_n1"]["ns_per_day"], BLUE),
@@ -234,7 +231,28 @@ def scaling() -> None:
     c.set_ylim(0, 2.8)
     c.legend(frameon=False, fontsize=9, loc="upper left")
     c.set_title("So every simulation got its own GPU", fontsize=11.5, color=INK, loc="left", weight="bold")
-    fig.tight_layout(w_pad=2.5)
+    # (d) weak scaling: the system grows with the number of GPUs (1x on 1, 2x on 2, 4x on 4)
+    _style(wk, grid="y")
+    ser = [("p100", "P100", BLUE, p), ("v100", "V100", "#7fb0ea", v), ("a40", "A40", ORANGE, a40)]
+    w3 = 0.26
+    for j, (key, lab, col, d) in enumerate(ser):
+        vals = [(1, 1.0), (2, d.get("gpu_r2_n2", {}).get("weak_efficiency")), (4, d.get("gpu_r4_n4", {}).get("weak_efficiency"))]
+        for i, (n, e) in enumerate(vals):
+            if e is None:
+                continue
+            x = i + (j - 1) * w3
+            wk.bar(x, 100 * e, w3, color=col, label=lab if i == 0 else None)
+            if n > 1:
+                wk.text(x, 100 * e + 1.5, f"{100 * e:.0f}%", ha="center", fontsize=9.5, color=INK, weight="bold")
+    wk.axhline(100, color=GREY, ls="--", lw=1.2)
+    wk.set_xticks(range(3))
+    wk.set_xticklabels(["1 GPU\n20,856 atoms", "2 GPUs\n41,712 atoms", "4 GPUs (2 nodes)\n83,424 atoms"], fontsize=10, color=INK)
+    wk.set_ylabel("Weak-scaling efficiency", fontsize=10, color=INK2)
+    wk.set_ylim(0, 118)
+    wk.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter())
+    wk.legend(frameon=False, fontsize=9.5, loc="upper right", ncol=3)
+    wk.set_title("Weak scaling: more atoms on more GPUs", fontsize=11.5, color=INK, loc="left", weight="bold")
+    fig.tight_layout(w_pad=3, h_pad=3)
     fig.savefig(FIG / "scaling_summary.png", dpi=170, bbox_inches="tight", facecolor=SURFACE)
     plt.close(fig)
 
