@@ -14,11 +14,13 @@
 #SBATCH --time=00:59:00
 #SBATCH --output=logs/gpu_util.txt
 set -euo pipefail
+# Copies are started directly (not as srun steps): an srun step claims the job's whole GPU, which made the
+# first version run the copies one after another. Check: GPU memory must grow with the number of copies.
 module purge
 module load gcc/13.3.0 lammps-gpu/20240829
 STEPS=${STEPS:-20000}
 W=runs/gpu_util
-mkdir -p $W
+rm -rf $W; mkdir -p $W
 cp runs/scaling/coeffs.in $W/coeffs.in
 nvidia-smi --query-gpu=name --format=csv,noheader | head -1 > $W/gpu.txt
 for K in 1 2 4; do
@@ -29,7 +31,7 @@ for K in 1 2 4; do
     # same input as the scaling case, longer timed run so the GPU log covers minutes, not seconds
     awk -v n=$STEPS '/FOREVERFREE_TIMED_RUN_START/{t=1} t==1 && /^run /{print "run             " n; t=2; next} {print}' \
       runs/scaling/gpu_r1_n1/in.lammps > $d/in.lammps
-    (cd $d && srun --exact -n 1 lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.lammps > stdout.txt 2>&1) &
+    (cd $d && lmp_gpu -sf gpu -pk gpu 1 -in in.lammps -log log.lammps > stdout.txt 2>&1) &
     PIDS+=($!)
   done
   for p in "${PIDS[@]}"; do wait $p; done
@@ -50,6 +52,8 @@ for K in (1, 2, 4):
     util = [float(r[1]) for r in rows if len(r) > 2]
     mem = [float(r[2]) for r in rows if len(r) > 2]
     busy = sorted(util)[len(util) // 10:] if util else []   # drop start-up seconds
+    if K > 1 and len(util) > 1.6 * out["packing"][0]["samples"]:
+        raise SystemExit(f"{K} copies took {len(util)} s vs {out['packing'][0]['samples']} s for one: they did not run together")
     out["packing"].append({"droplets": K, "ns_per_day_each": ns, "ns_per_day_total": sum(ns),
                            "gpu_util_mean_pct": sum(busy) / len(busy) if busy else None,
                            "gpu_mem_max_mib": max(mem) if mem else None, "samples": len(util)})
@@ -60,5 +64,5 @@ Path("results/gpu_utilisation.json").write_text(json.dumps(out, indent=2))
 print(json.dumps(out["packing"], indent=1))
 P
 git add -f results/gpu_utilisation.json runs/gpu_util/smi_k*.csv runs/gpu_util/gpu.txt
-git commit -qm "GPU utilisation and packing test on one P100 (1, 2, 4 droplets)" && git pull -q --rebase && git push -q
+git commit -qm "GPU utilisation and packing test on one P100, copies run concurrently (1, 2, 4 droplets)" && git pull -q --rebase && git push -q
 echo GPU_UTIL_DONE
