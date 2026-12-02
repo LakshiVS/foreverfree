@@ -79,6 +79,21 @@ The LAMMPS timing breakdown shows where each step goes. The GPU computes the sho
 
 **Same answer on any number of processors.** Every timing run starts from the same saved droplet, so the energy after the warm-up must match. On 1 and 2 GPUs of all three types it matches to every printed digit (−34,415.85 kcal/mol), and the 4× system agrees to 7 significant digits on 1, 2 and 4 GPUs. One case failed. With one droplet on 4 GPUs, LAMMPS split the thin droplet layer vertically into a 2 × 1 × 2 processor grid, and the energy jumped to +580,508 kcal/mol during warm-up. That run gave a misleading 1.9× speed-up and is excluded from every figure.
 
+**Packing droplets onto one GPU.** One droplet keeps a P100 only 15% busy and uses 449 MiB of its 16 GB. Running 2 and 4 independent droplets on the same GPU at the same time ([results/gpu_utilisation.json](results/gpu_utilisation.json)) raised GPU use to 29% and 51%, and each droplet slowed only from 12.2 to about 11 ns/day. Together they produced 1.9 and 3.6 times the simulation of one droplet on the same GPU. For a screening campaign of many small, independent runs, packing several droplets per GPU would have cut the GPU time needed by roughly a factor of 3.5.
+
+| Droplets on one P100 | ns/day each | Total ns/day | Throughput vs one | GPU use | GPU memory |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 12.2 | 12.2 | 1.0× | 15% | 449 MiB |
+| 2 | 11.5 | 23.1 | 1.9× | 29% | 895 MiB |
+| 4 | 10.7 to 11.3 | 44.2 | 3.6× | 51% | 1,787 MiB |
+
+**Parallel analysis.** Measuring contact angles from the raw trajectories is our own Python code ([tools/parallel_analysis.py](tools/parallel_analysis.py)), and every run is independent, so it spreads over CPU processes with Python multiprocessing. Re-measuring 39 screening runs took 51 s on 1 process and 3.9 s on 16, a 13.1× speed-up (82% efficiency), with near-perfect scaling up to 8 processes ([results/analysis_speedup.json](results/analysis_speedup.json)). The angles from every process count are identical to the serial ones.
+
+| Processes | 1 | 2 | 4 | 8 | 16 |
+| --- | --- | --- | --- | --- | --- |
+| Time (s) | 51.0 | 24.0 | 12.5 | 6.4 | 3.9 |
+| Speed-up | 1.0× | 2.1× | 4.1× | 8.0× | 13.1× |
+
 ### 3.3 Visualization
 
 Visualization is used at three levels, each built from the saved atom positions rather than drawn by hand.
