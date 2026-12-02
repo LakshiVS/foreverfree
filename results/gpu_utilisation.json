@@ -5,39 +5,39 @@
     {
       "droplets": 1,
       "ns_per_day_each": [
-        12.129
+        12.153
       ],
-      "ns_per_day_total": 12.129,
-      "gpu_util_mean_pct": 15.293893129770993,
+      "ns_per_day_total": 12.153,
+      "gpu_util_mean_pct": 15.333333333333334,
       "gpu_mem_max_mib": 449.0,
-      "samples": 291,
+      "samples": 289,
       "throughput_vs_one": 1.0
     },
     {
       "droplets": 2,
       "ns_per_day_each": [
-        12.38,
-        12.114
+        11.546,
+        11.515
       ],
-      "ns_per_day_total": 24.494,
-      "gpu_util_mean_pct": 15.38953488372093,
-      "gpu_mem_max_mib": 449.0,
-      "samples": 573,
-      "throughput_vs_one": 2.019457498557177
+      "ns_per_day_total": 23.061,
+      "gpu_util_mean_pct": 28.763636363636362,
+      "gpu_mem_max_mib": 895.0,
+      "samples": 305,
+      "throughput_vs_one": 1.897556158973093
     },
     {
       "droplets": 4,
       "ns_per_day_each": [
-        12.354,
-        12.281,
-        12.371,
-        12.26
+        10.72,
+        10.819,
+        11.344,
+        11.342
       ],
-      "ns_per_day_total": 49.266,
-      "gpu_util_mean_pct": 15.393762183235868,
-      "gpu_mem_max_mib": 449.0,
-      "samples": 1139,
-      "throughput_vs_one": 4.061835270838486
+      "ns_per_day_total": 44.225,
+      "gpu_util_mean_pct": 50.664406779661014,
+      "gpu_mem_max_mib": 1787.0,
+      "samples": 327,
+      "throughput_vs_one": 3.6390191722208507
     }
   ]
 }
