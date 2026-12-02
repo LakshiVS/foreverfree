@@ -69,7 +69,7 @@ The campaign used 329 GPU jobs and 890 GPU-hours over 12 days, with up to 34 GPU
 
 <p align="center"><img src="results/figures/scaling_summary.png" alt="Scaling study: GPU against CPU, strong scaling on 1 to 4 GPUs, and throughput per strategy" width="100%"></p>
 
-A single GPU simulates a droplet 12 to 16 times faster than one CPU core and about 2 times faster than a full 32-core CPU node. Splitting one droplet across GPUs scales poorly: two GPUs give 1.3 to 1.7 times the speed of one. An Amdahl's-law fit to the P100 and V100 timings gives a serial fraction of 0.20 for one droplet, which caps the speed-up at 5 times however many GPUs are added. A system 4 times larger has a serial fraction of only 0.06 and reaches 3.3 to 3.4 times on 4 GPUs. Two GPUs running two separate droplets always give 2 times, so the campaign ran one simulation per GPU and scaled almost perfectly with the number of GPUs.
+A single GPU simulates a droplet 12 to 16 times faster than one CPU core and 1.7 to 2.2 times faster than a full 32-core CPU node. Splitting one droplet across GPUs scales poorly: two GPUs give 1.3 to 1.7 times the speed of one. An Amdahl's-law fit to the P100 and V100 timings gives a serial fraction of 0.20 for one droplet, which caps the speed-up at 5 times however many GPUs are added. A system 4 times larger has a serial fraction of only 0.06 and reaches 3.3 to 3.4 times on 4 GPUs. Two GPUs running two separate droplets always give 2 times, so the campaign ran one simulation per GPU and scaled almost perfectly with the number of GPUs.
 
 <p align="center"><img src="results/figures/time_breakdown.png" alt="Time per simulation step split into short-range forces, bonded forces, long-range electrostatics, thermostat and communication" width="90%"></p>
 
