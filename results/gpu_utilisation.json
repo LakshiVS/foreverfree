@@ -1,0 +1,43 @@
+{
+  "note": "Exploratory. Scaling benchmark droplet (20,856 atoms) as 1, 2, 4 concurrent copies on one GPU.",
+  "gpu": "Tesla P100-PCIE-16GB",
+  "packing": [
+    {
+      "droplets": 1,
+      "ns_per_day_each": [
+        12.129
+      ],
+      "ns_per_day_total": 12.129,
+      "gpu_util_mean_pct": 15.293893129770993,
+      "gpu_mem_max_mib": 449.0,
+      "samples": 291,
+      "throughput_vs_one": 1.0
+    },
+    {
+      "droplets": 2,
+      "ns_per_day_each": [
+        12.38,
+        12.114
+      ],
+      "ns_per_day_total": 24.494,
+      "gpu_util_mean_pct": 15.38953488372093,
+      "gpu_mem_max_mib": 449.0,
+      "samples": 573,
+      "throughput_vs_one": 2.019457498557177
+    },
+    {
+      "droplets": 4,
+      "ns_per_day_each": [
+        12.354,
+        12.281,
+        12.371,
+        12.26
+      ],
+      "ns_per_day_total": 49.266,
+      "gpu_util_mean_pct": 15.393762183235868,
+      "gpu_mem_max_mib": 449.0,
+      "samples": 1139,
+      "throughput_vs_one": 4.061835270838486
+    }
+  ]
+}
